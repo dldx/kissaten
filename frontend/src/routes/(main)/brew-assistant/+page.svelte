@@ -246,6 +246,18 @@
 	}
 
 	// Re-hydrated Selected Bean Fields
+	// Origin context for the brew engine. Custom beans carry the same
+	// Bean[] origin shape as catalog beans, so this works for both.
+	function extractOriginInfo(b: CoffeeBean) {
+		const origins = b.origins ?? [];
+		const uniq = (xs: (string | null | undefined)[]) => [...new Set(xs.filter(Boolean))] as string[];
+		return {
+			origin: uniq(origins.map(o => o.country_full_name || o.country)).join(", "),
+			origin_region: uniq(origins.map(o => o.region)).join(", "),
+			producer: uniq(origins.map(o => o.producer || o.farm)).join(", ")
+		};
+	}
+
 	let currentBeanInfo = $derived.by(() => {
 		if (!selectedBeanUrlPath || selectedBeanUrlPath === "custom") {
 			return {
@@ -257,7 +269,10 @@
 				roast_profile: "Filter",
 				description: "",
 				tasting_notes: [],
-				personal_notes: ""
+				personal_notes: "",
+				origin: "",
+				origin_region: "",
+				producer: ""
 			};
 		}
 		if (selectedBeanDetails) {
@@ -274,7 +289,8 @@
 				roast_profile: b.roast_profile || "Filter",
 				description: b.description || "",
 				tasting_notes: b.tasting_notes ? b.tasting_notes.map((n: any) => typeof n === "string" ? n : n.note) : [],
-				personal_notes: found?.notes || ""
+				personal_notes: found?.notes || "",
+				...extractOriginInfo(b)
 			};
 		}
 		const found = savedBeansList.find(b => b.urlPath === selectedBeanUrlPath);
@@ -291,7 +307,8 @@
 				roast_profile: b.roast_profile || "Filter",
 				description: b.description || "",
 				tasting_notes: b.tasting_notes ? b.tasting_notes.map((n: any) => typeof n === "string" ? n : n.note) : [],
-				personal_notes: found.notes || ""
+				personal_notes: found.notes || "",
+				...extractOriginInfo(b)
 			};
 		}
 		return null;
@@ -642,16 +659,36 @@
 				roaster_name: currentBeanInfo.roaster,
 				process: currentBeanInfo.process,
 				variety: currentBeanInfo.variety,
+				origin: currentBeanInfo.origin || null,
+				origin_region: currentBeanInfo.origin_region || null,
+				producer: currentBeanInfo.producer || null,
 				roast_level: currentBeanInfo.roast_level,
 				roast_profile: currentBeanInfo.roast_profile,
 				description: currentBeanInfo.description,
 				tasting_notes: currentBeanInfo.tasting_notes,
 				personal_notes: currentBeanInfo.personal_notes,
 				additional_guidance: additionalGuidance,
+				bean_url_path: selectedBeanUrlPath && selectedBeanUrlPath !== "custom" ? selectedBeanUrlPath : null,
 				previous_brewing_notes: {
 					for_this_bean: notesForThisBean,
 					for_other_beans: notesForOtherBeans
 				},
+				// Server-side curation input: the raw sessions are re-filtered,
+				// ranked and enriched on the backend (Jev brew-context pipeline).
+				// previous_brewing_notes above stays as the graceful fallback.
+				raw_sessions: (aiSessionsCache?.entries ?? []).map(e => ({
+					date: e.session.date,
+					name: e.session.name,
+					brewingNotes: e.session.brewingNotes,
+					selectedNotes: e.session.selectedNotes,
+					sourceBean: e.session.sourceBean,
+					beanUrlPath: e.session.beanUrlPath,
+					beanName: e.session.beanName,
+					roasterName: e.session.roasterName,
+					intensity: e.session.intensity,
+					mouthfeel: e.session.mouthfeel,
+					basics: e.session.basics
+				})),
 				parameters: {
 					dose_g: doseG,
 					brewer: activeBrewer || "Brewer",
@@ -1162,8 +1199,7 @@
 												What gets sent to the AI
 											</h4>
 											<p class="mt-1 text-muted-foreground text-xs leading-relaxed">
-												The recipe engine receives only the data listed below. Nothing else from your account is shared.
-											</p>
+												The recipe engine receives only the data listed below. Nothing else from your account is shared.											</p>
 										</div>
 
 										<!-- Selected bean -->
@@ -1178,6 +1214,11 @@
 													{/if}
 													{#if currentBeanInfo.variety}
 														<Badge variant="outline">{truncate(currentBeanInfo.variety, 60)}</Badge>
+													{/if}
+													{#if currentBeanInfo.origin}
+														<Badge variant="outline" title={currentBeanInfo.origin_region ? `${currentBeanInfo.origin} · ${currentBeanInfo.origin_region}` : currentBeanInfo.origin}>
+															{truncate(currentBeanInfo.origin, 60)}
+														</Badge>
 													{/if}
 													{#if currentBeanInfo.roast_level}
 														<Badge variant="outline">{currentBeanInfo.roast_level}</Badge>
@@ -1231,6 +1272,9 @@
 													</Badge>
 												{/if}
 											</div>
+											<p class="text-muted-foreground/70 text-xs leading-relaxed">
+												All of your logged tastings are sent to our server, where an AI curator filters out notes without brewing parameters, drops unrelated sessions, ranks the rest for relevance and enriches them with catalog data. Only the most useful notes reach the recipe model.
+											</p>
 
 											{#if isLoadingAiSessions && !aiSessionsCache}
 												<div class="flex items-center gap-2 text-muted-foreground text-xs">

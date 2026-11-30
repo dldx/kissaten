@@ -14,6 +14,13 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from pydantic_ai.models.google import GoogleModelSettings
 
+from kissaten.api.brew_context import (
+    CURATED_HISTORY_MIN_NOTES,
+    TastingSessionContext,
+    curate_brew_context,
+    resolve_origin,
+)
+
 logger = logging.getLogger(__name__)
 
 # Define user request and config models
@@ -50,6 +57,11 @@ class BrewRecipeRequest(BaseModel):
     roaster_name: str = Field(..., description="The roaster of the coffee bean.")
     process: str | None = Field(None, description="The processing method, e.g., 'Natural', 'Washed', 'Anaerobic'.")
     variety: str | None = Field(None, description="The bean variety/varietal, e.g., 'Pink Bourbon', 'Geisha', 'Burbon'.")
+    # origin/origin_region/producer: client-composed from bean origins; custom
+    # beans (no catalog entry) rely on them, catalog beans use enrichment.
+    origin: str | None = Field(None, description="Origin country/countries, e.g., 'Ethiopia', or a blend 'Ethiopia, Brazil'.")
+    origin_region: str | None = Field(None, description="Origin region(s), e.g., 'Guji'.")
+    producer: str | None = Field(None, description="Producer or farm, e.g., 'Adado Coop'.")
     roast_level: str | None = Field(None, description="Roast level, e.g., 'Light', 'Medium-Light', 'Medium'.")
     roast_profile: str | None = Field(None, description="Filter / Espresso / Both.")
     description: str | None = Field(None, description="The commercial description or story of the bean.")
@@ -59,6 +71,16 @@ class BrewRecipeRequest(BaseModel):
     previous_brewing_notes: PreviousBrewingNotes = Field(
         default_factory=PreviousBrewingNotes,
         description="Historical brewing notes from the user's past tasting sessions, bucketed by bean affinity.",
+    )
+    bean_url_path: str | None = Field(None, description="Optional catalog URL path of the bean (e.g. '/roaster/bean-slug'), used to enrich the bean state with origin/notes metadata.")
+    raw_sessions: list[TastingSessionContext] = Field(
+        default_factory=list,
+        description=(
+            "The user's raw past tasting sessions. When present, the server curates "
+            "this history (pre-filter, Jev relevance ranking, device floor, top-N "
+            "cap, catalog enrichment) instead of trusting client-side bucketing; "
+            "previous_brewing_notes is then used only as a fallback."
+        ),
     )
     parameters: DeviceParameters = Field(default_factory=DeviceParameters, description="Pre-configured brewer/grinder specs.")
 
@@ -148,9 +170,9 @@ def verify_token(authorization: str | None) -> dict:
         raise HTTPException(status_code=401, detail="Unauthorized access token.")
 
 
-def get_assistant_prompt() -> str:
+def get_assistant_prompt(include_history_analysis: bool = False) -> str:
     """Get the guidelines for generating a specialty coffee recipe."""
-    return """
+    prompt = """
 You are a World Barista Champion and master specialty coffee brewing consultant.
 Your objective is to provide a customized recipe tailored precisely for the provided coffee bean profile and user hardware parameters.
 You MUST dynamically detect if the user is making ESPRESSO or FILTER (Pour-over/Immersion) based on the `brewer` and `roast_profile` provided.
@@ -234,24 +256,55 @@ SPECIALTY COFFEE EXTRACTION THEORY (YOU MAY FOLLOW THESE GUIDELINES OR DEVIATE I
    `introduction`. Do not silently ignore the guidance.
 
 Your response MUST fit the structured output format exactly. Generate a logical, step-by-step recipe that a barista can instantly read and execute while standing at the brew bar or espresso machine."""
+    if include_history_analysis:
+        prompt += _HISTORY_ANALYSIS_SECTION
+    return prompt
+
+
+# The §8 PERSONAL HISTORY ANALYSIS block is appended to the system prompt only
+# when enough curated history notes exist for the model to derive ranges
+# without overfitting (F8 in the experiment doc: the model is never asked to
+# "derive the user's ranges" from one or two brews).
+_HISTORY_ANALYSIS_SECTION = """
+8. PERSONAL HISTORY ANALYSIS (do this before choosing any parameter):
+   Treat `previous_brewing_notes` as DATA, not flavor text:
+   - Extract every explicit parameter from the notes (temperature, grind
+     clicks/settings, dose, water, pour count, total time) and compute the
+     user's demonstrated ranges ON THE SAME GRINDER AND BREWER.
+   - If several past sessions on the same brewer+grinder cluster on settings
+     (e.g. "ZP6 4.5-5.2, 88-92C"), that cluster is the user's demonstrated
+     baseline. Treat it as a strong constraint: deviate ONLY when THIS bean's
+     process/roast genuinely demands it, and state the deviation + reason in
+     the `introduction`.
+   - Weight sessions of similar process family (see the per-note context)
+     most heavily. Self-corrections ("next time ...", "a bit over/under
+     extracted", "maybe lower temp next time") tell you the direction the
+     user wants to move — honor them explicitly in the recipe.
+   - If the user consistently brews cooler (or coarser/finer) than your
+     extraction-theory default for a process family, THE USER WINS.
+   - A consistent user pattern beats your theory default even for a process
+     family the user has rarely brewed; note the extrapolation in the
+     `introduction`.
+"""
 
 # Establish PydanticAI Agent (lazy: defer construction until the endpoint is
 # actually called so the module imports cleanly when GOOGLE_API_KEY is unset
-# and the route can return the existing 503 instead).
-_agent: Agent | None = None
+# and the route can return the existing 503 instead). Two agents are cached,
+# keyed on whether the §8 history-analysis section ships — the flag is request
+# scope, but the number of distinct prompts is bounded.
+_agents: dict[bool, Agent] = {}
 
 
-def _get_agent() -> Agent:
+def _get_agent(history_analysis: bool = False) -> Agent:
     """Create the Gemini agent on first use. Raises if GOOGLE_API_KEY is unset."""
-    global _agent
-    if _agent is None:
-        _agent = Agent(
+    if history_analysis not in _agents:
+        _agents[history_analysis] = Agent(
             "google:gemini-3.5-flash",
             output_type=BrewRecipeResponse,
-            system_prompt=get_assistant_prompt(),
+            system_prompt=get_assistant_prompt(include_history_analysis=history_analysis),
             model_settings=GoogleModelSettings(google_thinking_config={"thinking_budget": 0}),
         )
-    return _agent
+    return _agents[history_analysis]
 
 
 def __getattr__(name: str):
@@ -281,14 +334,47 @@ async def generate_brew_recipe(
     def _join_notes(notes: list[str], empty_msg: str) -> str:
         return "\n".join(f"- {note}" for note in notes) if notes else empty_msg
 
-    same_bean_history_str = _join_notes(
-        request_data.previous_brewing_notes.for_this_bean,
-        "No past brewing notes for THIS bean logged.",
+    # Server-side curation: when the frontend ships raw sessions, run the
+    # Jev brew-context pipeline (pre-filter -> fan-out -> policy -> enrich)
+    # instead of trusting the client-side buckets. On any curation failure
+    # we fall back to exactly the pre-curation behavior.
+    curated = None
+    if request_data.raw_sessions:
+        try:
+            curated = await curate_brew_context(
+                request_data.raw_sessions,
+                request_data.bean_name,
+                request_data.roaster_name,
+                request_data,
+            )
+            same_bean_history_str = _join_notes(curated.for_this_bean, "No past brewing notes for THIS bean logged.")
+            other_beans_history_str = _join_notes(curated.for_other_beans, "No brewing notes from other beans logged.")
+        except Exception:
+            logger.exception("Brew-context curation failed; using client-provided buckets")
+            curated = None
+    if curated is None:
+        same_bean_history_str = _join_notes(
+            request_data.previous_brewing_notes.for_this_bean,
+            "No past brewing notes for THIS bean logged.",
+        )
+        other_beans_history_str = _join_notes(
+            request_data.previous_brewing_notes.for_other_beans,
+            "No brewing notes from other beans logged.",
+        )
+
+    # §8 (history analysis) only ships when the curated context is rich enough
+    # to derive ranges from — never overfit a single brew (F8).
+    n_history_notes = (
+        len(curated.for_this_bean) + len(curated.for_other_beans)
+        if curated is not None
+        else len(request_data.previous_brewing_notes.for_this_bean)
+        + len(request_data.previous_brewing_notes.for_other_beans)
     )
-    other_beans_history_str = _join_notes(
-        request_data.previous_brewing_notes.for_other_beans,
-        "No brewing notes from other beans logged.",
-    )
+    history_analysis = n_history_notes >= CURATED_HISTORY_MIN_NOTES
+
+    # Origin context: catalog enrichment wins for catalog beans; the request
+    # fields (composed client-side from bean origins) serve custom beans.
+    origin_str, producer_str = resolve_origin(request_data)
 
     prompt = f"""
     Please generate a custom brewing recipe for:
@@ -296,6 +382,8 @@ async def generate_brew_recipe(
     ROASTER: {request_data.roaster_name}
     VARIETY: {request_data.variety or 'Not Specified'}
     PROCESS: {request_data.process or 'Not Specified'}
+    ORIGIN: {origin_str or 'Not Specified'}
+    PRODUCER: {producer_str or 'Not Specified'}
     ROAST LEVEL: {request_data.roast_level or 'Not Specified'}
     ROAST PROFILE: {request_data.roast_profile or 'Not Specified'}
     BEAN DESCRIPTION: {request_data.description or 'No Bean Description'}
@@ -306,7 +394,7 @@ async def generate_brew_recipe(
 
     BREWING GEAR AND PARAMETERS:
     DRY DOSE: {request_data.parameters.dose_g}g
-    BREW WATER RATIO: {f"1:{request_data.parameters.water_to_coffee_ratio}" if request_data.parameters.water_to_coffee_ratio else "Decide the optimal ratio based on the coffee parameters (normally between 1:15 and 1:17)"}
+    BREW WATER RATIO: {f"1:{request_data.parameters.water_to_coffee_ratio}" if request_data.parameters.water_to_coffee_ratio else "Decide the optimal ratio based on the coffee parameters (normally between 1:15 and 1:17). IMPORTANT: if the user's historical brewing notes below consistently use a different ratio, follow the user's demonstrated ratio instead of the 1:15-1:17 default."}
     BREWER MODEL: {request_data.parameters.brewer}
     GRINDER MODEL: {request_data.parameters.grinder}
 
@@ -322,7 +410,7 @@ async def generate_brew_recipe(
 
     try:
         # PydanticAI execution
-        agent = _get_agent()
+        agent = _get_agent(history_analysis=history_analysis)
         result = await agent.run(prompt)
         return result.output
     except Exception as e:

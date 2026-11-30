@@ -14,7 +14,7 @@ Kissaten is a coffee bean database and search application that scrapes coffee be
 ## Architecture (key facts, not an exhaustive tree)
 
 - `src/kissaten/scrapers/` holds one module per roaster (~400 scrapers), plus `base.py` (`BaseScraper`), `shopify_base.py`, `registry.py` (roaster registry), and per-platform patterns documented in the `shopify-scraper` / `squarespace-scraper` / `non-shopify-scraper` skills.
-- `src/kissaten/api/` is the DB + API layer: `db.py` owns the DuckDB connection, `main.py` owns the FastAPI routes, `fx.py` currency handling, plus `ai_search.py`, `brew_assistant.py`, `podcasts.py`, `beanconqueror_share.py`.
+- `src/kissaten/api/` is the DB + API layer: `db.py` owns the DuckDB connection, `main.py` owns the FastAPI routes, `fx.py` currency handling, plus `ai_search.py`, `brew_assistant.py`, `brew_context.py` (server-side curation of the user's tasting history for brew-assistant prompts: pre-filter → Jev relevance fan-out → policy → enriched lines), `podcasts.py`, `beanconqueror_share.py`.
 - `src/kissaten/database/` holds static mappings/data assets (country codes, region mappings, varietal/processing/tasting-note mappings) — not a database class.
 - `src/kissaten/schemas/` holds the Pydantic models (`coffee_bean.py`, `roaster.py`, `search.py`, `api_models.py`, `scraping_session.py`, `podcast.py`, `ai_search.py`, `geography_models.py`).
 - `src/kissaten/services/` (geocoding), `src/kissaten/cli/` (Typer CLI), `src/kissaten/cache/`, `src/kissaten/ai/`, `src/kissaten/dedup/`.
