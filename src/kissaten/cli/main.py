@@ -3334,6 +3334,81 @@ def deduplicate_mappings(
         raise typer.Exit(code=1)
 
 
+@app.command()
+def deduplicate_tasting_notes(
+    dry_run: bool = typer.Option(
+        False,
+        "--dry-run",
+        help="Build and print the alias report without writing the checked-in asset.",
+    ),
+    report: Path | None = typer.Option(
+        None,
+        "--report",
+        help="Write the full alias mapping JSON to this path.",
+    ),
+    apply: bool = typer.Option(
+        False,
+        "--apply",
+        help="Write the checked-in alias asset (src/kissaten/database/tasting_note_aliases.json).",
+    ),
+):
+    """Build the canonical tasting-note alias map from the categorised CSV.
+
+    Groups notes by a plural/spelling key (``Raisin``/``Raisins``,
+    ``Wine Gum``/``Winegum``/``Wine Gums``) and prints each merged group. The
+    output is a non-destructive alias map: raw bean JSON is never rewritten.
+
+    Without ``--apply`` no checked-in files are written; ``--report`` only
+    writes the JSON path you pass. The command is idempotent.
+    """
+    setup_logging(verbose=False)
+    from ..ai.tasting_note_normalization import build_tasting_note_aliases, build_tasting_note_groups
+
+    base = Path(__file__).parent.parent / "database"
+    csv_path = base / "tasting_notes_categorized.csv"
+    if not csv_path.exists():
+        console.print(f"[red]Tasting note CSV not found: {csv_path}[/red]")
+        raise typer.Exit(code=1)
+
+    alias_data = build_tasting_note_aliases(csv_path)
+    groups = build_tasting_note_groups(csv_path)
+    merged_groups = [group for group in groups if not group["keep_distinct"]]
+    kept_distinct = [group for group in groups if group["keep_distinct"]]
+
+    console.print(f"\n[bold]Tasting note canonicalisation: {csv_path.name}[/bold]")
+    console.print(f"  aliases: {len(alias_data['aliases'])}")
+    console.print(f"  canonical groups: {len(merged_groups)}")
+    console.print(f"  category overrides: {len(alias_data['category_overrides'])}")
+    console.print(f"  kept distinct: {len(kept_distinct)}")
+
+    table = Table(title="Tasting note alias groups")
+    table.add_column("Canonical", style="cyan", no_wrap=True)
+    table.add_column("Raw notes")
+    for group in sorted(merged_groups, key=lambda value: value["canonical"]):
+        table.add_row(group["canonical"], ", ".join(group["raw_notes"]))
+    console.print(table)
+
+    if kept_distinct:
+        kept_table = Table(title="Deliberately kept distinct")
+        kept_table.add_column("Group")
+        for group in sorted(kept_distinct, key=lambda value: value["key"]):
+            kept_table.add_row(", ".join(group["raw_notes"]))
+        console.print(kept_table)
+
+    if report is not None:
+        with open(report, "w", encoding="utf-8") as f:
+            json.dump(alias_data, f, indent=2, ensure_ascii=False)
+        console.print(f"[green]Wrote alias report: {report}[/green]")
+
+    if apply and not dry_run:
+        target = base / "tasting_note_aliases.json"
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(alias_data, f, indent=2, ensure_ascii=False)
+        console.print(f"[green]Wrote alias asset: {target}[/green]")
+    elif dry_run:
+        console.print("\n[green]Dry run complete: no checked-in files written.[/green]")
+
+
 def _review_diffjson_filename(url: str) -> str:
     """Generate a diffjson filename for a review decision.
 

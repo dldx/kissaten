@@ -1,3 +1,4 @@
+import csv
 import glob
 import hashlib
 import json
@@ -13,6 +14,7 @@ from typing import Any
 import duckdb
 from rich.console import Console
 
+from kissaten.ai.tasting_note_normalization import load_tasting_note_aliases, normalize_tasting_note
 from kissaten.scrapers import get_registry
 
 # Initialize Rich console for formatted output
@@ -420,12 +422,13 @@ def _register_udfs() -> None:
     in DuckDB 1.3.x), we fall back to ignoring the 'already exists' error.
     """
     _udfs = [
-        ("get_canonical_state",    get_canonical_state,    [str, str],      str, {"null_handling": "special"}),
-        ("get_canonical_farm",     get_canonical_farm,     [str, str, str], str, {"null_handling": "special"}),
-        ("normalize_farm_name",    normalize_farm_name,    [str],           str, {}),
-        ("normalize_region_name",  normalize_region_name,  [str],           str, {}),
-        ("normalize_process_name", normalize_process_name, [str],           str, {}),
-        ("normalize_varietal_name",normalize_varietal_name,[str],           str, {}),
+        ("get_canonical_state", get_canonical_state, [str, str], str, {"null_handling": "special"}),
+        ("get_canonical_farm", get_canonical_farm, [str, str, str], str, {"null_handling": "special"}),
+        ("normalize_farm_name", normalize_farm_name, [str], str, {}),
+        ("normalize_region_name", normalize_region_name, [str], str, {}),
+        ("normalize_process_name", normalize_process_name, [str], str, {}),
+        ("normalize_varietal_name", normalize_varietal_name, [str], str, {}),
+        ("normalize_tasting_note", normalize_tasting_note, [str], str, {}),
     ]
     for name, func, params, ret, kwargs in _udfs:
         try:
@@ -463,29 +466,39 @@ def _api_mode_schema_warnings() -> None:
         # warn the operator but keep serving.
         expected = {
             "tables": {
-                "coffee_beans", "origins", "price_options", "roasters",
-                "country_codes", "roaster_location_codes",
-                "tasting_notes_categories", "processed_files",
-                "currency_rates", "varietal_mappings", "coffee_varietals",
+                "coffee_beans",
+                "origins",
+                "price_options",
+                "roasters",
+                "country_codes",
+                "roaster_location_codes",
+                "tasting_notes_categories",
+                "processed_files",
+                "currency_rates",
+                "varietal_mappings",
+                "coffee_varietals",
             },
             "roasters_columns": {"description"},
             "origins_columns": {
-                "process_slug", "process_common_slug",
-                "variety_canonical_slugs", "state_canonical_slug",
-                "region_normalized", "farm_normalized",
-                "state_canonical", "state_canonical_slug",
-                "farm_canonical", "process_slug", "process_common_slug",
+                "process_slug",
+                "process_common_slug",
+                "variety_canonical_slugs",
+                "state_canonical_slug",
+                "region_normalized",
+                "farm_normalized",
+                "state_canonical",
+                "state_canonical_slug",
+                "farm_canonical",
+                "process_slug",
+                "process_common_slug",
             },
         }
-        rows = conn.execute(
-            "SELECT table_name FROM information_schema.tables WHERE table_schema = 'main'"
-        ).fetchall()
+        rows = conn.execute("SELECT table_name FROM information_schema.tables WHERE table_schema = 'main'").fetchall()
         existing = {r[0] for r in rows}
         missing_tables = expected["tables"] - existing
         if missing_tables:
             logger.warning(
-                "Production DB is missing expected tables %s. "
-                "Run `kissaten refresh` to bring the schema up to date.",
+                "Production DB is missing expected tables %s. Run `kissaten refresh` to bring the schema up to date.",
                 sorted(missing_tables),
             )
 
@@ -494,8 +507,7 @@ def _api_mode_schema_warnings() -> None:
             missing_cols = expected["roasters_columns"] - cols
             if missing_cols:
                 logger.warning(
-                    "Production DB roasters table is missing expected columns %s. "
-                    "Run `kissaten refresh` to backfill.",
+                    "Production DB roasters table is missing expected columns %s. Run `kissaten refresh` to backfill.",
                     sorted(missing_cols),
                 )
 
@@ -504,8 +516,7 @@ def _api_mode_schema_warnings() -> None:
             missing_cols = expected["origins_columns"] - cols
             if missing_cols:
                 logger.warning(
-                    "Production DB origins table is missing expected columns %s. "
-                    "Run `kissaten refresh` to migrate.",
+                    "Production DB origins table is missing expected columns %s. Run `kissaten refresh` to migrate.",
                     sorted(missing_cols),
                 )
 
@@ -538,9 +549,7 @@ def ensure_views():
         # Skip silently when the roasters table hasn't been created yet
         # (e.g. fresh DuckDB file at module-import time). The view will be
         # created by init_database() once the schema exists.
-        exists = conn.execute(
-            "SELECT 1 FROM information_schema.tables WHERE table_name = 'roasters'"
-        ).fetchone()
+        exists = conn.execute("SELECT 1 FROM information_schema.tables WHERE table_name = 'roasters'").fetchone()
         if not exists:
             return
         conn.execute("DROP VIEW IF EXISTS roasters_with_location")
@@ -567,14 +576,16 @@ def ensure_roasters_description_column():
     """
     if not _use_rw_db:
         try:
-            cols = {r[0] for r in conn.execute(
-                "SELECT column_name FROM information_schema.columns "
-                "WHERE table_name = 'roasters' AND table_schema = 'main'"
-            ).fetchall()}
+            cols = {
+                r[0]
+                for r in conn.execute(
+                    "SELECT column_name FROM information_schema.columns "
+                    "WHERE table_name = 'roasters' AND table_schema = 'main'"
+                ).fetchall()
+            }
             if "description" not in cols:
                 logger.warning(
-                    "Production DB roasters.description column is missing; "
-                    "run `kissaten refresh` to add it."
+                    "Production DB roasters.description column is missing; run `kissaten refresh` to add it."
                 )
         except Exception as e:
             logger.warning(f"API-mode roasters.description check failed: {e}")
@@ -618,16 +629,17 @@ def ensure_indexing_columns():
     if not _use_rw_db:
         # Refresh has already created / migrated these columns; just verify.
         try:
-            cols = {r[0] for r in conn.execute(
-                "SELECT column_name FROM information_schema.columns "
-                "WHERE table_name = 'origins' AND table_schema = 'main'"
-            ).fetchall()}
-            missing = {"process_slug", "process_common_slug",
-                       "variety_canonical_slugs", "state_canonical_slug"} - cols
+            cols = {
+                r[0]
+                for r in conn.execute(
+                    "SELECT column_name FROM information_schema.columns "
+                    "WHERE table_name = 'origins' AND table_schema = 'main'"
+                ).fetchall()
+            }
+            missing = {"process_slug", "process_common_slug", "variety_canonical_slugs", "state_canonical_slug"} - cols
             if missing:
                 logger.warning(
-                    "Production DB origins is missing indexing columns %s; "
-                    "run `kissaten refresh` to migrate.",
+                    "Production DB origins is missing indexing columns %s; run `kissaten refresh` to migrate.",
                     sorted(missing),
                 )
         except Exception as e:
@@ -635,7 +647,9 @@ def ensure_indexing_columns():
         return
     try:
         # Check if origins table exists
-        table_check = conn.execute("SELECT table_name FROM information_schema.tables WHERE table_name = 'origins'").fetchone()
+        table_check = conn.execute(
+            "SELECT table_name FROM information_schema.tables WHERE table_name = 'origins'"
+        ).fetchone()
         if not table_check:
             return
 
@@ -650,7 +664,9 @@ def ensure_indexing_columns():
         if "process_common_slug" not in columns:
             print("Adding process_common_slug column to origins table...")
             conn.execute("ALTER TABLE origins ADD COLUMN process_common_slug VARCHAR")
-            conn.execute("UPDATE origins SET process_common_slug = normalize_process_name(process_common_name) WHERE process_common_slug IS NULL")
+            conn.execute(
+                "UPDATE origins SET process_common_slug = normalize_process_name(process_common_name) WHERE process_common_slug IS NULL"
+            )
 
         if "variety_canonical_slugs" not in columns:
             print("Adding variety_canonical_slugs column to origins table...")
@@ -801,9 +817,7 @@ def filter_unprocessed_files(
         # in the fetched set is unprocessed.
         columns = "file_path, checksum" if check_checksum else "file_path"
         if file_type is not None:
-            rows = conn.execute(
-                f"SELECT {columns} FROM processed_files WHERE file_type = ?", [file_type]
-            ).fetchall()
+            rows = conn.execute(f"SELECT {columns} FROM processed_files WHERE file_type = ?", [file_type]).fetchall()
         else:
             rows = conn.execute(f"SELECT {columns} FROM processed_files").fetchall()
 
@@ -1045,7 +1059,9 @@ async def init_database(incremental: bool = False, check_for_changes: bool = Fal
         conn.execute("ALTER TABLE origins ADD COLUMN state_canonical VARCHAR")
         print("Added state_canonical column to existing origins table")
         # Populate for existing rows
-        conn.execute("UPDATE origins SET state_canonical = get_canonical_state(country, region) WHERE state_canonical IS NULL")
+        conn.execute(
+            "UPDATE origins SET state_canonical = get_canonical_state(country, region) WHERE state_canonical IS NULL"
+        )
     except Exception:
         pass
 
@@ -1086,7 +1102,9 @@ async def init_database(incremental: bool = False, check_for_changes: bool = Fal
     try:
         conn.execute("ALTER TABLE origins ADD COLUMN process_common_slug VARCHAR")
         print("Added process_common_slug column to existing origins table")
-        conn.execute("UPDATE origins SET process_common_slug = normalize_process_name(process_common_name) WHERE process_common_slug IS NULL")
+        conn.execute(
+            "UPDATE origins SET process_common_slug = normalize_process_name(process_common_name) WHERE process_common_slug IS NULL"
+        )
     except Exception:
         pass
 
@@ -1483,9 +1501,7 @@ async def apply_diffjson_updates(
             if bean_id is None:
                 continue
 
-            update_data = diff_update.model_dump(
-                exclude_none=True, exclude={"url", "scraped_at", "scraper_version"}
-            )
+            update_data = diff_update.model_dump(exclude_none=True, exclude={"url", "scraped_at", "scraper_version"})
             if not update_data:
                 continue
 
@@ -2128,7 +2144,7 @@ async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_
                             console.print(
                                 f"[yellow]  Found {len(diffjson_files_to_reprocess)} diffjson files "
                                 "to re-apply for changed beans[/yellow]"
-                             )
+                            )
 
                             for diffjson_path in diffjson_files_to_reprocess:
                                 relative_path = str(Path(diffjson_path).relative_to(data_dir))
@@ -2707,6 +2723,60 @@ async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_
         raise
 
 
+def _clean_category_value(value: Any) -> str | None:
+    """Treat the literal string ``null`` (any case) and blanks as ``None``."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text or text.lower() == "null":
+        return None
+    return text
+
+
+def _parse_confidence(value: Any) -> float | None:
+    """Coerce a category confidence to ``float``; blanks/invalid -> ``None``."""
+    if value is None:
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def build_tasting_note_rows(csv_path: Path) -> list[tuple[str, str | None, str | None, str | None, float | None]]:
+    """Read the categorised tasting-notes CSV into DB row tuples.
+
+    Returns one tuple per CSV row (in file order) shaped for
+    ``tasting_notes_categories``: ``(tasting_note, primary, secondary,
+    tertiary, confidence)``. Category cells holding the literal string
+    ``"null"`` (any case) or blank become ``None``, and any canonical note with
+    an entry in the alias asset's ``category_overrides`` takes that override's
+    categories and confidence. Raw rows are kept — canonicalisation happens at
+    query time via :func:`normalize_tasting_note`.
+    """
+    overrides = load_tasting_note_aliases()["category_overrides"]
+    rows: list[tuple[str, str | None, str | None, str | None, float | None]] = []
+
+    with open(csv_path, encoding="utf-8", newline="") as f:
+        for raw in csv.DictReader(f):
+            note = (raw.get("tasting_note") or "").strip()
+            primary = _clean_category_value(raw.get("primary_category"))
+            secondary = _clean_category_value(raw.get("secondary_category"))
+            tertiary = _clean_category_value(raw.get("tertiary_category"))
+            confidence = _parse_confidence(raw.get("confidence"))
+
+            override = overrides.get(note)
+            if override is not None:
+                primary = _clean_category_value(override.get("primary_category"))
+                secondary = _clean_category_value(override.get("secondary_category"))
+                tertiary = _clean_category_value(override.get("tertiary_category"))
+                confidence = _parse_confidence(override.get("confidence"))
+
+            rows.append((note, primary, secondary, tertiary, confidence))
+
+    return rows
+
+
 async def load_tasting_notes_categories():
     """Load tasting notes categorizations from CSV file into database."""
     csv_file_path = Path(__file__).parent.parent / "database" / "tasting_notes_categorized.csv"
@@ -2718,14 +2788,16 @@ async def load_tasting_notes_categories():
         return
 
     try:
+        rows = build_tasting_note_rows(csv_file_path)
+
         # Clear existing data first
         conn.execute("DELETE FROM tasting_notes_categories")
 
         # Load data from CSV
-        conn.execute(f"""
-            INSERT INTO tasting_notes_categories
-            SELECT * FROM read_csv_auto('{csv_file_path}')
-        """)
+        conn.executemany(
+            "INSERT INTO tasting_notes_categories VALUES (?, ?, ?, ?, ?)",
+            rows,
+        )
 
         # Create the comprehensive view that joins coffee beans with categorized tasting notes
         conn.execute("""
@@ -2746,7 +2818,7 @@ async def load_tasting_notes_categories():
                     tnc.confidence
                 FROM coffee_beans cb,
                      unnest(cb.tasting_notes) as note_table(note)
-                INNER JOIN tasting_notes_categories tnc ON note_table.note = tnc.tasting_note
+                INNER JOIN tasting_notes_categories tnc ON normalize_tasting_note(note_table.note) = tnc.tasting_note
                 WHERE cb.tasting_notes IS NOT NULL
             ) tnc ON cb.id = tnc.bean_id
             GROUP BY cb.id, cb.name, cb.roaster, cb.url, cb.is_single_origin,

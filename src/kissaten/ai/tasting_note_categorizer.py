@@ -24,6 +24,8 @@ import logfire
 from pydantic import BaseModel, Field, model_validator
 from pydantic_ai import Agent
 
+from kissaten.ai.tasting_note_normalization import tasting_note_key
+
 # Load environment variables from .env file
 dotenv.load_dotenv()
 
@@ -350,8 +352,18 @@ Extract the canonical flavor name for each of these {len(tasting_notes)} notes:
         all_db_notes = set(self.get_unique_tasting_notes_from_db())
         existing_categorizations = self.get_existing_categorizations()
 
-        # Always process notes that are in the DB but not yet in our CSV
-        new_notes = all_db_notes - set(existing_categorizations.keys())
+        # Always process notes that are in the DB but not yet in our CSV.
+        # Compare on the canonical plural/spelling key rather than raw strings so
+        # a variant like "Raisins"/"Dates" for an already-curated "Raisin"/"Date"
+        # no longer regrows the CSV with a new row each run. The raw note is still
+        # processed when its key is unknown to the CSV; a genuinely stale variant
+        # is handled separately by get_stale_notes.
+        existing_keys = {tasting_note_key(note) for note in existing_categorizations}
+        new_notes = {
+            note
+            for note in (all_db_notes - set(existing_categorizations.keys()))
+            if tasting_note_key(note) not in existing_keys
+        }
 
         if not update_tertiary:
             logger.info(f"Default mode: processing {len(new_notes)} new notes.")

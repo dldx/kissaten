@@ -806,7 +806,9 @@ def build_coffee_bean_filters(filter_params: FilterParams, use_scoring: bool = F
     if filter_params.min_elevation is not None or filter_params.max_elevation is not None:
         elev_conditions = []
         elev_params = []
-        max_elev_subquery = "(SELECT MAX(o.elevation_max) FROM origins o WHERE o.bean_id = cb.id AND o.elevation_max > 0)"
+        max_elev_subquery = (
+            "(SELECT MAX(o.elevation_max) FROM origins o WHERE o.bean_id = cb.id AND o.elevation_max > 0)"
+        )
         if filter_params.min_elevation is not None:
             elev_conditions.append(f"{max_elev_subquery} >= ?")
             elev_params.append(filter_params.min_elevation)
@@ -854,7 +856,6 @@ sentry_sdk.init(
     # see https://docs.sentry.io/platforms/python/data-management/data-collected/ for more info
     send_default_pii=True,
 )
-
 
 
 # Initialize database and load data on startup
@@ -1047,7 +1048,7 @@ def parse_boolean_search_query_for_field(
         """
         category_sql = (
             "EXISTS (SELECT 1 FROM unnest(cb.tasting_notes) AS t(note) "
-            "JOIN tasting_notes_categories tnc ON lower(tnc.tasting_note) = lower(note) "
+            "JOIN tasting_notes_categories tnc ON lower(tnc.tasting_note) = lower(normalize_tasting_note(note)) "
             "WHERE (lower(tnc.primary_category) LIKE lower(?) "
             "OR lower(tnc.secondary_category) LIKE lower(?) "
             "OR lower(tnc.tertiary_category) LIKE lower(?)) "
@@ -1068,8 +1069,7 @@ def parse_boolean_search_query_for_field(
             # Exact match: literal-only escape hatch, never expanded.
             if "array_to_string" in field_expression:
                 condition = (
-                    "EXISTS (SELECT 1 FROM unnest(cb.tasting_notes) AS t(note) "
-                    f"WHERE lower(note) = lower({param_sql}))"
+                    f"EXISTS (SELECT 1 FROM unnest(cb.tasting_notes) AS t(note) WHERE lower(note) = lower({param_sql}))"
                 )
             else:
                 condition = f"{field_expression} ILIKE {param_sql}"
@@ -1368,6 +1368,7 @@ def get_roaster_slug_from_db(roaster_name: str) -> str:
         if scraper_info.roaster_name == roaster_name:
             return scraper_info.directory_name
     from kissaten.api.utils import slugify_roaster
+
     return slugify_roaster(roaster_name)
 
 
@@ -1418,7 +1419,12 @@ def get_hierarchical_location_codes(target_location: str) -> list[str]:
                 if region_code:
                     hierarchy.append(region_code)
                     # Special case: add EU code for EU countries
-                    if region_code == "XE" and code not in ["GB", "NO", "CH", "UA"]:  # UK, Norway, Switzerland, Ukraine are not in EU
+                    if region_code == "XE" and code not in [
+                        "GB",
+                        "NO",
+                        "CH",
+                        "UA",
+                    ]:  # UK, Norway, Switzerland, Ukraine are not in EU
                         hierarchy.append("EU")
 
             location_hierarchy[code] = hierarchy
@@ -1726,8 +1732,7 @@ def _best_uniqueness_insight(
     )
 
     global_counts: dict[str, int] = {
-        cat: sum(roaster_map.values())
-        for cat, roaster_map in per_roaster_category_counts.items()
+        cat: sum(roaster_map.values()) for cat, roaster_map in per_roaster_category_counts.items()
     }
     global_total = sum(global_counts.values())
     if global_total == 0:
@@ -1752,9 +1757,7 @@ def _best_uniqueness_insight(
         # is below this roaster's. Roasters with zero count for this category
         # are excluded — same semantics as the original flavour-only impl.
         shares = [
-            cnt * 100.0 / per_roaster_totals[r]
-            for r, cnt in roaster_map.items()
-            if per_roaster_totals.get(r, 0) > 0
+            cnt * 100.0 / per_roaster_totals[r] for r, cnt in roaster_map.items() if per_roaster_totals.get(r, 0) > 0
         ]
         if not shares:
             continue
@@ -1801,8 +1804,8 @@ def _aggregate_categorised_counts(
         if not category:
             continue
         per_roaster_category_counts.setdefault(category, {})
-        per_roaster_category_counts[category][roaster] = (
-            per_roaster_category_counts[category].get(roaster, 0) + int(count)
+        per_roaster_category_counts[category][roaster] = per_roaster_category_counts[category].get(roaster, 0) + int(
+            count
         )
         per_roaster_totals[roaster] = per_roaster_totals.get(roaster, 0) + int(count)
     return per_roaster_category_counts, per_roaster_totals
@@ -1838,7 +1841,7 @@ def _compute_uniqueness_report(
             SELECT cb.roaster, tnc.primary_category, COUNT(*) as n
             FROM coffee_beans cb
             JOIN LATERAL unnest(cb.tasting_notes) AS u(note) ON TRUE
-            JOIN tasting_notes_categories tnc ON tnc.tasting_note = u.note
+            JOIN tasting_notes_categories tnc ON tnc.tasting_note = normalize_tasting_note(u.note)
             WHERE cb.tasting_notes IS NOT NULL
               AND tnc.primary_category IS NOT NULL
               AND tnc.primary_category NOT IN ('Taste Basics', 'Mouthfeel', 'Amplitude')
@@ -1850,7 +1853,7 @@ def _compute_uniqueness_report(
             SELECT cb.roaster, COUNT(*) as n
             FROM coffee_beans cb
             JOIN LATERAL unnest(cb.tasting_notes) AS u(note) ON TRUE
-            JOIN tasting_notes_categories tnc ON tnc.tasting_note = u.note
+            JOIN tasting_notes_categories tnc ON tnc.tasting_note = normalize_tasting_note(u.note)
             WHERE cb.tasting_notes IS NOT NULL
               AND tnc.primary_category IS NOT NULL
               AND tnc.primary_category NOT IN ('Taste Basics', 'Mouthfeel', 'Amplitude')
@@ -1900,12 +1903,8 @@ def _compute_uniqueness_report(
     ).fetchall()
     if origin_rows:
         # Country code -> display name lookup (one-shot)
-        name_rows = conn.execute(
-            "SELECT alpha_2, name FROM country_codes WHERE alpha_2 IS NOT NULL"
-        ).fetchall()
-        country_names: dict[str, str] = {
-            (r[0] or "").upper(): r[1] for r in name_rows if r[1]
-        }
+        name_rows = conn.execute("SELECT alpha_2, name FROM country_codes WHERE alpha_2 IS NOT NULL").fetchall()
+        country_names: dict[str, str] = {(r[0] or "").upper(): r[1] for r in name_rows if r[1]}
         origin_prc: dict[str, dict[str, int]] = {}
         origin_prt: dict[str, int] = {}
         for roaster, country, n in origin_rows:
@@ -2048,6 +2047,7 @@ async def health_check():
     """Health check endpoint."""
     return {"status": "healthy", "message": "Kissaten API is running"}
 
+
 @app.get("/v1/stats", response_model=APIResponse[dict])
 @cached(cache=SimpleMemoryCache, ttl=3600)
 async def get_global_stats():
@@ -2068,7 +2068,7 @@ async def get_global_stats():
         """
 
         # Total flavour descriptors
-        flavours_query = "SELECT COUNT(DISTINCT tasting_note) FROM tasting_notes_categories"
+        flavours_query = "SELECT COUNT(DISTINCT normalize_tasting_note(tasting_note)) FROM tasting_notes_categories"
 
         # Total countries roasters are based in
         roaster_countries_query = "SELECT COUNT(DISTINCT location) FROM roasters WHERE active = true"
@@ -2355,7 +2355,9 @@ async def search_coffee_beans(
 
     # The main query also uses the unified filter_clause for consistency.
     # Pre-build the parameterized currency SQL fragments (must be before the f-string below).
-    price_sql, lb_price_sql, currency_sql, price_converted_sql, currency_params = _build_currency_select_sql(convert_to_currency)
+    price_sql, lb_price_sql, currency_sql, price_converted_sql, currency_params = _build_currency_select_sql(
+        convert_to_currency
+    )
     main_query = f"""
         WITH largest_bag AS (
             SELECT DISTINCT ON (bean_id)
@@ -2392,7 +2394,7 @@ async def search_coffee_beans(
             (
                 SELECT list(struct_pack(
                     note := note_value,
-                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = note_value LIMIT 1)
+                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = normalize_tasting_note(note_value) LIMIT 1)
                 ))
                 FROM unnest(sb.tasting_notes) AS u(note_value)
             ) AS tasting_notes_with_categories,
@@ -2688,7 +2690,9 @@ async def search_beans_by_paths(
     total_pages = (total_count + per_page - 1) // per_page if per_page > 0 else 0
 
     # Build the main query. Pre-build the parameterized currency SQL fragments first.
-    price_sql, lb_price_sql, currency_sql, price_converted_sql, currency_params = _build_currency_select_sql(convert_to_currency)
+    price_sql, lb_price_sql, currency_sql, price_converted_sql, currency_params = _build_currency_select_sql(
+        convert_to_currency
+    )
     main_query = f"""
         WITH largest_bag AS (
             SELECT DISTINCT ON (bean_id)
@@ -2719,7 +2723,7 @@ async def search_beans_by_paths(
             (
                 SELECT list(struct_pack(
                     note := note_value,
-                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = note_value LIMIT 1)
+                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = normalize_tasting_note(note_value) LIMIT 1)
                 ))
                 FROM unnest(sb.tasting_notes) AS u(note_value)
             ) AS tasting_notes_with_categories,
@@ -2983,9 +2987,7 @@ async def get_roasters():
 @cached(cache=SimpleMemoryCache)
 async def get_roaster_detail(
     roaster_slug: str,
-    convert_to_currency: str | None = Query(
-        None, description="Currency to convert prices to (e.g. USD, EUR)"
-    ),
+    convert_to_currency: str | None = Query(None, description="Currency to convert prices to (e.g. USD, EUR)"),
     include_unreviewed: bool = Query(False, description="Include rows pending human review (admin only)"),
 ):
     """Get detailed information for a specific roaster, including all associated beans and statistics."""
@@ -3096,7 +3098,7 @@ async def get_roaster_detail(
             (
                 SELECT list(struct_pack(
                     note := note_value,
-                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = note_value LIMIT 1)
+                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = normalize_tasting_note(note_value) LIMIT 1)
                 ))
                 FROM unnest(cb.tasting_notes) AS u(note_value)
             ) AS tasting_notes_with_categories,
@@ -3113,14 +3115,33 @@ async def get_roaster_detail(
     ).fetchall()
 
     columns = [
-        "id", "name", "roaster", "url", "is_single_origin",
-        "roast_level", "roast_profile", "weight", "price", "currency",
-        "is_decaf", "cupping_score", "is_tasting_kit", "requires_review",
+        "id",
+        "name",
+        "roaster",
+        "url",
+        "is_single_origin",
+        "roast_level",
+        "roast_profile",
+        "weight",
+        "price",
+        "currency",
+        "is_decaf",
+        "cupping_score",
+        "is_tasting_kit",
+        "requires_review",
         "tasting_notes_with_categories",
-        "description", "in_stock", "scraped_at", "scraper_version", "image_url",
-        "clean_url_slug", "bean_url_path", "date_added",
-        "price_paid_for_green_coffee", "currency_of_price_paid_for_green_coffee",
-        "roaster_country_code", "roaster_location",
+        "description",
+        "in_stock",
+        "scraped_at",
+        "scraper_version",
+        "image_url",
+        "clean_url_slug",
+        "bean_url_path",
+        "date_added",
+        "price_paid_for_green_coffee",
+        "currency_of_price_paid_for_green_coffee",
+        "roaster_country_code",
+        "roaster_location",
     ]
 
     coffee_beans: list[APISearchResult] = []
@@ -3147,7 +3168,9 @@ async def get_roaster_detail(
                     bean_dict["price"] = round(converted, 2)
                     bean_dict["currency"] = target_currency
 
-            if bean_dict.get("price_paid_for_green_coffee") is not None and bean_dict.get("currency_of_price_paid_for_green_coffee"):
+            if bean_dict.get("price_paid_for_green_coffee") is not None and bean_dict.get(
+                "currency_of_price_paid_for_green_coffee"
+            ):
                 converted_green = convert_price(
                     conn,
                     bean_dict["price_paid_for_green_coffee"],
@@ -3172,10 +3195,19 @@ async def get_roaster_detail(
         origins_results = conn.execute(origins_query, [bean_dict["id"]]).fetchall()
         origins = [
             APIBean(
-                country=r[0], region=r[1], producer=r[2], farm=r[3],
-                elevation_min=r[4], elevation_max=r[5], process=r[6],
-                variety=r[7], variety_canonical=r[8], harvest_date=r[9],
-                latitude=r[10], longitude=r[11], country_full_name=r[12],
+                country=r[0],
+                region=r[1],
+                producer=r[2],
+                farm=r[3],
+                elevation_min=r[4],
+                elevation_max=r[5],
+                process=r[6],
+                variety=r[7],
+                variety_canonical=r[8],
+                harvest_date=r[9],
+                latitude=r[10],
+                longitude=r[11],
+                country_full_name=r[12],
             )
             for r in origins_results
         ]
@@ -3252,7 +3284,7 @@ async def get_roaster_detail(
         """
         SELECT note, COUNT(*) as frequency
         FROM (
-            SELECT unnest(cb.tasting_notes) as note
+            SELECT normalize_tasting_note(unnest(cb.tasting_notes)) as note
             FROM coffee_beans cb
             WHERE cb.roaster = ?
               AND cb.tasting_notes IS NOT NULL
@@ -3275,7 +3307,7 @@ async def get_roaster_detail(
         SELECT COUNT(*) as total
         FROM coffee_beans cb
         JOIN LATERAL unnest(cb.tasting_notes) AS u(note) ON TRUE
-        JOIN tasting_notes_categories tnc ON tnc.tasting_note = u.note
+        JOIN tasting_notes_categories tnc ON tnc.tasting_note = normalize_tasting_note(u.note)
         WHERE cb.roaster = ?
           AND cb.tasting_notes IS NOT NULL
           AND tnc.primary_category IS NOT NULL
@@ -3292,7 +3324,7 @@ async def get_roaster_detail(
                 SELECT tnc.primary_category, COUNT(*) as count
                 FROM coffee_beans cb
                 JOIN LATERAL unnest(cb.tasting_notes) AS u(note) ON TRUE
-                JOIN tasting_notes_categories tnc ON tnc.tasting_note = u.note
+                JOIN tasting_notes_categories tnc ON tnc.tasting_note = normalize_tasting_note(u.note)
                 WHERE cb.roaster = ?
                   AND cb.tasting_notes IS NOT NULL
                   AND tnc.primary_category IS NOT NULL
@@ -3334,10 +3366,7 @@ async def get_roaster_detail(
         """,
         [roaster_name],
     ).fetchall()
-    roast_distribution = [
-        RoastLevelCount(roast_level=row[0], count=int(row[1]))
-        for row in roast_distribution_rows
-    ]
+    roast_distribution = [RoastLevelCount(roast_level=row[0], count=int(row[1])) for row in roast_distribution_rows]
 
     # Step 10: Multi-dimensional uniqueness report — for each of flavour, origin,
     # process, and varietal dimensions, find the category where this roaster most
@@ -3867,7 +3896,7 @@ async def get_country_detail(country_code: str):
         query_count += 1
 
         if not ENABLE_PROFILING:
-             return conn.execute(query, params) if params is not None else conn.execute(query)
+            return conn.execute(query, params) if params is not None else conn.execute(query)
 
         profile_file = f"duckdb_profile_{request_id}_country_q{query_count}.json"
         conn.execute("PRAGMA enable_profiling = 'json'")
@@ -3956,7 +3985,7 @@ async def get_country_detail(country_code: str):
                 note,
                 COUNT(DISTINCT bean_id) as frequency
             FROM (
-                SELECT unnest(tasting_notes) as note, bean_id
+                SELECT normalize_tasting_note(unnest(tasting_notes)) as note, bean_id
                 FROM {temp_table}
             )
             GROUP BY note
@@ -4171,9 +4200,7 @@ async def get_region_detail(country_code: str, region_slug: str):
             # region_normalized.  Using OR would leak rows whose raw slug
             # matches but whose canonical slug belongs to a different group
             # (e.g. region='Sidama Bensa' → canonical='sidama', not 'sidama-bensa').
-            region_filter_sql = (
-                "o.country = ? AND COALESCE(o.state_canonical_slug, o.region_normalized) = ?"
-            )
+            region_filter_sql = "o.country = ? AND COALESCE(o.state_canonical_slug, o.region_normalized) = ?"
             filter_params = [country_code, region_slug]
 
         profiled_execute(
@@ -4308,7 +4335,7 @@ async def get_region_detail(country_code: str, region_slug: str):
                 note,
                 COUNT(DISTINCT bean_id) as frequency
             FROM (
-                SELECT unnest(cb.tasting_notes) as note, cb.id as bean_id
+                SELECT normalize_tasting_note(unnest(cb.tasting_notes)) as note, cb.id as bean_id
                 FROM {temp_table} t
                 JOIN coffee_beans cb ON t.bean_id = cb.id
             )
@@ -4415,7 +4442,7 @@ async def get_farm_detail(
         query_count += 1
 
         if not ENABLE_PROFILING:
-             return conn.execute(query, params) if params is not None else conn.execute(query)
+            return conn.execute(query, params) if params is not None else conn.execute(query)
 
         profile_file = f"duckdb_profile_{request_id}_farm_q{query_count}.json"
         conn.execute("PRAGMA enable_profiling = 'json'")
@@ -4451,7 +4478,8 @@ async def get_farm_detail(
             farm_filter_sql = "(normalize_farm_name(o.farm_canonical) = ? OR o.farm_normalized = ?)"
             farm_params = [farm_slug, farm_slug]
 
-        profiled_execute(f"""
+        profiled_execute(
+            f"""
             CREATE TEMPORARY TABLE {temp_table} AS
             SELECT DISTINCT
                 o.bean_id, o.country, o.region, o.state_canonical, o.farm, o.farm_canonical,
@@ -4461,7 +4489,9 @@ async def get_farm_detail(
             WHERE o.country = ?
             AND {region_filter_sql}
             AND {farm_filter_sql}
-        """, [country_code] + region_params + farm_params)
+        """,
+            [country_code] + region_params + farm_params,
+        )
 
         # Check if we found anything
         count_row = conn.execute(f"SELECT COUNT(*) FROM {temp_table}").fetchone()
@@ -4517,7 +4547,7 @@ async def get_farm_detail(
                 (
                     SELECT list(struct_pack(
                         note := note_value,
-                        primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = note_value LIMIT 1)
+                        primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = normalize_tasting_note(note_value) LIMIT 1)
                     ))
                     FROM unnest(cb.tasting_notes) AS u(note_value)
                 ) AS tasting_notes_with_categories,
@@ -4575,10 +4605,14 @@ async def get_farm_detail(
                         bean_dict["price"] = round(converted, 2)
                         bean_dict["currency"] = target_currency
 
-                if bean_dict.get("price_paid_for_green_coffee") is not None and bean_dict.get("currency_of_price_paid_for_green_coffee"):
+                if bean_dict.get("price_paid_for_green_coffee") is not None and bean_dict.get(
+                    "currency_of_price_paid_for_green_coffee"
+                ):
                     converted_green = convert_price(
-                        conn, bean_dict["price_paid_for_green_coffee"],
-                        bean_dict["currency_of_price_paid_for_green_coffee"], target_currency
+                        conn,
+                        bean_dict["price_paid_for_green_coffee"],
+                        bean_dict["currency_of_price_paid_for_green_coffee"],
+                        target_currency,
                     )
                     if converted_green is not None:
                         bean_dict["price_paid_for_green_coffee"] = round(converted_green, 2)
@@ -4595,11 +4629,26 @@ async def get_farm_detail(
                 ORDER BY o.id
             """
             origins_results = conn.execute(origins_query, [bean_dict["id"]]).fetchall()
-            origins = [APIBean(**{
-                "country": r[0], "region": r[1], "producer": r[2], "farm": r[3], "elevation_min": r[4],
-                "elevation_max": r[5], "process": r[6], "variety": r[7], "variety_canonical": r[8],
-                "harvest_date": r[9], "latitude": r[10], "longitude": r[11], "country_full_name": r[12]
-            }) for r in origins_results]
+            origins = [
+                APIBean(
+                    **{
+                        "country": r[0],
+                        "region": r[1],
+                        "producer": r[2],
+                        "farm": r[3],
+                        "elevation_min": r[4],
+                        "elevation_max": r[5],
+                        "process": r[6],
+                        "variety": r[7],
+                        "variety_canonical": r[8],
+                        "harvest_date": r[9],
+                        "latitude": r[10],
+                        "longitude": r[11],
+                        "country_full_name": r[12],
+                    }
+                )
+                for r in origins_results
+            ]
 
             bean_dict["origins"] = origins
             coffee_beans.append(APISearchResult(**bean_dict))
@@ -4627,7 +4676,7 @@ async def get_farm_detail(
         notes_query = f"""
             SELECT note, COUNT(*) as frequency
             FROM (
-                SELECT unnest(cb.tasting_notes) as note
+                SELECT normalize_tasting_note(unnest(cb.tasting_notes)) as note
                 FROM coffee_beans cb
                 WHERE id IN (SELECT bean_id FROM {temp_table})
             )
@@ -4668,10 +4717,19 @@ async def get_farm_detail(
         processing_methods = [TopProcess(process=row[0], count=row[1]) for row in process_rows]
 
         response_data = FarmDetailResponse(
-            farm_name=actual_farm, producer_name=producer_name, producers=producers,
-            region_name=actual_region, country_code=country_code, country_name=country_name,
-            latitude=lat, longitude=lng, elevation_min=elev_min, elevation_max=elev_max,
-            beans=coffee_beans, varietals=varietals, processing_methods=processing_methods,
+            farm_name=actual_farm,
+            producer_name=producer_name,
+            producers=producers,
+            region_name=actual_region,
+            country_code=country_code,
+            country_name=country_name,
+            latitude=lat,
+            longitude=lng,
+            elevation_min=elev_min,
+            elevation_max=elev_max,
+            beans=coffee_beans,
+            varietals=varietals,
+            processing_methods=processing_methods,
             common_tasting_notes=common_tasting_notes,
         )
         return APIResponse.success_response(data=response_data)
@@ -4910,7 +4968,7 @@ async def get_bean_by_slug(
             (
                 SELECT list(struct_pack(
                     note := note_value,
-                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = note_value LIMIT 1)
+                    primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = normalize_tasting_note(note_value) LIMIT 1)
                 ))
                 FROM unnest(cb.tasting_notes) AS u(note_value)
             ) AS tasting_notes_with_categories,
@@ -5045,18 +5103,18 @@ async def get_bean_by_slug(
 
         # Handle currency conversion for each price option if needed
         if convert_to_currency and po_currency and convert_to_currency.upper() != po_currency.upper():
-            converted_po_price = convert_price(
-                conn, po_price, po_currency.upper(), convert_to_currency.upper()
-            )
+            converted_po_price = convert_price(conn, po_price, po_currency.upper(), convert_to_currency.upper())
             if converted_po_price is not None:
                 po_price = round(converted_po_price, 2)
                 po_currency = convert_to_currency.upper()
 
-        price_options.append({
-            "weight": po_weight,
-            "price": po_price,
-            "currency": po_currency,
-        })
+        price_options.append(
+            {
+                "weight": po_weight,
+                "price": po_price,
+                "currency": po_currency,
+            }
+        )
 
     bean_data["price_options"] = price_options
 
@@ -5296,7 +5354,8 @@ async def get_bean_recommendations_by_slug(
             **{
                 k: v
                 for k, v in user_filters.items()
-                if k not in {
+                if k
+                not in {
                     "in_stock_only",
                     "is_decaf",
                     "is_tasting_kit",
@@ -5741,7 +5800,7 @@ async def get_process_details(process_slug: str, convert_to_currency: str = "EUR
             note,
             COUNT(*) as frequency
         FROM (
-            SELECT unnest(cb.tasting_notes) as note
+            SELECT normalize_tasting_note(unnest(cb.tasting_notes)) as note
             FROM origins o
             JOIN coffee_beans cb ON o.bean_id = cb.id
             WHERE o.process_common_name = ? AND cb.tasting_notes IS NOT NULL AND array_length(cb.tasting_notes) > 0
@@ -5813,7 +5872,7 @@ async def get_process_beans(
         query_count += 1
 
         if not ENABLE_PROFILING:
-             return conn.execute(query, params) if params is not None else conn.execute(query)
+            return conn.execute(query, params) if params is not None else conn.execute(query)
 
         profile_file = f"duckdb_profile_{request_id}_procbeans_q{query_count}.json"
         conn.execute("PRAGMA enable_profiling = 'json'")
@@ -5849,12 +5908,15 @@ async def get_process_beans(
         actual_process = slug_result[0]
 
         # Step 2: Materialize the IDs for this process
-        profiled_execute(f"""
+        profiled_execute(
+            f"""
             CREATE TEMPORARY TABLE {temp_table} AS
             SELECT DISTINCT bean_id
             FROM origins
             WHERE process_common_name = ?
-        """, [actual_process])
+        """,
+            [actual_process],
+        )
 
         # Step 3: Get total count (Deduplicated by slug)
         count_query = f"""
@@ -5888,7 +5950,7 @@ async def get_process_beans(
                 (
                     SELECT list(struct_pack(
                         note := note_value,
-                        primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = note_value LIMIT 1)
+                        primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = normalize_tasting_note(note_value) LIMIT 1)
                     ))
                     FROM unnest(cb.tasting_notes) AS u(note_value)
                 ) AS tasting_notes,
@@ -5975,7 +6037,9 @@ async def get_process_beans(
                 original_price = bean_dict.get("price")
                 original_currency = bean_dict.get("currency")
                 if original_price and original_currency:
-                    converted = convert_price(conn, original_price, original_currency.upper(), convert_to_currency.upper())
+                    converted = convert_price(
+                        conn, original_price, original_currency.upper(), convert_to_currency.upper()
+                    )
                     if converted is not None:
                         bean_dict["original_price"] = original_price
                         bean_dict["original_currency"] = original_currency
@@ -6423,7 +6487,7 @@ async def get_varietal_beans(
                 (
                     SELECT list(struct_pack(
                         note := note_value,
-                        primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = note_value LIMIT 1)
+                        primary_category := (SELECT primary_category FROM tasting_notes_categories WHERE tasting_note = normalize_tasting_note(note_value) LIMIT 1)
                     ))
                     FROM unnest(cb.tasting_notes) AS u(note_value)
                 ) AS tasting_notes,
@@ -6664,7 +6728,7 @@ async def get_tasting_note_categories(
         # The query is updated to include filtering and the tertiary_category in the grouping and selection.
         sql_query = f"""
         WITH filtered_beans AS (
-            SELECT cb.id, unnest(cb.tasting_notes) as note
+            SELECT cb.id, unnest(list_transform(cb.tasting_notes, x -> normalize_tasting_note(x))) AS note
             FROM (
                 SELECT *, ROW_NUMBER() OVER (PARTITION BY clean_url_slug ORDER BY scraped_at DESC) as rn
                 FROM coffee_beans_with_origin cb
@@ -6683,6 +6747,7 @@ async def get_tasting_note_categories(
             WHERE
                 tnc.primary_category IS NOT NULL
                 AND LOWER(tnc.primary_category) NOT IN ('none', 'null', 'no match')
+                AND tnc.tasting_note = normalize_tasting_note(tnc.tasting_note)
             GROUP BY ALL -- Group by all selected columns
         )
         SELECT
@@ -6777,8 +6842,10 @@ async def search_by_tasting_category(
         count_query = f"""
         SELECT COUNT(DISTINCT cb.id)
         FROM coffee_beans cb
-        INNER JOIN tasting_notes_categories tnc ON
-            array_to_string(cb.tasting_notes, '|') LIKE '%' || tnc.tasting_note || '%'
+        INNER JOIN tasting_notes_categories tnc ON EXISTS (
+            SELECT 1 FROM unnest(list_transform(cb.tasting_notes, x -> normalize_tasting_note(x))) AS n(note)
+            WHERE n.note = tnc.tasting_note
+        )
         WHERE {category_where}
         """
 
@@ -6799,8 +6866,10 @@ async def search_by_tasting_category(
             cb.image_url, cb.clean_url_slug, cb.bean_url_path,
             AVG(tnc.confidence) as avg_category_confidence
         FROM coffee_beans cb
-        INNER JOIN tasting_notes_categories tnc ON
-            array_to_string(cb.tasting_notes, '|') LIKE '%' || tnc.tasting_note || '%'
+        INNER JOIN tasting_notes_categories tnc ON EXISTS (
+            SELECT 1 FROM unnest(list_transform(cb.tasting_notes, x -> normalize_tasting_note(x))) AS n(note)
+            WHERE n.note = tnc.tasting_note
+        )
         WHERE {category_where}
         GROUP BY cb.id, cb.name, cb.roaster, cb.url, cb.is_single_origin,
                  cb.price_paid_for_green_coffee, cb.currency_of_price_paid_for_green_coffee,
@@ -6915,9 +6984,9 @@ async def get_tasting_note_details(note_text: str):
             primary_category,
             secondary_category,
             tertiary_category,
-            confidence,
+            confidence
         FROM tasting_notes_categories
-        WHERE tasting_note = ?
+        WHERE tasting_note = normalize_tasting_note(?)
         """
 
         result = conn.execute(query, [note_text]).fetchone()
@@ -6927,9 +6996,9 @@ async def get_tasting_note_details(note_text: str):
 
         # Count how many beans use this note
         beans_count_query = """
-        SELECT COUNT(DISTINCT id)
-        FROM coffee_beans cb, unnest(cb.tasting_notes) AS note
-        WHERE note = ?
+        SELECT COUNT(DISTINCT cb.id)
+        FROM coffee_beans cb, unnest(cb.tasting_notes) AS t(note)
+        WHERE normalize_tasting_note(t.note) = normalize_tasting_note(?)
         """
         beans_count = conn.execute(beans_count_query, [note_text]).fetchone()[0]
 

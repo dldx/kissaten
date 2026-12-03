@@ -6,11 +6,54 @@ description: "Plan to collapse duplicate tasting notes that are the same word in
 
 # Tasting Note Canonicalisation — 2026-10
 
+## Verification status (2026-12 re-check)
+
+Re-verified against the tree at `dd905f6` (2026-12). **The diagnosis and the
+read-time canonical-layer approach still hold**; the numbers below were re-measured
+and are unchanged. What changed since the plan was written:
+
+- **Stale anchors fixed.** Line numbers drifted by ~70–90 lines in `api/main.py` and
+  `api/db.py`; every reference in this page has been updated to current positions.
+  Treat the numbers as "current at re-check", not permanent.
+- **`src/kissaten/analysis/coffee_comparison.py` no longer exists** (the whole
+  `analysis/` directory is gone). Its consumer row was removed from Step 4.
+- **New precedent worth copying: `src/kissaten/ai/entity_normalization.py`**
+  (added 2026-12, currently podcast-only). It is the cleanest in-repo example of the
+  exact shape this plan needs: a single normalizer module used by *both* Pydantic
+  `mode="before"` validators (write path) and a registered UDF (load path), so the
+  two can never disagree. `normalize_tasting_note` should follow it — one module,
+  imported by the schema validator, the CSV loader, and the UDF registration —
+  rather than being three unrelated helpers.
+- **`refresh_canonical_data()` (`api/db.py:2773`) already exists** and is the natural
+  hook for Step 2: it reloads mappings and recomputes derived columns without
+  re-importing bean JSON. Adding the canonical-note recompute there means maintainers
+  get a supported "apply the new alias list" command for free.
+- **Two new hard test constraints** (both absent from the original plan):
+  1. `tests/test_tasting_notes_order.py` asserts that a bean's `tasting_notes` array
+     round-trips **byte-identically, in order**, from `coffee_beans` through
+     `/v1/search` and `/v1/beans/{slug}`. So Step 5's "collapse within one bean" is
+     fine at *scrape/write* time (it changes what new scrapes store), but any
+     read-time canonicalisation of the per-bean array would break these tests. The
+     canonical key must therefore be applied to **aggregation/query SQL**, not by
+     rewriting `cb.tasting_notes` in bean-detail or search responses.
+  2. `tests/unit/test_flavour_category_expansion.py` asserts the exact SQL shape of
+     the flavour-family join (counts of `JOIN tasting_notes_categories` and
+     placeholders). Changing that join to canonical at Step 4 requires updating those
+     assertions in the same PR.
+- **`validate-db` does not snapshot note counts** (only `coffee_beans`, `origins`,
+  `roasters`, `processed_files` — `cli/main.py:1767-1772`), so the original risk note
+  was wrong: dedup will not fail promotion. The visible side effect is instead the
+  `/v1/stats` `total_flavours` figure, which will legitimately drop.
+- **`_api_mode_schema_warnings()` (`api/db.py:449`)** lists expected tables/columns
+  for read-only API mode. If Step 2 adds a `tasting_note_canonical` column, add it
+  there (it currently checks only `roasters`/`origins` columns) so a deployed API
+  warns when the DB is behind.
+
 ## Problem
 
 `/tasting` (and `/flavours`, and the sunburst, and `/v1/stats`) show near-duplicate
-chips for the same flavour: **Raisin** (238 beans) next to **Raisins** (86),
-**Date** (36) next to **Dates** (112), **Wine Gum** / **Winegum** / **Wine Gums**
+chips for the same flavour: **Raisin** (332 beans) next to **Raisins** (110),
+**Date** (61) next to **Dates** (143), **Wine Gum** / **Winegum** / **Wine Gums**
 all present, **Blackcurrant** / **Black Currant** / **Black Currants**,
 **Stone Fruit** / **Stone-Fruit** / **Stonefruit** / **Stone Fruits** /
 **Stonefruits** / **Stone Fruit Sweetness** / **Stonefruit Sweetness** /
@@ -21,17 +64,17 @@ latest row per `clean_url_slug`):
 
 | canonical | variants | combined beans |
 |---|---|---|
-| Caramel | Caramel, Caramels | 1205 |
-| Orange | Orange, Oranges | 845 |
-| Floral | Floral, Florals | 880 |
-| Apricot | Apricot, Apricots | 775 |
-| Sweet | Sweet, Sweets | 269 |
-| Plum | Plum, Plums | 743 |
-| Mango | Mango, Mangos | 563 |
-| Clementine | Clementine, Clementines | 110 |
-| Tropical Fruit | Tropical Fruit, Tropical Fruits | 359 |
-| Raisin | Raisin, Raisins | 324 |
-| Wine Gum | Wine Gum, Winegum, Wine Gums, Winegums | 38 |
+| Caramel | Caramel, Caramels | 1737 |
+| Orange | Orange, Oranges | 1182 |
+| Floral | Floral, Florals | 1261 |
+| Apricot | Apricot, Apricots | 1082 |
+| Sweet | Sweet, Sweets | 413 |
+| Plum | Plum, Plums | 1061 |
+| Mango | Mango, Mangos | 763 |
+| Clementine | Clementine, Clementines | 154 |
+| Tropical Fruit | Tropical Fruit, Tropical Fruits | 482 |
+| Raisin | Raisin, Raisins | 442 |
+| Wine Gum | Wine Gum, Winegum, Wine Gums, Winegums | 48 |
 
 ## Root cause
 
@@ -49,13 +92,13 @@ The chain, with the point at which each variant becomes irrecoverable:
    `scrapers/nir_coffee.py:333-335` and `scrapers/naughty_dog.py:367-377`:
    `split()` on delimiters → `.strip().title()` → exact-string `seen` set. Whether
    a roaster writes "raisins" or "raisin" passes straight through.
-2. **Schema validator** — `src/kissaten/schemas/coffee_bean.py:436-458`
+2. **Schema validator** — `src/kissaten/schemas/coffee_bean.py:438-458`
    (`clean_tasting_notes`, inherited by `CoffeeBeanOptional` at `:564` and by
-   `CoffeeBeanDiffUpdate` at `:136-155`) does `.strip().title()` and intra-bean
+   `CoffeeBeanDiffUpdate` at `:138-155`) does `.strip().title()` and intra-bean
    exact-string dedup. `split_tasting_notes_if_needed` (`:15-50`) only splits, never merges.
-3. **JSON → DuckDB** — `api/db.py:2244` `COALESCE(tasting_notes, [])` inserted
-   **verbatim**; diffjson path `api/db.py:1400-1404` likewise.
-4. **Mapping table** — `api/db.py:1104-1113`:
+3. **JSON → DuckDB** — `api/db.py:2352` `COALESCE(tasting_notes, [])` inserted
+   **verbatim**; diffjson path `api/db.py:1506` likewise.
+4. **Mapping table** — `api/db.py:1175-1182`:
    ```sql
    CREATE TABLE IF NOT EXISTS tasting_notes_categories (
        tasting_note VARCHAR PRIMARY KEY,   -- PK on the RAW string
@@ -65,41 +108,41 @@ The chain, with the point at which each variant becomes irrecoverable:
    ```
    No canonical/normalized column. Contrast `origins`, which has
    `region_normalized`, `farm_normalized`, `state_canonical`, `process_slug`
-   plus four registered normalizer UDFs (`api/db.py:417-421`).
+   plus four registered normalizer UDFs (`api/db.py:422-429`).
 5. **CSV growth** — `ai/tasting_note_categorizer.py:354` computes
    `all_db_notes - set(existing_categorizations.keys())` — a plain set difference
    over raw strings — and appends **one new row per new string**
    (`:500-509`). No merge/alias step. This is precisely how `"Raisins"` came to sit
    beside `"Raisin"`. `remove_stale_notes` (`:381-391`, used by
    `categorize tasting-notes --cleanup`) only deletes; it never merges.
-6. **Reload** — `load_tasting_notes_categories` (`api/db.py:2617-2636`) is
+6. **Reload** — `load_tasting_notes_categories` (`api/db.py:2710-2736`) is
    `DELETE FROM tasting_notes_categories` + `INSERT INTO … SELECT * FROM read_csv_auto(...)`.
    Blind reload, no `INSERT OR REPLACE`, no merge step. (Good news: a deduped CSV
    propagates cleanly on the next refresh.)
-7. **API** — `/v1/tasting-note-categories` (`api/main.py:6594-6629`) joins exactly:
+7. **API** — `/v1/tasting-note-categories` (`api/main.py:6666-6700`) joins exactly:
    ```sql
    LEFT JOIN filtered_beans fb ON tnc.tasting_note = fb.note   -- case-sensitive, no stemming
    ```
    then groups only along the category axis, so every spelling is its own row with
-   its own `bean_count`. `total_unique_descriptors` (`api/main.py:6651`) is a
+   its own `bean_count`. `total_unique_descriptors` (`api/main.py:6707-6721`) is a
    `set()` of raw strings, so `Raisin`+`Raisins` counts as 2.
 8. **Frontend** — the only aggregation is `mergeDynamicFlavours`
    (`frontend/src/lib/tasting/conversation.ts:78-85`), keyed on the raw string:
    ```ts
    notesMap.set(nc.note, (notesMap.get(nc.note) || 0) + nc.bean_count);
    ```
-   → `Raisin`(238) and `Raisins`(86) render as two chips instead of one `Raisin`(324).
+   → `Raisin`(332) and `Raisins`(110) render as two chips instead of one `Raisin`(442).
    Note `conversation.ts:87` only re-merges the curated singular seed list
    (`:152-156`, `["Date","Fig","Prune","Raisin"]`) when the API returns **fewer
    than 3** notes — Dried Fruit returns dozens, so the seed is discarded entirely.
-   `frontend/src/lib/utils/sunburstDataTransform.ts:86-143` creates one sunburst
+   `frontend/src/lib/utils/sunburstDataTransform.ts:65, 88-143` creates one sunburst
    leaf per exact string (`findOrCreateLeaf`), and
    `frontend/src/lib/tasting/reconstruct.ts:43-58` matches skeleton flavours by
    case-sensitive exact equality.
 
 **No existing tool covers this.** `deduplicate-mappings` is case-only (`lower()`
 grouping, `ai/varietal_categorizer.py:564-595`) and scoped to two JSON files —
-varietal + processing (`cli/main.py:2985-2988`); `deduplicate-regions` is geocoding;
+varietal + processing (`cli/main.py:3274-3275`); `deduplicate-regions` is geocoding;
 `src/kissaten/dedup/` is farms/producers only. `grep -i "singular|plural|lemmat|stemming"`
 over `src/`, `frontend/src/`, `scripts/`, `docs/`, `openwiki/` returns only the
 categorizer prompt string (`ai/tasting_note_categorizer.py:135-141`) and unrelated hits.
@@ -116,12 +159,12 @@ Against `src/kissaten/database/tasting_notes_categorized.csv` (5,377 rows):
 | Non-plural spelling groups (casefold + strip `[\s\-'/’.]` + strip `.`) | **110** | ~240 |
 | Fuzzy near-dupe pairs (difflib ratio ≥ 0.92, non-plural) | 169 | — |
 
-Coverage: 7,007 distinct notes are attached to live beans; only 5,177 resolve in the
-CSV, so **1,830 notes have no category row at all**. Because the join at
-`api/main.py:6611` is driven *from* the mapping table, those 1,830 notes are
+Coverage: 9,517 distinct notes are attached to live beans; only 5,184 resolve in the
+CSV, so **4,333 notes have no category row at all**. Because the join at
+`api/main.py:6682` is driven *from* the mapping table, those 4,333 notes are
 **invisible on `/flavours` and `/tasting-note-categories` entirely**, and come back
 with `primary_category = NULL` from the correlated-subquery sites
-(`api/main.py:2391, 2718, 3095, 4449, 4842, 5820, 6355`).
+(`api/main.py:2395, 2722, 3099, 4520, 4913, 5891, 6426`).
 
 The 110 spelling groups are mostly mechanical — hyphenation, spacing, curly vs
 straight apostrophes, trailing periods, and closed compounds:
@@ -197,16 +240,16 @@ Representative rows and the reasoning:
 |---|---|
 | `Raisin` / `Raisins` | auto-merge, identical categories |
 | `Dates` / `Date` | auto-merge, identical categories |
-| `Botanical` → `Green/Vegetative`, `Botanicals` → `Floral` | keep `Botanicals`→Floral (11 beans total) |
+| `Botanical` → `Green/Vegetative`, `Botanicals` → `Floral` | keep `Botanicals`→Floral (15 beans total) |
 | `Bruised Plum` → `Other` conf 0.1, `Bruised Plums` → `Fruity/Other Fruit/Plum` 0.9 | take the `Bruised Plums` categorisation, canonical name `Bruised Plum` |
-| `Clementine` → `Fruity/Citrus/Orange` 0.95, `Clementines` → `Other` 0.1 | take `Clementine`'s categorisation (107 vs 3 beans) |
+| `Clementine` → `Fruity/Citrus/Orange` 0.95, `Clementines` → `Other` 0.1 | take `Clementine`'s categorisation (150 vs 4 beans) |
 | `Dried Raspberry` → `Fruity/Dried Fruit`, `Dried Raspberries` → `Fruity/Berry/Raspberry` | keep both distinct — Dried Fruit and Berry are different secondary categories |
 | `Dried Tropical Fruit` → `Fruity/Tropical Fruit`, `Dried Tropical Fruits` → `Fruity/Dried Fruit` | keep `Dried Tropical Fruit` under `Fruity/Fruity/Tropical Fruit` (canonical) and let `Dried Tropical Fruits` alias to it; `Dried Fruit` secondary is the weaker label |
-| `Flower` → `Floral/'null'/'null'` 0.95, `Flowers` → `Floral/''/''` 1.0 | merge to `Flower`, `Floral`, no secondary (14 beans) |
+| `Flower` → `Floral/'null'/'null'` 0.95, `Flowers` → `Floral/''/''` 1.0 | merge to `Flower`, `Floral`, no secondary (23 beans) |
 | `Jaffa Cake` → `Cocoa` 0.8, `Jaffa Cakes` → `Fruity/Citrus/Orange` 0.8 | keep both; Jaffa cake is a confection, the citrus reading is a mis-categorisation worth fixing separately |
-| `Sweet` → `Sweet` 0.95, `Sweets` → `Taste Basics` 0.95 | merge to `Sweet` (269 beans) |
-| `Wine Gum`/`Winegum` → `Alcohol/Fermented`, `Wine Gums`/`Winegums` → `Fruity` 0.6 | merge all four to `Wine Gum` under `Alcohol/Fermented` (38 beans) |
-| `Gummy Bear` → `Sweet` 0.75, `Gummy Bears` → `Fruity/Fruity` 0.85 | take `Gummy Bears`' categorisation, canonical name `Gummy Bears` (14 beans) |
+| `Sweet` → `Sweet` 0.95, `Sweets` → `Taste Basics` 0.95 | merge to `Sweet` (413 beans) |
+| `Wine Gum`/`Winegum` → `Alcohol/Fermented`, `Wine Gums`/`Winegums` → `Fruity` 0.6 | merge all four to `Wine Gum` under `Alcohol/Fermented` (48 beans) |
+| `Gummy Bear` → `Sweet` 0.75, `Gummy Bears` → `Fruity/Fruity` 0.85 | take `Gummy Bears`' categorisation, canonical name `Gummy Bears` (22 beans) |
 
 ### Step 2 — Introduce the canonical layer in the DB layer
 
@@ -217,7 +260,7 @@ each raw note to `(canonical_note, primary, secondary, tertiary)`. Two options:
 - **(a) Normalise the CSV in place** — collapse each group to one row keyed by the
   canonical note. Smallest change; the CSV stays the single source of truth.
   Downside: the raw spelling disappears, so bean rows carrying `"Raisins"` stop
-  joining at `api/main.py:6611` and silently drop to 0 beans — this **breaks the
+  joining at `api/main.py:6682` and silently drop to 0 beans — this **breaks the
   existing data** unless the join is also relaxed. Rejected as a standalone option.
 - **(b) Add a canonical column, keep raw rows** — new
   `tasting_note_canonical VARCHAR` on `tasting_notes_categories`, populated for the
@@ -225,26 +268,29 @@ each raw note to `(canonical_note, primary, secondary, tertiary)`. Two options:
   and group on the canonical column. This is the recommended option.
 
 With (b) the CSV gains a sixth column, so `load_tasting_notes_categories`
-(`api/db.py:2617-2636`) must select columns explicitly rather than
+(`api/db.py:2710-2736`) must select columns explicitly rather than
 `SELECT * FROM read_csv_auto(...)`, and needs an `ensure_*` migration for the new
-column (`api/db.py:516-683` pattern — rw-mode only, no-op on read-only API).
+column (`api/db.py:523-664` pattern — rw-mode only, no-op on read-only API).
 
 Also register a `normalize_tasting_note(note VARCHAR) -> VARCHAR` UDF next to
-`normalize_process_name` / `normalize_varietal_name` (`api/db.py:415-422`,
-`podcast_db.py:43-69` mirrors the list), so SQL can canonicalise a `VARCHAR[]`
-element-wise:
+`normalize_process_name` / `normalize_varietal_name` (`api/db.py:422-429`,
+`podcast_db.py:43-81` registers the podcast UDFs), so SQL can canonicalise a `VARCHAR[]`
+element-wise. Put the Python implementation in a dedicated module
+(`kissaten/ai/tasting_note_normalization.py`) and import it from both `db.py` and
+`schemas/coffee_bean.py` — mirroring `ai/entity_normalization.py`, which is used by
+both `podcast_tagger` validators and the `podcast_db` UDF:
 
 ```sql
 list_transform(cb.tasting_notes, x -> normalize_tasting_note(x))
 ```
 
 This mirrors the existing `list_transform(cb.origin.variety_canonical, x -> normalize_varietal_name(x))`
-pattern at `api/db.py:653` / `:2361`.
+pattern at `api/db.py:660` / `:2461`.
 
 ### Step 3 — Deterministic dedup pass over the CSV
 
 New CLI command `kissaten deduplicate-tasting-notes`, modelled on
-`deduplicate_mappings` (`cli/main.py:2963-3047`). The nice property of that command
+`deduplicate_mappings` (`cli/main.py:3248`). The nice property of that command
 is its proof-of-safety argument (`ai/varietal_categorizer.py:564-595`): because the
 validator groups by `lower()` only, every group is a pure case-variant, so
 collapsing is provably safe and genuine conflicts are left intact for human review.
@@ -264,12 +310,12 @@ kissaten deduplicate-tasting-notes [--dry-run] [--report <path>] [--apply]
 5. `--dry-run` prints the before/after note counts and the affected rows;
    `--apply` rewrites the CSV. Idempotent: re-running is a no-op.
 6. Report includes, for each collapsed group, the merged bean count, so the
-   maintainer can eyeball that nothing absurd happened (e.g. `Sweet` 267+2=269).
+   maintainer can eyeball that nothing absurd happened (e.g. `Sweet` 410+3=413).
 
 Adjacent cleanup found during this investigation, to fold into the same pass:
 **95 CSV rows carry the literal string `"null"`** in a category column (e.g.
 `Boquete Rojo` → `['null','null','null']`, `Abeba` → tertiary `Null`). The endpoint
-only filters on `primary_category` (`api/main.py:6616`), so a literal `null` in
+only filters on `primary_category` (`api/main.py:6684`), so a literal `null` in
 `secondary_category`/`tertiary_category` renders in the UI. Treat the literal
 string `null` as SQL NULL on load.
 
@@ -280,26 +326,25 @@ inventory, all currently exact-match unless noted:
 
 | Location | Current | Needed |
 |---|---|---|
-| `api/main.py:6594-6629` `/v1/tasting-note-categories` | `tnc.tasting_note = fb.note`; groups by category only | join + group on canonical; `list(...)` returns canonical names |
-| `api/main.py:6651` `total_unique_descriptors` | `set()` of raw strings | `set()` of canonical strings |
-| `api/main.py:6837-6880` `/v1/tasting-notes/{note}/details` | `WHERE tasting_note = ?` | resolve input → canonical first; count `beans_using_note` over all variants |
-| `api/main.py:3246-3263` `/v1/stats` "common tasting notes" | `GROUP BY note` on the raw array | `list_transform` to canonical, then group |
-| `api/main.py:3272-3303` roaster flavour distribution | `tnc.tasting_note = u.note` | canonical join |
-| `api/main.py:6709, 6731` `/v1/search/by-tasting-category` | `array_to_string(...) LIKE '%' \|\| tnc.tasting_note \|\| '%'` | exact `list_contains` on the canonical array — **also fixes a substring bug**: today `Date` matches `Dried Date` and `Plum` matches `Plum Pudding` |
-| `api/main.py:1046` flavour-family expansion | `lower(tnc.tasting_note) = lower(note)` | canonical |
-| `api/main.py:2391, 2718, 3095, 4449, 4842, 5820, 6355` | `(SELECT primary_category … WHERE tasting_note = note_value LIMIT 1)` | canonical; **also fix `LIMIT 1` on a non-unique key**, which makes the category non-deterministic across variants |
-| `api/db.py:2639-2669` `coffee_beans_with_categorized_notes` view | `INNER JOIN … note_table.note = tnc.tasting_note` | canonical |
-| `api/main.py:1836-1850` roaster `UniquenessReport` flavour dimension | exact join | canonical |
-| `analysis/coffee_comparison.py:423` | `t.note = tnc.tasting_note` | canonical |
+| `api/main.py:6666-6700` `/v1/tasting-note-categories` | `tnc.tasting_note = fb.note`; groups by category only | join + group on canonical; `list(...)` returns canonical names |
+| `api/main.py:6707, 6721` `total_unique_descriptors` | `set()` of raw strings | `set()` of canonical strings |
+| `api/main.py:6909-6920` `/v1/tasting-notes/{note}/details` | `WHERE tasting_note = ?` | resolve input → canonical first; count `beans_using_note` over all variants |
+| `api/main.py:3250-3267` roaster-detail "common tasting notes" (also country `:3962`, region `:4315`, farm `:4634`, process `:5749`) | `GROUP BY note` on the raw array | `list_transform` to canonical, then group |
+| `api/main.py:3278, 3295` roaster flavour distribution | `tnc.tasting_note = u.note` | canonical join |
+| `api/main.py:6781, 6803` `/v1/search/by-tasting-category` | `array_to_string(...) LIKE '%' \|\| tnc.tasting_note \|\| '%'` | exact `list_contains` on the canonical array — **also fixes a substring bug**: today `Date` matches `Dried Date` and `Plum` matches `Plum Pudding` |
+| `api/main.py:1050` flavour-family expansion | `lower(tnc.tasting_note) = lower(note)` | canonical |
+| `api/main.py:2395, 2722, 3099, 4520, 4913, 5891, 6426` | `(SELECT primary_category … WHERE tasting_note = note_value LIMIT 1)` | canonical; **also fix `LIMIT 1` on a non-unique key**, which makes the category non-deterministic across variants |
+| `api/db.py:2732-2762` `coffee_beans_with_categorized_notes` view | `INNER JOIN … note_table.note = tnc.tasting_note` | canonical |
+| `api/main.py:1841, 1853` roaster `UniquenessReport` flavour dimension | exact join | canonical |
 | `conversation.ts:78-85` / `:99-124` `mergeDynamicFlavours` | `notesMap` keyed on raw string | key on canonical |
 | `conversation.ts:87` seed re-merge guard | only merges seed when API returns `< 3` notes | always merge seed flavours missing from the canonical set |
-| `sunburstDataTransform.ts:86-143` | `findOrCreateLeaf(note.note)` per exact string | one leaf per canonical |
+| `sunburstDataTransform.ts:65, 88-143` | `findOrCreateLeaf(note.note)` per exact string | one leaf per canonical |
 | `tastingNotesStore.svelte.ts:23-34` `populateNoteCategoryMap` | lowercases, no canonicalisation | canonicalise keys |
 | `tasting/reconstruct.ts:43-58, 110` | case-sensitive skeleton equality | canonical compare |
 | `TastingNoteCategoryCard.svelte:73-95` | `filteredNotes.includes(item.note)` | compare canonical |
 
 **Also worth doing in the same change:** the `/v1/tasting-note-categories` LEFT JOIN
-is driven from `tasting_notes_categories`, so the 1,830 live notes with no CSV row
+is driven from `tasting_notes_categories`, so the 4,333 live notes with no CSV row
 never appear. Either add an `INNER`-direction `unnest` for unmapped notes (surfaced
 under an "Uncategorised" primary) or `categorize tasting-notes --update-missing` to
 close the gap. This is a separate concern from dedup but the same query.
@@ -330,9 +375,12 @@ close the gap. This is a separate concern from dedup but the same query.
   `Raisin` and counts beans across both variants;
   `/v1/search/by-tasting-category` no longer matches `Dried Date` when searching
   `Date`.
-- `validate-db` (`docs/`-documented check set) has a volume-drift check against a
-  snapshot; a canonicalisation that legitimately changes note counts needs either a
-  snapshot refresh in the same PR or a tolerance, otherwise promotion will fail.
+- `validate-db` volume drift (`cli/main.py:1767-1772`) snapshots only
+  bean/origin/roaster/processed-file counts — **not** tasting-note counts — so dedup
+  will not block promotion. The real effect is the `/v1/stats` `flavours` metric
+  (`api/main.py:2071`, `COUNT(DISTINCT tasting_note) FROM tasting_notes_categories`),
+  surfaced as `total_flavours` in the frontend (`api.ts:1801`), which will
+  legitimately drop; assert the new value explicitly instead of relying on a snapshot.
 
 ## Risks
 
@@ -343,7 +391,7 @@ close the gap. This is a separate concern from dedup but the same query.
   `Stone Fruit`. Worth a deliberate pass over the ~30 groups where the canonical
   choice is not obviously the dominant spelling.
 - **The literal-`"null"` cleanup** changes rendered categories for 95 notes.
-- **`LIMIT 1` subqueries** (`api/main.py:2391` etc.) become non-deterministic once
+- **`LIMIT 1` subqueries** (`api/main.py:2395` etc.) become non-deterministic once
   several raw rows map to one canonical; must fix in the same change, not after.
 - **Sequenced rollout.** Do Step 2 + 3 (canonical column + deduped CSV) and Step 4
   in one PR, or the DB and API disagree and notes vanish.
@@ -378,9 +426,108 @@ Step 3 against `src/kissaten/database/tasting_notes_categorized.csv`.
   (quality/amplitude descriptors such as `Rich`, `Smooth`, `Bold`, `Heavy Body`) are
   still open.
 - [Hierarchical Flavour Search — 2026-09](../operations/hierarchical-flavour-search-2026-09.md)
-  — the flavour-family expansion whose exact join (`api/main.py:1046`) is in scope.
+  — the flavour-family expansion whose exact join (`api/main.py:1050`) is in scope.
 - [Name Mappings](name-mappings.md) — describes `tasting_notes_categorized.csv` and
   `taste_lexicon.json`. Note its "~2,700 rows" figure is stale (now 5,377) and its
   framing of `tasting_note` as a raw key never mentions the plural collisions.
   `data-model.md:50` calls `coffee_beans.tasting_notes` an "array of normalized
   strings", which is **inaccurate** — only `.strip().title()` is applied.
+## Implementation status (2026-12)
+
+Shipped. The original plan's Step 2 recommended a `tasting_note_canonical` column
+on `tasting_notes_categories` (plus a migration and an explicit column list in
+`load_tasting_notes_categories`). **We deliberately deviated:** canonicalisation
+now happens at *read time* via a `normalize_tasting_note(VARCHAR) -> VARCHAR`
+DuckDB UDF backed by the checked-in `src/kissaten/database/tasting_note_aliases.json`
+asset. There is **no schema migration, no new column/table, and no bean JSON
+rewrite**; `coffee_beans.tasting_notes` remains the faithful raw record. This
+keeps the change reversible (edit the JSON asset), avoids a coupled DB+API
+rollout, and still puts one alias map in front of every consumer.
+
+### New / changed files
+
+- **New:** `src/kissaten/ai/tasting_note_normalization.py` — plural/spelling
+  key (`tasting_note_key`), group/canonical builder, alias-asset loader (cached),
+  and `normalize_tasting_note`. Imported by the DB UDF and the categoriser.
+- **New:** `src/kissaten/database/tasting_note_aliases.json` — generated alias
+  asset (raw note → canonical note + category overrides).
+- **Changed:** `src/kissaten/api/db.py` — registers the `normalize_tasting_note`
+  UDF and canonicalises the `coffee_beans_with_categorized_notes` view join.
+- **Changed:** `src/kissaten/api/main.py` — canonicalises the aggregation/query
+  SQL listed below.
+- **Changed:** `src/kissaten/cli/main.py` — new
+  `kissaten deduplicate-tasting-notes [--dry-run] [--report <path>] [--apply]`
+  command that rebuilds the asset from the CSV.
+- **Changed:** `src/kissaten/ai/tasting_note_categorizer.py` — regression guard
+  in `get_notes_to_process` (see below).
+- **Tests:** `tests/unit/test_tasting_note_normalization.py`,
+  `tests/test_tasting_note_canonicalization.py`,
+  `tests/unit/test_tasting_note_categorizer_dedup.py`.
+
+### Asset stats
+
+`tasting_note_aliases.json` (as generated 2026-12):
+
+| metric | count |
+|---|---|
+| raw → canonical aliases | **418** |
+| canonical groups | **374** |
+| category overrides | **85** |
+| kept-distinct groups | **3** (`Dried Raspberry`/`Dried Raspberries`, `Jaffa Cake`/`Jaffa Cakes`, `Black Currant Leaf`/`Blackcurrant Leaf`) |
+
+### Consumer endpoints / queries canonicalised
+
+- `/v1/tasting-note-categories` — per-bean notes are canonicalised before the
+  join/group, so one row per canonical note with summed `bean_count`;
+  `total_unique_descriptors` counts canonical names.
+- `/v1/tasting-notes/{note}/details` — resolves the input through
+  `normalize_tasting_note` and counts beans across all raw variants.
+- `/v1/search/by-tasting-category` — exact membership on the canonical
+  `list_transform`, not a substring `LIKE`.
+- `/v1/stats` `total_flavours` — `COUNT(DISTINCT normalize_tasting_note(...))`.
+- Flavour-family expansion (`parse_boolean_search_query_for_field`) and the
+  `coffee_beans_with_categorized_notes` view join.
+- Roaster / country / region / farm / process "common tasting notes" and flavour
+  distributions, roaster `UniquenessReport`, and the correlated
+  `primary_category` subqueries (the old `LIMIT 1` now keys on the canonical
+  note).
+- The `/v1/beans/{slug}` and `/v1/search` per-bean `tasting_notes` arrays are
+  **unchanged** (still raw and byte-identical, per
+  `tests/test_tasting_notes_order.py`); only aggregations canonicalise.
+
+### Regression guard in `get_notes_to_process`
+
+`new_notes` used to be a raw-string set difference, so `Raisins`/`Dates` were
+appended as fresh CSV rows even when `Raisin`/`Date` were already curated. It
+now computes `existing_keys` with `tasting_note_key` and only treats a DB note
+as new when its key is absent from the CSV. `update_tertiary` and
+`get_stale_notes` keep their old semantics, so a genuinely unused variant is
+still removable.
+
+### Test results (2026-12)
+
+- Focused canonicalisation/categoriser set: **37 passed**.
+- Full suite: **2427 passed, 16 failed, 2 skipped**. The 16 failures are
+  pre-existing and unrelated to this feature:
+  - `test_diffjson_updates_scraped_at_field` and both
+    `test_diffjson_*` stock tests fail on `HEAD` too (diffjson `scraped_at`
+    not applied).
+  - The remaining 13 (`test_aero_coffee`, three `test_db_main_fts`,
+    `test_impossible_coffees`, `test_jev_process_agent`,
+    two `test_pala_kaffebrenneri`, three `test_rose_and_flower_child_fixes`,
+    two `test_search_engine`) pass when run individually — they are
+    order/isolation-sensitive in a full-suite run, not canonicalisation
+    regressions.
+
+### Known follow-ups (unchanged scope)
+
+- The ~4,333 live notes with **no CSV row at all** are still invisible on
+  `/flavours` and `/v1/tasting-note-categories`, because that endpoint is driven
+  from `tasting_notes_categories`. Closing this needs an
+  `--update-missing`/unmapped-notes path, not dedup.
+- **Old saved tasting sessions** may contain pre-canonical note strings.
+  `tastingNotesStore`/`mergeDynamicFlavours` now see canonical API names, but
+  persisted session payloads are not migrated.
+- Frontend consumers needed **no change**: `/tasting` and `/flavours` read
+  `/v1/tasting-note-categories`, `mergeDynamicFlavours` keys on `nc.note`, and
+  the store/sunburst/card only lowercase for lookup/search, not for grouping.
