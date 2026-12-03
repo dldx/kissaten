@@ -4,15 +4,25 @@ import asyncio
 import json
 import logging
 import os
+import re
 import time
 from pathlib import Path
+from typing import Literal
 
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from pydantic import BaseModel, Field
-from pydantic_ai import Agent
+from pydantic import BaseModel, Field, field_validator
+from pydantic_ai import Agent, ModelRetry
+from pydantic_ai.capabilities import Hooks
 from pydantic_ai.models.google import GoogleModelSettings
+
+from kissaten.ai.entity_normalization import (
+    CANONICAL_ENTITY_TYPES,
+    UNKNOWN_ENTITY_TYPE,
+    normalize_canonical_id,
+    normalize_entity_type,
+)
 
 load_dotenv()
 
@@ -21,9 +31,32 @@ logger = logging.getLogger(__name__)
 class PodcastEntity(BaseModel):
     """Refined entity identified in a podcast segment."""
 
-    entity_type: str = Field(..., description="One of: 'variety', 'farm', 'process', 'origin', 'producer'")
+    entity_type: Literal["variety", "farm", "process", "origin", "producer"] = Field(
+        ..., description="One of: 'variety', 'farm', 'process', 'origin', 'producer'"
+    )
     raw_name: str = Field(..., description="The name as mentioned in the transcript")
     canonical_id: str | None = Field(None, description="The resolved canonical ID from kissaten database")
+
+    @field_validator("entity_type", mode="before")
+    @classmethod
+    def _normalise_entity_type(cls, value: str | None) -> str:
+        """Repair observed free-form drift before the Literal constraint runs."""
+        normalized = normalize_entity_type(value)
+        if normalized == UNKNOWN_ENTITY_TYPE:
+            # Documented choice: reject genuinely unmappable types rather than
+            # silently guessing one of the five classes. All *observed* drift
+            # maps deterministically, so this only triggers on novel junk (which
+            # pydantic-ai retries, then surfaces).
+            raise ValueError(
+                f"Unmappable entity_type {value!r}; expected one of: {', '.join(CANONICAL_ENTITY_TYPES)}"
+            )
+        return normalized
+
+    @field_validator("canonical_id", mode="before")
+    @classmethod
+    def _normalise_canonical_id(cls, value: str | None) -> str | None:
+        """Strip placeholder/noise IDs (``Unknown``, ``-----...``) to ``None``."""
+        return normalize_canonical_id(value)
 
 class PodcastSegment(BaseModel):
     """A topical segment of a podcast episode."""
@@ -52,6 +85,64 @@ class PodcastExtraction(BaseModel):
     entities: list[PodcastEntity] = Field(default_factory=list)
 
 
+# Observed failure mode: Gemini sometimes ignores the `PodcastExtraction` object
+# schema and emits a bare markdown-fenced array (e.g. "```json\n[]\n```") when a
+# segment has no entities. pydantic-ai's own fence stripper only unwraps `{...}`
+# objects, so the fenced array reaches JSON validation and aborts the episode
+# with "Invalid JSON: expected value at line 1 column 1". Normalise the known
+# shape drift below before validating; genuine garbage must still raise.
+_MARKDOWN_FENCE_RE = re.compile(r"```(?:json)?\s*(?P<body>.*?)\s*```", re.DOTALL)
+
+
+def _strip_markdown_fences(text: str) -> str:
+    """Strip a surrounding markdown code fence, if present."""
+    text = text.strip()
+    match = _MARKDOWN_FENCE_RE.search(text)
+    if match:
+        return match.group("body").strip()
+    return text
+
+
+def _normalise_podcast_extraction_payload(raw: str) -> dict:
+    """Decode raw extractor output and coerce known shape drift to an object.
+
+    Accepts the contract shape (``{"entities": [...]}``) plus the drift we have
+    observed from Gemini: a bare list (fenced or not) and an object without an
+    ``entities`` key. Anything that is not JSON raises.
+    """
+    payload = json.loads(_strip_markdown_fences(raw))
+    if isinstance(payload, list):
+        payload = {"entities": payload}
+    if not isinstance(payload, dict):
+        raise ValueError(f"Expected a JSON object or array, got {type(payload).__name__}")
+    payload.setdefault("entities", [])
+    return payload
+
+
+def normalise_podcast_extraction(raw: str) -> PodcastExtraction:
+    """Validate normalised extractor output as a ``PodcastExtraction``."""
+    return PodcastExtraction.model_validate(_normalise_podcast_extraction_payload(raw))
+
+
+def _normalise_extractor_output(ctx, *, output_context, output):
+    """`before_output_validate` hook: repair raw text before pydantic-ai parses it.
+
+    Returning a canonical JSON string keeps the native structured-output schema in
+    play, unlike `TextOutput`, which disables the schema and lets the model drift
+    into prose. Re-raise parse failures as `ModelRetry` so a malformed emission is
+    retried (and still surfaces after the retry budget).
+    """
+    if not isinstance(output, str):
+        return output
+    try:
+        return json.dumps(_normalise_podcast_extraction_payload(output))
+    except ValueError as e:
+        raise ModelRetry(
+            "Return a single JSON object with an 'entities' key (never a bare array or markdown). "
+            f"Could not parse the previous output: {e}"
+        ) from e
+
+
 class PodcastTagger:
     """Uses LLM to segment and tag podcast transcripts."""
 
@@ -74,10 +165,14 @@ class PodcastTagger:
         )
 
         # Stage 2: Entity Extraction (with Cache)
+        # Native structured output keeps the JSON schema in front of the model. The
+        # `before_output_validate` hook repairs fenced/bare-array drift before parsing.
         self.extractor = Agent(
             "google:gemini-3.5-flash",
             output_type=PodcastExtraction,
             system_prompt=self._get_extractor_prompt(),
+            retries=3,
+            capabilities=[Hooks(before_output_validate=_normalise_extractor_output)],
             model_settings=GoogleModelSettings(
                 google_thinking_config={"thinking_budget": 0}, google_cached_content=self.cache_name
             ),
@@ -217,6 +312,11 @@ Entity types to extract:
 - process: Processing methods and fermentation techniques.
 - origin: Named countries, regions, or specific geographic locations.
 
+ALLOWED entity_type VALUES (use exactly one of these lowercase strings, nothing else):
+"variety", "farm", "process", "origin", "producer"
+Never emit headings such as "COFFEE FARMS & ORGANIZATIONS", "COFFEE VARIETIES", or
+"PROCESSING METHODS" as entity_type; those are reference-library headings, not entity types.
+
 Do NOT extract:
 - Importers, exporters, or marketing agents (e.g., Nordic Approach, Melbourne Coffee Merchants)
 - Podcast hosts, interviewers, or industry commentators
@@ -226,9 +326,10 @@ Mapping Requirements:
 1. For every extracted 'variety', 'farm', or 'process', search the COFFEE REFERENCE LIBRARY for a matching entry.
 2. The 'canonical_id' MUST be copied EXACTLY as it appears after "ID:" in the reference library. Do NOT paraphrase, reformat, or invent canonical IDs.
 3. If there is no entry in the reference library that clearly matches, set 'canonical_id' to null. It is better to return null than to guess or fabricate an ID.
-4. If a name is misspelled in the transcript (e.g., 'Nascimento' instead of 'Nacimiento'), check the Aliases in the library to find the correct entry and use its exact "ID:" value.
-5. If the transcript uses a common synonym (e.g., 'Giling Basah' for 'Wet Hulled'), map it to the correct canonical ID if present in the library aliases.
-6. Only extract entities explicitly mentioned or clearly referred to in the text.
+4. 'canonical_id' must be a real ID from the COFFEE REFERENCE LIBRARY or null. NEVER output "Unknown", "N/A", dashes, placeholder text, or any free-form value.
+5. If a name is misspelled in the transcript (e.g., 'Nascimento' instead of 'Nacimiento'), check the Aliases in the library to find the correct entry and use its exact "ID:" value.
+6. If the transcript uses a common synonym (e.g., 'Giling Basah' for 'Wet Hulled'), map it to the correct canonical ID if present in the library aliases.
+7. Only extract entities explicitly mentioned or clearly referred to in the text.
 
 CRITICAL: You MUST strictly adhere to the IDs provided. If you extract 'giling basah' and 'Wet Hulled' is an ID in the library, you MUST use 'Wet Hulled' as the canonical_id.
 
@@ -237,6 +338,12 @@ Examples of CORRECT behavior:
 - Library has "ID: Finca Nacimiento" → canonical_id must be "Finca Nacimiento" (NOT "Finca El Nacimiento")
 - Transcript says "Giling Basah" and Library has "ID: Wet Hulled (Aliases: Giling Basah)" → canonical_id must be "Wet Hulled"
 - Entity not found in library → canonical_id must be null (NOT an invented name)
+
+OUTPUT FORMAT (strict):
+- Always return a single JSON OBJECT with an "entities" key, e.g.
+  {"entities": [{"entity_type": "farm", "raw_name": "Kerehaklu", "canonical_id": null}]}
+- Even when no entities are present, return {"entities": []}. NEVER return a bare array such as []
+  and NEVER wrap the JSON in markdown code fences.
 """
 
     async def analyze_episode(self, transcript_path: Path) -> PodcastEpisodeAnalysis:

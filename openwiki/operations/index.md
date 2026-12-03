@@ -18,3 +18,4 @@
 - [Tasting Kit Review Pipeline — 2026-08](tasting-kit-review-pipeline.md)
 - [Offline-First PWA Plan — 2026-09](offline-first-plan-2026-09.md)
 - [Incremental Refresh Memory & Performance Optimization — 2026-11](refresh-memory-optimization-2026-11.md)
+- [Colab T4 ASR Transcription Runbook — 2026-12](colab-asr-transcription-2026-12.md)

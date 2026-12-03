@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from rich.console import Console
 
+from kissaten.ai.entity_normalization import normalize_entity_type
 from kissaten.cache.media_insights_cache import MediaInsightsCache
 from kissaten.schemas.podcast import PodcastSearchHit
 
@@ -67,6 +68,9 @@ def _register_podcast_udfs() -> None:
     _udfs = [
         ("normalize_process_name", normalize_process_name, [str], str, {}),
         ("normalize_varietal_name", normalize_varietal_name, [str], str, {}),
+        # Existing analysis JSON predates the constrained tagger, so repair
+        # entity_type drift at load time via the same mapping used by Pydantic.
+        ("normalize_entity_type", normalize_entity_type, [str], str, {}),
     ]
     for name, func, params, ret, kwargs in _udfs:
         try:
@@ -284,7 +288,7 @@ async def load_podcast_data(podcast_dir: Path):
                 SELECT
                     segment_id || '_ent_' || (row_number() over ())::VARCHAR as id,
                     segment_id,
-                    entity['entity_type'] as entity_type,
+                    normalize_entity_type(entity['entity_type']) as entity_type,
                     entity['canonical_id'] as canonical_id,
                     entity['raw_name'] as raw_mention
                 FROM (

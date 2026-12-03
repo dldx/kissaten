@@ -42,13 +42,27 @@ async def process_episode(transcript_path: Path, force: bool = False) -> bool:
     return True
 
 
+def discover_transcripts() -> list[Path]:
+    """Return episode transcript paths under ``<root>/<collection>/<slug>.json``.
+
+    Only files exactly two levels below ``podcast_data/`` or ``blog_data/`` are
+    transcripts; this excludes root-level artifacts such as
+    ``transcription_manifest.json``. Sidecar artifacts are excluded by suffix:
+    ``.analysis.json`` (Gemini output), ``.metadata.json`` (episode metadata),
+    and ``.entities.json`` (written by ``scripts/extract_podcast_entities.py``).
+    """
+    transcript_files: list[Path] = []
+    for root in (PODCAST_DATA_DIR, BLOG_DATA_DIR):
+        for path in sorted(root.glob("*/*.json")):
+            if path.name.endswith((".analysis.json", ".metadata.json", ".entities.json")):
+                continue
+            transcript_files.append(path)
+    return transcript_files
+
+
 async def process_all(force: bool = False):
     """Process all podcast transcripts and blog posts that don't have an analysis file yet."""
-    # Find all .json files in both directories, excluding .analysis.json and .metadata.json
-    all_json_files = sorted(PODCAST_DATA_DIR.glob("**/*.json")) + sorted(BLOG_DATA_DIR.glob("**/*.json"))
-    transcript_files = [
-        f for f in all_json_files if not f.name.endswith(".analysis.json") and not f.name.endswith(".metadata.json")
-    ]
+    transcript_files = discover_transcripts()
     console.print(f"Found {len(transcript_files)} files to process")
 
     processed = 0
