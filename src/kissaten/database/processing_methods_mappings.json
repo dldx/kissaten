@@ -31,12 +31,12 @@
   },
   {
     "original_name": "Advanced & Controlled Fermentation",
-    "common_name": "Advanced Controlled Fermentation",
+    "common_name": "Controlled Fermentation",
     "confidence": 1.0
   },
   {
     "original_name": "Advanced Anaerobic Washed with Thermal Shock",
-    "common_name": "Advanced Anaerobic Washed, Thermal Shock",
+    "common_name": "Anaerobic Washed, Thermal Shock",
     "confidence": 1.0
   },
   {
@@ -166,7 +166,7 @@
   },
   {
     "original_name": "CM Intenso Natural",
-    "common_name": "Carbonic Maceration Intenso Natural",
+    "common_name": "Carbonic Maceration Natural",
     "confidence": 1.0
   },
   {
@@ -251,7 +251,7 @@
   },
   {
     "original_name": "Culturing, Washed",
-    "common_name": "Culturing Washed",
+    "common_name": "Washed, Culturing",
     "confidence": 1.0
   },
   {
@@ -1506,7 +1506,7 @@
   },
   {
     "original_name": "Extended Duration CM Natural",
-    "common_name": "Extended Duration Carbonic Maceration Natural",
+    "common_name": "Carbonic Maceration Natural",
     "confidence": 1.0
   },
   {
@@ -2061,7 +2061,7 @@
   },
   {
     "original_name": "Cold Fermentation Washed (100 h)",
-    "common_name": "Cold Fermentation Washed, 100h",
+    "common_name": "Cold Fermentation Washed",
     "confidence": 1.0
   },
   {
@@ -2686,7 +2686,7 @@
   },
   {
     "original_name": "Mosto Anaerobic Natural",
-    "common_name": "Mosto Anaerobic Natural",
+    "common_name": "Anaerobic Natural, Mosto Fermentation",
     "confidence": 1.0
   },
   {
@@ -2726,7 +2726,7 @@
   },
   {
     "original_name": "Natural (24 Hour Anaerobic)",
-    "common_name": "Anaerobic Natural, 24h Fermentation",
+    "common_name": "Anaerobic Natural",
     "confidence": 1.0
   },
   {
@@ -2926,7 +2926,7 @@
   },
   {
     "original_name": "Nitrogen Anaerobic Natural",
-    "common_name": "Nitrogen Anaerobic Natural",
+    "common_name": "Anaerobic Natural, Nitrogen Maceration",
     "confidence": 1.0
   },
   {
@@ -3336,12 +3336,12 @@
   },
   {
     "original_name": "Washed Cold Ferment",
-    "common_name": "Washed Cold Fermentation",
+    "common_name": "Cold Fermentation Washed",
     "confidence": 1.0
   },
   {
     "original_name": "Washed Cold Fermentation",
-    "common_name": "Washed Cold Fermentation",
+    "common_name": "Cold Fermentation Washed",
     "confidence": 1.0
   },
   {
@@ -3861,7 +3861,7 @@
   },
   {
     "original_name": "Natural Ice Cold Fermentation",
-    "common_name": "Natural Ice Cold Fermentation",
+    "common_name": "Cold Fermentation Natural",
     "confidence": 1.0
   },
   {
@@ -4031,7 +4031,7 @@
   },
   {
     "original_name": "Anaerobic natural 24 hrs",
-    "common_name": "Anaerobic Natural, 24h Fermentation",
+    "common_name": "Anaerobic Natural",
     "confidence": 1.0
   },
   {
@@ -4046,7 +4046,7 @@
   },
   {
     "original_name": "Carbonic macerated natural, washed finish hybrid",
-    "common_name": "Hybrid Carbonic Maceration Natural, Washed Finish",
+    "common_name": "Carbonic Maceration Natural, Washed Hybrid",
     "confidence": 1.0
   },
   {
@@ -4396,12 +4396,12 @@
   },
   {
     "original_name": "Anaerobic natural 140hrs with yeast",
-    "common_name": "Anaerobic Natural, Yeast Inoculated, 140h Fermentation",
+    "common_name": "Anaerobic Natural, Yeast Inoculated",
     "confidence": 1.0
   },
   {
     "original_name": "Anaerobic natural 250hrs",
-    "common_name": "Anaerobic Natural, 250h Fermentation",
+    "common_name": "Anaerobic Natural",
     "confidence": 1.0
   },
   {
@@ -4446,12 +4446,12 @@
   },
   {
     "original_name": "Cofermented anaerobic natural 120hrs",
-    "common_name": "Co-Fermented Anaerobic Natural, 120h Fermentation",
+    "common_name": "Anaerobic Natural Co-Fermented",
     "confidence": 1.0
   },
   {
     "original_name": "Cofermented anaerobic natural 180hrs",
-    "common_name": "Co-Fermented Anaerobic Natural, 180h Fermentation",
+    "common_name": "Anaerobic Natural Co-Fermented",
     "confidence": 1.0
   },
   {
@@ -5376,7 +5376,7 @@
   },
   {
     "original_name": "Culturing Fermentation",
-    "common_name": "Culturing Fermentation",
+    "common_name": "Culturing",
     "confidence": 1.0
   },
   {
@@ -6336,7 +6336,7 @@
   },
   {
     "original_name": "Carbonic Maceration, Extended, Natural",
-    "common_name": "Extended Duration Carbonic Maceration Natural",
+    "common_name": "Carbonic Maceration Natural",
     "confidence": 0.9
   },
   {
@@ -7136,7 +7136,7 @@
   },
   {
     "original_name": "Mossto Natural",
-    "common_name": "Mosto Anaerobic Natural",
+    "common_name": "Anaerobic Natural, Mosto Fermentation",
     "confidence": 1.0
   },
   {
@@ -7426,7 +7426,7 @@
   },
   {
     "original_name": "Natural Carbonic Maceration then Washed finish",
-    "common_name": "Hybrid Carbonic Maceration Natural, Washed Finish",
+    "common_name": "Carbonic Maceration Natural, Washed Hybrid",
     "confidence": 1.0
   },
   {
@@ -8086,7 +8086,7 @@
   },
   {
     "original_name": "Separate fungal aerobic fermentation washed",
-    "common_name": "Washed, Aerobic Fermentation",
+    "common_name": "Aerobic Washed",
     "confidence": 0.9
   },
   {
@@ -8506,7 +8506,7 @@
   },
   {
     "original_name": "Washed (Cold Fermented with Climate Controlled Drying)",
-    "common_name": "Washed Cold Fermentation",
+    "common_name": "Cold Fermentation Washed",
     "confidence": 0.95
   },
   {
