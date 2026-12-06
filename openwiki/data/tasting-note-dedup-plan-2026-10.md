@@ -149,7 +149,8 @@ categorizer prompt string (`ai/tasting_note_categorizer.py:135-141`) and unrelat
 
 ## Scale of the problem (measured)
 
-Against `src/kissaten/database/tasting_notes_categorized.csv` (5,377 rows):
+Against `src/kissaten/database/tasting_notes_categorized.csv` (5,377 rows; pre-fix,
+before the 2026-12 categorisation run):
 
 | class | groups | rows |
 |---|---|---|
@@ -160,7 +161,8 @@ Against `src/kissaten/database/tasting_notes_categorized.csv` (5,377 rows):
 | Fuzzy near-dupe pairs (difflib ratio ≥ 0.92, non-plural) | 169 | — |
 
 Coverage: 9,517 distinct notes are attached to live beans; only 5,184 resolve in the
-CSV, so **4,333 notes have no category row at all**. Because the join at
+CSV, so **4,333 notes have no category row at all** (pre-fix figures; the 2026-12
+categorisation run closed this gap — see `### Rollout (2026-12)`). Because the join at
 `api/main.py:6682` is driven *from* the mapping table, those 4,333 notes are
 **invisible on `/flavours` and `/tasting-note-categories` entirely**, and come back
 with `primary_category = NULL` from the correlated-subquery sites
@@ -345,9 +347,10 @@ inventory, all currently exact-match unless noted:
 
 **Also worth doing in the same change:** the `/v1/tasting-note-categories` LEFT JOIN
 is driven from `tasting_notes_categories`, so the 4,333 live notes with no CSV row
-never appear. Either add an `INNER`-direction `unnest` for unmapped notes (surfaced
-under an "Uncategorised" primary) or `categorize tasting-notes --update-missing` to
-close the gap. This is a separate concern from dedup but the same query.
+(pre-fix figure) never appeared. Either add an `INNER`-direction `unnest` for unmapped
+notes (surfaced under an "Uncategorised" primary) or `categorize tasting-notes
+--update-missing` to close the gap. This is a separate concern from dedup but the same
+query.
 
 ### Step 5 — Prevent regression
 
@@ -427,11 +430,13 @@ Step 3 against `src/kissaten/database/tasting_notes_categorized.csv`.
   still open.
 - [Hierarchical Flavour Search — 2026-09](../operations/hierarchical-flavour-search-2026-09.md)
   — the flavour-family expansion whose exact join (`api/main.py:1050`) is in scope.
-- [Name Mappings](name-mappings.md) — describes `tasting_notes_categorized.csv` and
-  `taste_lexicon.json`. Note its "~2,700 rows" figure is stale (now 5,377) and its
-  framing of `tasting_note` as a raw key never mentions the plural collisions.
-  `data-model.md:50` calls `coffee_beans.tasting_notes` an "array of normalized
-  strings", which is **inaccurate** — only `.strip().title()` is applied.
+- [Name Mappings](name-mappings.md) — describes `tasting_notes_categorized.csv`,
+  `taste_lexicon.json`, and the read-time canonicalisation asset
+  `tasting_note_aliases.json`. It now documents the plural/spelling collisions and
+  the alias mechanism. (This page previously flagged its CSV row count and the
+  `data-model.md` description of `coffee_beans.tasting_notes` as an "array of
+  normalized strings" as inaccurate — both were corrected in the 2026-12
+  documentation pass; only `.strip().title()` is applied to the raw array.)
 ## Implementation status (2026-12)
 
 Shipped. The original plan's Step 2 recommended a `tasting_note_canonical` column
@@ -521,13 +526,38 @@ still removable.
 
 ### Known follow-ups (unchanged scope)
 
-- The ~4,333 live notes with **no CSV row at all** are still invisible on
+- The **272** live notes that still have **no CSV row at all** remain invisible on
   `/flavours` and `/v1/tasting-note-categories`, because that endpoint is driven
   from `tasting_notes_categories`. Closing this needs an
-  `--update-missing`/unmapped-notes path, not dedup.
+  `--update-missing`/unmapped-notes path, not dedup. (The earlier ~4,333 unmapped
+  notes were resolved by the 2026-12 categorisation run — see the rollout below.)
 - **Old saved tasting sessions** may contain pre-canonical note strings.
   `tastingNotesStore`/`mergeDynamicFlavours` now see canonical API names, but
   persisted session payloads are not migrated.
 - Frontend consumers needed **no change**: `/tasting` and `/flavours` read
   `/v1/tasting-note-categories`, `mergeDynamicFlavours` keys on `nc.note`, and
   the store/sunburst/card only lowercase for lookup/search, not for grouping.
+
+### Rollout (2026-12)
+
+The feature shipped and the data was re-categorised and promoted in two commits: the
+feature itself in `9aeecc7`, then re-categorisation + alias regeneration in
+`9355efb`. End-to-end:
+
+1. **Categorisation run** — `tasting_notes_categorized.csv` grew from **5,377 to
+   9,511 rows** (~372 KB) as the previously-unmapped live notes were categorised.
+   Live distinct notes are 9,590; **9,318 are now mapped** and **272 remain
+   unmapped** (down from ~4,333 pre-fix).
+2. **Alias regeneration** — `kissaten deduplicate-tasting-notes --apply` rebuilt
+   `tasting_note_aliases.json`: **479 aliases / 433 canonical groups / 99 category
+   overrides / 0 kept-distinct groups**. The three pairs that were previously kept
+   distinct (`Dried Raspberry`/`Dried Raspberries`, `Jaffa Cake`/`Jaffa Cakes`,
+   `Black Currant Leaf`/`Blackcurrant Leaf`) now **merge into one chip**, with the
+   category disagreement resolved via `category_overrides`.
+3. **Load** — `kissaten refresh --incremental` loaded **9,511 categories / 23,180
+   beans** into `data/rw_kissaten.duckdb`.
+4. **Validate** — `kissaten validate-db` reports **9/10 checks pass**. The sole
+   failure is the pre-existing `beans_no_origin` referential check (176 rows vs the
+   threshold of 25), caused by merch/blends/courses with no origin; the prior prod DB
+   was already failing this check at 168, so it is unrelated to this work.
+5. **Promotion** — the validated rw DB was promoted to `data/kissaten.duckdb`.

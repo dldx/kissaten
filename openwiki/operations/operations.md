@@ -30,6 +30,7 @@ The CLI is built with Typer + Rich and lives in `src/kissaten/cli/main.py`. Invo
 | `cache-sync [--roaster <name>] [--verify]` | Mirror the local raw-page cache (`data/cache/roasters/`) to Cloudflare R2 with `rclone copy --immutable`; never `sync`/`--delete` (see [Page Cache Archive & Admin Viewer](page-cache-archive.md)) |
 | `apply-review-decisions --from-db <path> [--data-dir data] [--dry-run] [--update-db]` | Apply admin product-review decisions from the frontend SQLite DB to the data layer (see [Tasting Kit Review Pipeline](tasting-kit-review-pipeline.md)) |
 | `deduplicate-mappings [--dry-run]` | Collapse redundant case-variant duplicate entries in `varietal_mappings.json` and `processing_methods_mappings.json`; exits 1 when genuine conflicts (different canonicals) remain so CI cannot hide them (see [Name Mappings & Validation](../data/name-mappings.md)) |
+| `deduplicate-tasting-notes [--dry-run\|--report <path>\|--apply]` | Regenerate `tasting_note_aliases.json` from `tasting_notes_categorized.csv` (read-time canonicalisation; raw rows kept — see [Name Mappings & Validation](../data/name-mappings.md)) |
 
 ### Batch Scraping Flags
 ```
@@ -190,9 +191,11 @@ Two GitHub Actions workflows exist under `.github/workflows/`:
 
 An audit of `tasting_notes_categorized.csv` and the bean JSON `tasting_notes` arrays found 76 non-flavour metadata tokens (numbers, times, places, varieties, processes, field labels) mis-tagged as flavour notes, affecting 50 bean files. See [Tasting Notes Non-Flavour Audit — 2026-08](tasting-notes-non-flavour-audit-2026-08.md) for the flagged-token list, DB findings, the dry-run strip plan, and recommended CSV follow-ups.
 
-### Tasting Note Canonicalisation — 2026-10 (plan)
+### Tasting Note Canonicalisation — 2026-10 (implemented 2026-12)
 
-`tasting_notes_categorized.csv` has no canonicalisation layer, so plural and near-identical spellings of the same flavour each became their own primary key with their own bean count — `Raisin` (238) vs `Raisins` (86), `Date` (36) vs `Dates` (112), `Wine Gum` / `Winegum` / `Wine Gums`, `Blackcurrant` / `Black Currant` / `Black Currants`. Measured: 301 plural groups (26 with conflicting categories) and 110 non-plural spelling groups across 5,377 CSV rows, plus 1,830 live bean notes with no category row at all. The planned fix adds a canonical-note column and a `normalize_tasting_note` UDF at read time, reusing the existing `tertiary_category` mapping, so bean JSONs are **not** rewritten. See [Tasting Note Canonicalisation — 2026-10 (plan)](../data/tasting-note-dedup-plan-2026-10.md).
+`tasting_notes_categorized.csv` had no canonicalisation layer, so plural and near-identical spellings of the same flavour each became their own primary key with their own bean count — `Raisin` vs `Raisins`, `Date` vs `Dates`, `Wine Gum` / `Winegum` / `Wine Gums`, `Blackcurrant` / `Black Currant` / `Black Currants`. Measured pre-fix: 301 plural groups (26 with conflicting categories) and 110 non-plural spelling groups across 5,377 CSV rows, plus ~4,333 live bean notes with no category row at all.
+
+**The fix shipped in 2026-12**, and it is read-time only: a `normalize_tasting_note(VARCHAR) -> VARCHAR` DuckDB UDF (registered in `api/db.py`) backed by the checked-in `src/kissaten/database/tasting_note_aliases.json` asset. There is **no canonical-note column, no migration, and no bean-JSON rewrite**; `coffee_beans.tasting_notes` stays raw. The alias asset holds 479 aliases / 433 canonical groups / 99 category overrides / 0 kept-distinct groups, and `kissaten deduplicate-tasting-notes` regenerates it from the CSV. The 2026-12 categorisation run grew the CSV to 9,511 rows, which cut unmapped live notes from ~4,333 to **272**. See [Tasting Note Canonicalisation — 2026-10 (implemented 2026-12)](../data/tasting-note-dedup-plan-2026-10.md).
 
 ### Orphaned diffjson Cleanup — 2026-08
 

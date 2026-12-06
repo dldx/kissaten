@@ -21,7 +21,8 @@ All mapping files live under `src/kissaten/database/`. The AI categorizers that 
 | `coffee_varietals.json` | 100 | Canonical varietal reference (WCR) | Static (World Coffee Research) |
 | `farm_mappings.json` | ~500 | Normalised farm aliases → canonical farm name | Dedup pipeline |
 | `taste_lexicon.json` | 21 category blocks | Three-tier flavour taxonomy | `TastingNoteCategorizer` + manual |
-| `tasting_notes_categorized.csv` | ~2,700 rows | Raw tasting notes → primary/secondary/tertiary category | `TastingNoteCategorizer` |
+| `tasting_notes_categorized.csv` | ~9,500 rows | Raw tasting notes → primary/secondary/tertiary category | `TastingNoteCategorizer` |
+| `tasting_note_aliases.json` | ~480 aliases | Raw tasting note → canonical note (+ category overrides) | `kissaten deduplicate-tasting-notes` |
 | `region_mappings/*.json` | 48 country files | Raw region names → canonical admin region + geo data | `RegionSelector` + OpenCage |
 | `countrycodes.csv` | 249 rows | ISO 3166-1 country code reference | Static |
 | `roaster_location_codes.csv` | 49 rows | Roaster locations → region codes (incl. continent pseudo-codes) | Static |
@@ -209,7 +210,7 @@ Three-tier flavour taxonomy. The `TastingNoteCategorizer` loads this lexicon and
 
 ### Categorised Tasting Notes (`tasting_notes_categorized.csv`)
 
-~2,700 rows. Each row: `tasting_note`, `primary_category`, `secondary_category`, `tertiary_category`, `confidence`.
+~9,500 rows. Each row: `tasting_note`, `primary_category`, `secondary_category`, `tertiary_category`, `confidence`.
 
 | tasting_note | primary | secondary | tertiary | confidence |
 |---|---|---|---|---|
@@ -222,6 +223,32 @@ Three-tier flavour taxonomy. The `TastingNoteCategorizer` loads this lexicon and
 | 1850 M | None | None | None | 0.0 |
 
 Includes foreign-language terms (Spanish `Alméndras`, `Cítricos`, `Fresa`), compound descriptions (`A Hint Of Lemon`), and non-flavour entries (`Altitude: 2170 M`, farm names) flagged with `None` categories and confidence 0.0.
+
+### Tasting Note Canonicalisation (`tasting_note_aliases.json`)
+
+The CSV keys on the **raw surface form** of each note, so plural and spelling
+variants that are the same flavour (`Raisin`/`Raisins`, `Date`/`Dates`,
+`Wine Gum`/`Winegum`/`Wine Gums`, `Blackcurrant`/`Black Currant`) were separate
+keys, each with its own bean count.
+
+Canonicalisation happens at **read time** rather than by rewriting the data. The
+checked-in `tasting_note_aliases.json` asset (`version: 1`) maps each raw note to a
+canonical note, and the `normalize_tasting_note(VARCHAR) -> VARCHAR` DuckDB UDF
+(registered in `api/db.py`, implementation in
+`ai/tasting_note_normalization.py`) applies it in the aggregation/query SQL.
+`coffee_beans.tasting_notes` and `tasting_notes_categories` keep the raw rows —
+there is no new column/table, no migration, and no bean-JSON rewrite — so a wrong
+alias is a one-line JSON edit and the raw record stays faithful to what the roaster
+published.
+
+Category disagreements between merged variants are stored under
+`category_overrides` in the same asset. The command
+`kissaten deduplicate-tasting-notes [--dry-run] [--report <path>] [--apply]`
+regenerates the asset from the CSV.
+
+Current asset stats: **479 aliases**, **433 canonical groups**, **99 category
+overrides**, **0 kept-distinct groups** — every same-word surface variant merges
+into a single canonical chip.
 
 ### How It Works (`ai/tasting_note_categorizer.py`)
 

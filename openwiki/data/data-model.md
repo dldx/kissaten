@@ -47,7 +47,7 @@ The core data model is defined in `src/kissaten/schemas/coffee_bean.py`. It's a 
 - `requires_review` — Boolean (default `false`): product is hidden from public search until a human approves it. Set to `true` at scrape time for brand-new kits; approved products flip to `false` via a review diffjson.
 
 **Tasting**
-- `tasting_notes` — Array of normalized strings
+- `tasting_notes` — Array of raw tasting-note strings (surface forms as published; canonicalised at read time by `normalize_tasting_note`, not rewritten)
 
 **Metadata**
 - `in_stock` — Boolean
@@ -93,7 +93,8 @@ Full-text search (FTS) indexes are built on key text fields.
 | File | Size | Purpose |
 |---|---|---|
 | `taste_lexicon.json` | 6K | Three-tier flavor taxonomy (primary/secondary/tertiary with flavor lists) |
-| `tasting_notes_categorized.csv` | 190K | All tasting notes with assigned categories |
+| `tasting_notes_categorized.csv` | ~372K | All tasting notes with assigned categories (~9,500 rows) |
+| `tasting_note_aliases.json` | ~34K | Raw tasting note → canonical note aliases + category overrides (read-time canonicalisation) |
 | `wikidata_flavour_images.json` | 444K | Flavour images from Wikidata (for UI display) |
 
 ### Geographic Reference
