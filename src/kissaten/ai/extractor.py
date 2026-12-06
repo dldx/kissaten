@@ -24,6 +24,38 @@ logfire.instrument_pydantic_ai()
 logger = logging.getLogger(__name__)
 
 
+# Origin fields that may carry quote artifacts from the extraction model.
+_UNESCAPE_ORIGIN_FIELDS = ("process", "variety", "region", "farm", "producer")
+
+
+def _unescape_backslash_quotes(value: str) -> str:
+    """Replace backslash-escaped quote sequences with real quote characters.
+
+    The model occasionally emits the two-character sequences ``\\"`` and
+    ``\\'`` (e.g. a process of ``\\"Advanced Washed\\" Thermal Shock``) where
+    the page shows real quotes. Those artifacts never match the
+    processing-methods mappings file, so unescape them before the bean leaves
+    the extractor. Values without the sequences are returned unchanged.
+    """
+    return value.replace('\\"', '"').replace("\\'", "'")
+
+
+def _normalize_extracted_quotes(coffee_bean: CoffeeBean | CoffeeBeanOptional) -> CoffeeBean | CoffeeBeanOptional:
+    """Unescape backslash-quote artifacts in extracted string fields.
+
+    Applied to ``name`` and each origin's descriptive fields. The change is
+    in place; the bean is returned so it can be used directly at the call site.
+    """
+    if coffee_bean.name:
+        coffee_bean.name = _unescape_backslash_quotes(coffee_bean.name)
+    for origin in coffee_bean.origins or []:
+        for field in _UNESCAPE_ORIGIN_FIELDS:
+            value = getattr(origin, field, None)
+            if value:
+                setattr(origin, field, _unescape_backslash_quotes(value))
+    return coffee_bean
+
+
 class CoffeeDataExtractor:
     """AI-powered coffee data extractor using Gemini 2.5 Flash."""
 
@@ -81,7 +113,15 @@ Extract the following information from the provided content:
 
 REQUIRED FIELDS:
 - name: The coffee product name (e.g., "Bungoma AA", "Luz Helena").
-  Remove the roaster name if present, and details not specific to the coffee itself (e.g., "250g", "Filter Roast", "NEW").
+  Take the name from the product page's VISIBLE product heading (the on-page product title,
+  e.g. the h1/product-title element or the main product block heading), NOT from the browser
+  tab <title> or og:title. Those SEO titles are often stale or decorated for a different
+  coffee, origin, process or varietal; when they conflict with the visible heading and
+  product details, always trust the visible heading and details.
+  If the browser <title>/og:title names a different origin, process, or varietal than the
+  visible product details, trust the visible details and set requires_review to true.
+  Remove the roaster name if present, and details not specific to the coffee itself
+  (e.g., "250g", "Filter Roast", "NEW").
 - roaster: The coffee roaster name (e.g., "Cartwheel Coffee", "Coborn Coffee")
 - url: The product URL provided in the context
 - image_url: The main product image URL (look for high-quality product images, usually in <img> tags)
@@ -135,7 +175,8 @@ PRODUCT DETAILS:
     * Medium-Dark: 45-55
     * Dark: <42
 - roast_profile: "Espresso", "Filter", "Omni" (if suitable for both espresso and filter) or "Both"
-  (if both espresso and filter profiles are explicitly stated as options. This is not the same as grinding for filter or espresso). Only set if explicitly stated.
+  (if both espresso and filter profiles are explicitly stated as options. This is not the same
+  as grinding for filter or espresso). Only set if explicitly stated.
 - price_options: List of PriceOption objects representing each price option.
   If there are multiple price options, include them all. If no prices are mentioned, set to an empty list.
   Each PriceOption object contains:
@@ -505,6 +546,11 @@ HTML Content:
                 # Get the extracted coffee bean data
                 coffee_bean = result.output
 
+                # Strip literal backslash-escaped quote artifacts (e.g.
+                # \"Advanced Washed\") the model sometimes emits; left as-is
+                # they break mapping lookups and render wrong on the site.
+                coffee_bean = _normalize_extracted_quotes(coffee_bean)
+
                 # Ensure required fields are set correctly
                 if coffee_bean.url is None or not use_optional_schema:
                     coffee_bean.url = HttpUrl(product_url)
@@ -525,6 +571,7 @@ HTML Content:
                 if translate_to_english and not use_optional_schema:
                     translated_bean = await self.translate_to_english(coffee_bean)
                     if translated_bean:
+                        translated_bean = _normalize_extracted_quotes(translated_bean)
                         logger.info(f"Translation applied: {coffee_bean.name} → {translated_bean.name}")
                         return translated_bean
                     else:
