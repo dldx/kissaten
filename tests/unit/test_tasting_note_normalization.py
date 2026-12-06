@@ -1,7 +1,7 @@
 """Tests for tasting-note plural/spelling canonicalisation.
 
 Covers the token/key helpers, alias-map construction on a synthetic CSV (including
-a deliberately kept-distinct pair and a conflicting-category group), and the
+a same-word pair whose categories conflict, resolved via an override), and the
 lookup against the generated asset checked into ``src/kissaten/database``.
 """
 
@@ -88,7 +88,9 @@ def _temp_csv(tmp_path: Path) -> Path:
             ["Black Berries", "Fruity", "Berry", "Blackberry", "0.9"],
             ["Blackberries", "Fruity", "Berry", "Blackberry", "0.95"],
             ["Blackberry", "Fruity", "Berry", "Blackberry", "0.95"],
-            # Genuine flavour difference: kept distinct, never aliased.
+            # Same-word surface variants always merge; the category
+            # disagreement is resolved by choosing the tertiary-bearing row's
+            # categories and recording them in an override.
             ["Jaffa Cake", "Cocoa", "", "", "0.8"],
             ["Jaffa Cakes", "Fruity", "Citrus Fruit", "Orange", "0.8"],
         ],
@@ -132,10 +134,17 @@ def test_build_tasting_note_aliases(tmp_path):
     assert data["aliases"]["Blackberries"] == "Blackberry"
     assert "Blackberry" not in data["aliases"]
 
-    # Kept-distinct pair produces no alias in either direction.
+    # Same-word variants merge even when the CSV rows disagree on category: the
+    # singular/display-winning spelling becomes canonical and the
+    # tertiary-bearing row's categories are recorded as an override.
+    assert data["aliases"]["Jaffa Cakes"] == "Jaffa Cake"
     assert "Jaffa Cake" not in data["aliases"]
-    assert "Jaffa Cakes" not in data["aliases"]
-    assert "Jaffa Cake" not in data["category_overrides"]
+    assert data["category_overrides"]["Jaffa Cake"] == {
+        "primary_category": "Fruity",
+        "secondary_category": "Citrus Fruit",
+        "tertiary_category": "Orange",
+        "confidence": 0.8,
+    }
 
 
 def test_build_tasting_note_aliases_is_deterministic(tmp_path):
@@ -172,8 +181,11 @@ def test_load_malformed_asset_returns_empty_structure(tmp_path):
 def test_build_tasting_note_rows_applies_overrides_and_cleans_nulls():
     rows = build_tasting_note_rows(_SHIPPED_CSV)
 
-    # One tuple per CSV row, raw rows preserved.
-    assert len(rows) == 5377
+    # One tuple per CSV row, raw rows preserved. Derive the expected count from
+    # the CSV itself so a legitimate categorisation run does not break the test.
+    with open(_SHIPPED_CSV, encoding="utf-8", newline="") as f:
+        expected = sum(1 for _ in csv.DictReader(f))
+    assert len(rows) == expected
 
     by_note = {row[0]: row for row in rows}
 

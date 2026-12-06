@@ -470,10 +470,10 @@ rollout, and still puts one alias map in front of every consumer.
 
 | metric | count |
 |---|---|
-| raw → canonical aliases | **418** |
-| canonical groups | **374** |
-| category overrides | **85** |
-| kept-distinct groups | **3** (`Dried Raspberry`/`Dried Raspberries`, `Jaffa Cake`/`Jaffa Cakes`, `Black Currant Leaf`/`Blackcurrant Leaf`) |
+| raw → canonical aliases | **479** |
+| canonical groups | **433** |
+| category overrides | **99** |
+| kept-distinct groups | **0** — every same-word surface variant (plural, spacing, hyphenation, closed compound) merges into one canonical chip; category disagreements are resolved via `category_overrides` |
 
 ### Consumer endpoints / queries canonicalised
 

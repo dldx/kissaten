@@ -32,14 +32,14 @@ ALIASES_VERSION = 1
 #: Columns that hold the curated category for a tasting note.
 CATEGORY_COLUMNS: tuple[str, ...] = ("primary_category", "secondary_category", "tertiary_category")
 
-#: Groups that must stay distinct even though their keys collapse. These are
-#: genuine flavour differences (Dried Fruit vs Berry, a confection vs citrus,
-#: leaf infusions), not spelling variants, so they are never auto-merged.
-KEEP_DISTINCT_GROUPS: set[frozenset[str]] = {
-    frozenset({"Dried Raspberry", "Dried Raspberries"}),
-    frozenset({"Jaffa Cake", "Jaffa Cakes"}),
-    frozenset({"Black Currant Leaf", "Blackcurrant Leaf"}),
-}
+#: Groups that must stay distinct even though their :func:`tasting_note_key`
+#: collapses to one value. This is an escape hatch for genuinely different
+#: flavours whose keys happen to coincide; it is intentionally empty because
+#: same-word surface variants (plural forms, spacing, hyphenation, closed
+#: compounds) are always merged. When the merged rows disagree on their
+#: category, that is not a reason to keep two chips — the canonical row's
+#: category is recorded in ``category_overrides`` instead.
+KEEP_DISTINCT_GROUPS: set[frozenset[str]] = set()
 
 #: Hand-picked canonical spellings (keyed by :func:`tasting_note_key`) where the
 #: mechanically chosen surface form is not the one we want to display.

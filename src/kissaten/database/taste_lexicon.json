@@ -1,7 +1,7 @@
 {
   "_meta": {
     "comment": "This lexicon has been automatically updated with AI-generated tertiary categories.",
-    "last_updated": "2026-08-10T21:07:08.201343Z",
+    "last_updated": "2026-12-06T14:07:52.483681Z",
     "warning": "These additions are not official and should be reviewed."
   },
   "categories": [
@@ -22,11 +22,13 @@
       "tertiary_category": null,
       "flavors": [
         "Dark Fruit",
+        "Fruit Punch",
         "Fruity",
         "Gummy Candy",
         "Jam",
         "Plum",
         "Purple Fruit",
+        "Stewed Fruit",
         "Tropical Fruit",
         "Yellow Fruit"
       ]
@@ -36,14 +38,17 @@
       "secondary_category": "Berry",
       "tertiary_category": null,
       "flavors": [
+        "Berry Jam",
         "Blackberry",
         "Blackcurrant",
         "Blueberry",
         "Boysenberry",
         "Cranberry",
+        "Currant",
         "Dark Berry",
         "Forest Berry",
         "Gooseberry",
+        "Mulberry",
         "Raspberry",
         "Red Berry",
         "Red Fruit",
@@ -81,6 +86,7 @@
         "Mango",
         "Melon",
         "Null",
+        "Orchard Fruit",
         "Passion Fruit",
         "Peach",
         "Pear",
@@ -88,8 +94,11 @@
         "Pineapple",
         "Plum",
         "Pomegranate",
+        "Quince",
+        "Rhubarb",
         "Stone Fruit",
-        "Watermelon"
+        "Watermelon",
+        "White Fruit"
       ]
     },
     {
@@ -98,12 +107,14 @@
       "tertiary_category": null,
       "flavors": [
         "Bergamot",
+        "Citrus Candy",
         "Citrus Peel",
         "Grapefruit",
         "Lemon",
         "Lime",
         "Orange",
         "Pomelo",
+        "Tangerine",
         "Yuzu"
       ]
     },
