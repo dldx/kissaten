@@ -902,6 +902,40 @@ class TestBenchmarkHelpers:
         # The held-out original is gone from every alias list, not just its own.
         assert all("Washed" not in aliases for aliases in vocab.aliases.values())
 
+    def test_prepare_benchmark_realistic_keeps_sole_alias_canonical(self):
+        mappings = [
+            {"original_name": "Sole Alias Washed", "common_name": "Sole Washed Canonical"},
+            {"original_name": "Natural", "common_name": "Natural"},
+        ]
+        sample = [{"original_name": "Sole Alias Washed", "common_name": "Sole Washed Canonical"}]
+        default_vocab, _ = prepare_benchmark(mappings, sample)
+        realistic_vocab, lookup = prepare_benchmark(mappings, sample, keep_canonicals=True)
+        # Default mode drops the canonical with its only held-out alias; the
+        # realistic mode keeps the catalogue canonical but hides the alias.
+        assert "Sole Washed Canonical" not in default_vocab.canonicals
+        assert "Sole Washed Canonical" in realistic_vocab.canonicals
+        assert realistic_vocab.aliases.get("Sole Washed Canonical") == []
+        assert mapping_key("Sole Alias Washed") not in lookup
+
+    def test_prepare_benchmark_realistic_strips_held_out_from_other_aliases(self):
+        mappings = [
+            {"original_name": "Shared Alias", "common_name": "Canonical A"},
+            {"original_name": "Other Alias", "common_name": "Canonical A"},
+            {"original_name": "Canonical B", "common_name": "Canonical B"},
+        ]
+        sample = [{"original_name": "Shared Alias", "common_name": "Canonical A"}]
+        vocab, lookup = prepare_benchmark(mappings, sample, keep_canonicals=True)
+        assert vocab.canonicals == build_vocabulary(mappings).canonicals
+        assert "Shared Alias" not in vocab.aliases["Canonical A"]
+        assert "Other Alias" in vocab.aliases["Canonical A"]
+        assert mapping_key("Shared Alias") not in lookup
+
+    def test_prepare_benchmark_realistic_cold_still_removes_expected(self):
+        mappings = [{"original_name": "Sole Alias Washed", "common_name": "Sole Washed Canonical"}]
+        sample = [{"original_name": "Sole Alias Washed", "common_name": "Sole Washed Canonical"}]
+        vocab, _ = prepare_benchmark(mappings, sample, cold=True, keep_canonicals=True)
+        assert "Sole Washed Canonical" not in vocab.canonicals
+
 
 # ---------------------------------------------------------------------------
 # Golden sets / constants

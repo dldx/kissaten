@@ -42,6 +42,7 @@ import os
 import sys
 import time
 from enum import IntEnum
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, Field, create_model
@@ -67,12 +68,14 @@ from kissaten.ai.jev.process_common import (
     aggregate_merge_scores,
     build_categorize_question,
     build_categorize_state,
+    build_vocabulary,
     candidate_descriptions,
     canonical_sanitize,
     compose_categorize_answers,
     compose_conflict_decisions,
     deterministic_map,
     generate_merge_pairs,
+    load_mappings_file,
     normalize_process_text,
     select_process_candidates,
 )
@@ -84,6 +87,7 @@ __all__ = (
     "MODEL_PIN_DEFAULT",
     "ConflictDecision",
     "MergeDecision",
+    "ProcessJevEngine",
     "build_categorize_model",
     "build_conflict_model",
     "build_merge_model",
@@ -921,3 +925,72 @@ async def run_conflicts(
         "model_name": last_model_name,
         "batches": batches,
     }
+
+
+# ---------------------------------------------------------------------------
+# Production engine wrapper (merge + conflict phases for ProcessCategorizer)
+# ---------------------------------------------------------------------------
+
+
+class ProcessJevEngine:
+    """Thin Jev wrapper for the categorizer's merge + conflict phases.
+
+    The production :class:`~kissaten.ai.processing_method_categorizer.ProcessCategorizer`
+    keeps Gemini for categorization but routes the merge/conflict phases here
+    when ``KISSATEN_PROCESS_ENGINE=jev`` (the default).  The mappings file is
+    read fresh on every call, so a merge just saved is visible immediately (the
+    categorizer's ``load_mappings`` is ``lru_cache``d).
+
+    ``TYPESAFE_API_KEY`` is required at construction time, not import time, so
+    importing this module never depends on the environment.
+    """
+
+    def __init__(
+        self,
+        mappings_file: str | Path,
+        *,
+        model_pin: str = MODEL_PIN_DEFAULT,
+        merge_batch_size: int = DEFAULT_MERGE_BATCH,
+        conflict_batch_size: int = DEFAULT_CONFLICT_BATCH,
+        max_pairs: int = 400,
+        http_client: Any | None = None,
+    ) -> None:
+        if not os.environ.get("TYPESAFE_API_KEY"):
+            raise ValueError("TYPESAFE_API_KEY required for the Jev process engine")
+        self.mappings_file = Path(mappings_file)
+        self.model_pin = model_pin
+        self.merge_batch_size = merge_batch_size
+        self.conflict_batch_size = conflict_batch_size
+        self.max_pairs = max_pairs
+        self.http_client = http_client
+
+    def read_mappings(self) -> list[dict]:
+        """Load the mappings file fresh (no ``lru_cache`` staleness)."""
+        return load_mappings_file(self.mappings_file)
+
+    def vocabulary(self, mappings: list[dict] | None = None) -> ProcessVocabulary:
+        """Build a vocabulary from ``mappings`` (fresh file read when omitted)."""
+        return build_vocabulary(self.read_mappings() if mappings is None else mappings)
+
+    async def resolve_conflicts(
+        self, groups: dict[str, list[str]], protected_common_names: set[str] | None = None
+    ) -> dict[str, Any]:
+        """Run the Jev conflict audit over ``groups`` (common name -> originals)."""
+        return await run_conflicts(
+            groups,
+            protected_common_names=protected_common_names,
+            batch_size=self.conflict_batch_size,
+            model_pin=self.model_pin,
+            http_client=self.http_client,
+        )
+
+    async def review_merges(self, mappings: list[dict] | None = None) -> dict[str, Any]:
+        """Run the Jev merge review over the vocabulary built from ``mappings``."""
+        vocabulary = self.vocabulary(mappings)
+        return await run_merge_review(
+            vocabulary,
+            max_pairs=self.max_pairs,
+            batch_size=self.merge_batch_size,
+            model_pin=self.model_pin,
+            http_client=self.http_client,
+        )

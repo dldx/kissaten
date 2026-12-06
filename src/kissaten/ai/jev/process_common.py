@@ -926,7 +926,7 @@ def build_categorize_benchmark(mappings: list[dict], limit: int = 100, seed: int
 
 
 def prepare_benchmark(
-    mappings: list[dict], sample: list[dict], cold: bool = False
+    mappings: list[dict], sample: list[dict], cold: bool = False, keep_canonicals: bool = False
 ) -> tuple[ProcessVocabulary, dict[str, dict]]:
     """Build a leakage-free vocabulary + lookup for a benchmark sample.
 
@@ -935,6 +935,13 @@ def prepare_benchmark(
     expected answer.  With ``cold=True`` the expected ``common_name`` values are
     also removed from ``vocabulary.canonicals`` (a cold-start run cannot even
     choose the recorded canonical as a candidate).
+
+    ``keep_canonicals=True`` is the "realistic" mode: the vocabulary is built
+    from ALL ``mappings`` so every canonical in the catalogue survives (as it
+    does in production), but the held-out originals are still stripped from the
+    lookup AND from every alias list.  Without it, a canonical whose only alias
+    is the held-out original vanishes entirely from the vocabulary, making the
+    expected answer unlearnable rather than merely hidden.
     """
     held_out = {
         mapping_key(item.get("original_name") or "") for item in sample if mapping_key(item.get("original_name") or "")
@@ -945,8 +952,17 @@ def prepare_benchmark(
         if normalize_process_text(item.get("common_name") or "")
     }
     filtered = [item for item in mappings if mapping_key(item.get("original_name") or "") not in held_out]
-    vocabulary = build_vocabulary(filtered)
     lookup = existing_mapping_lookup(filtered)
+    if keep_canonicals:
+        vocabulary = build_vocabulary(mappings)
+        if held_out:
+            stripped_aliases = {
+                canonical: [alias for alias in aliases if mapping_key(alias) not in held_out]
+                for canonical, aliases in vocabulary.aliases.items()
+            }
+            vocabulary = replace(vocabulary, aliases=stripped_aliases)
+    else:
+        vocabulary = build_vocabulary(filtered)
     if cold:
         remaining = [canonical for canonical in vocabulary.canonicals if canonical not in expected]
         vocabulary = replace(vocabulary, canonicals=remaining)

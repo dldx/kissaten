@@ -9,6 +9,7 @@ The deterministic-only paths (all methods resolved by ``deterministic_map`` or
 with no candidates offered) never construct an Agent, so they run offline.
 """
 
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -250,3 +251,57 @@ class TestRunCategorizeOffline:
         assert blank["mappings"][0]["common_name"] == ""
         assert blank["sources"][""] == "fallback"
         assert blank["batches"] == []
+
+
+# ---------------------------------------------------------------------------
+# ProcessJevEngine (production merge/conflict wrapper)
+# ---------------------------------------------------------------------------
+
+
+class TestProcessJevEngine:
+    def test_requires_typesafe_key(self, monkeypatch, tmp_path):
+        monkeypatch.delenv("TYPESAFE_API_KEY", raising=False)
+        with pytest.raises(ValueError, match="TYPESAFE_API_KEY"):
+            pa.ProcessJevEngine(tmp_path / "mappings.json")
+
+    def test_read_mappings_reads_the_file_fresh(self, monkeypatch, tmp_path):
+        monkeypatch.setenv("TYPESAFE_API_KEY", "test")
+        path = tmp_path / "mappings.json"
+        path.write_text(json.dumps([{"original_name": "Natural", "common_name": "Natural"}]), encoding="utf-8")
+        engine = pa.ProcessJevEngine(path)
+        assert engine.read_mappings() == [{"original_name": "Natural", "common_name": "Natural"}]
+        # A rewrite is visible immediately (no caching).
+        path.write_text(json.dumps([{"original_name": "Washed", "common_name": "Washed"}]), encoding="utf-8")
+        assert engine.read_mappings() == [{"original_name": "Washed", "common_name": "Washed"}]
+
+    async def test_delegates_to_run_conflicts_and_run_merge_review(self, monkeypatch, tmp_path):
+        monkeypatch.setenv("TYPESAFE_API_KEY", "test")
+        calls: dict = {}
+
+        async def fake_conflicts(
+            groups, protected_common_names=None, batch_size=None, model_pin=None, http_client=None
+        ):
+            calls["conflicts"] = (groups, protected_common_names, batch_size, model_pin, http_client)
+            return {"resolved": {"x": ["a"]}}
+
+        async def fake_merge(
+            vocabulary, pairs=None, max_pairs=400, per_name=5, batch_size=None, model_pin=None, http_client=None
+        ):
+            calls["merge"] = (vocabulary, max_pairs, batch_size, model_pin)
+            return {"merges": {}}
+
+        monkeypatch.setattr(pa, "run_conflicts", fake_conflicts)
+        monkeypatch.setattr(pa, "run_merge_review", fake_merge)
+
+        engine = pa.ProcessJevEngine(
+            tmp_path / "mappings.json", model_pin="pin", merge_batch_size=7, conflict_batch_size=3, max_pairs=11
+        )
+        resolved = await engine.resolve_conflicts({"g": ["a"]}, protected_common_names={"g"})
+        assert resolved == {"resolved": {"x": ["a"]}}
+        assert calls["conflicts"] == ({"g": ["a"]}, {"g"}, 3, "pin", None)
+
+        merges = await engine.review_merges([{"original_name": "a", "common_name": "A"}])
+        assert merges == {"merges": {}}
+        vocabulary, max_pairs, batch_size, model_pin = calls["merge"]
+        assert (max_pairs, batch_size, model_pin) == (11, 7, "pin")
+        assert "A" in vocabulary.canonicals

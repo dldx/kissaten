@@ -56,10 +56,15 @@ class _FakeAgent:
 
 
 def _make_categorizer(tmp_path) -> ProcessCategorizer:
-    return ProcessCategorizer(
+    cat = ProcessCategorizer(
         database_path=tmp_path / "unused.duckdb",
         mappings_file=tmp_path / "processing_methods_mappings.json",
     )
+    # These guardrail tests exercise the legacy LLM conflict/merge agents with
+    # fakes; force the LLM engine so the real Jev engine is never constructed
+    # (even when ``.env`` supplies TYPESAFE_API_KEY).
+    cat._engine = "llm"
+    return cat
 
 
 def _by_name(mappings: list[ProcessingMethodMapping]) -> dict[str, ProcessingMethodMapping]:
@@ -83,7 +88,7 @@ class TestResolveConflicts:
                 _rejection(["Honey Process", "Pulped Natural"], "Honey"),
             ]
         )
-        cat.conflict_agent = fake
+        setattr(cat, "conflict_agent", fake)
 
         with caplog.at_level("INFO", logger="kissaten.ai.processing_method_categorizer"):
             resolved = await cat.resolve_conflicts(
@@ -103,7 +108,7 @@ class TestResolveConflicts:
         """An AI reject of a non-protected common name IS included in resolved."""
         cat = _make_categorizer(tmp_path)
         fake = _FakeAgent([_rejection(["Natural", "Coconut Natural"], "Natural")])
-        cat.conflict_agent = fake
+        setattr(cat, "conflict_agent", fake)
 
         resolved = await cat.resolve_conflicts(
             {"Natural": ["Natural", "Coconut Natural"]},
@@ -117,7 +122,7 @@ class TestResolveConflicts:
         """With ``protected_common_names`` unset every reject is still returned."""
         cat = _make_categorizer(tmp_path)
         fake = _FakeAgent([_rejection(["Fully Washed", "Anaerobic Washed"], "Washed")])
-        cat.conflict_agent = fake
+        setattr(cat, "conflict_agent", fake)
 
         resolved = await cat.resolve_conflicts({"Washed": ["Fully Washed", "Anaerobic Washed"]})
 
@@ -133,7 +138,7 @@ class TestBatchCategorization:
         reviewed = _mapping("EA Decaf", "Ethyl Acetate Decaf")
         cat = _make_categorizer(tmp_path)
         fake = _FakeAgent([ProcessingMethodBatch(mappings=[_mapping("Fully Washed", "Washed")])])
-        cat.agent = fake
+        setattr(cat, "agent", fake)
 
         result = await cat.categorize_methods_batched(
             ["ea decaf", "Fully Washed", "EA Decaf"],
@@ -165,7 +170,7 @@ class TestBatchCategorization:
                 )
             ]
         )
-        cat.agent = fake
+        setattr(cat, "agent", fake)
 
         result = await cat.categorize_methods_batched(
             ["EA Decaf", "Fully Washed"],

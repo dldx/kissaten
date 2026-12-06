@@ -2,6 +2,7 @@
 import asyncio
 import json
 import logging
+import os
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
@@ -213,6 +214,37 @@ class ProcessCategorizer:
         self.agent = self._create_agent()
         self.merge_agent = self._create_merge_agent()
         self.conflict_agent = self._create_conflict_resolution_agent()
+        # Merge + conflict dispatch: ``jev`` (default) uses the TypeSafe Jev
+        # engine, ``llm`` keeps the legacy Gemini merge/conflict agents.
+        # Categorization always uses the LLM.
+        self._engine = os.environ.get("KISSATEN_PROCESS_ENGINE", "jev").strip().lower()
+        self._jev_engine = None
+        self._jev_disabled = False
+
+    def _get_jev_engine(self):
+        """Return the Jev engine, or ``None`` to use the LLM merge/conflict agents.
+
+        Lazily constructs the engine and permanently disables it (for this
+        instance) on any construction failure, so a missing key or a broken
+        install degrades to the LLM agents instead of failing the run.
+        """
+        if self._engine == "llm" or self._jev_disabled:
+            return None
+        if self._jev_engine is not None:
+            return self._jev_engine
+        try:
+            from .jev.process_agent import ProcessJevEngine
+
+            self._jev_engine = ProcessJevEngine(self.mappings_file)
+        except Exception as e:  # noqa: BLE001
+            logger.warning(f"Jev process engine unavailable ({type(e).__name__}: {e}); using LLM merge/conflict agents")
+            self._jev_disabled = True
+        return self._jev_engine
+
+    def _disable_jev_engine(self) -> None:
+        """Stop using the Jev engine after a runtime failure (fall back to LLM)."""
+        self._jev_engine = None
+        self._jev_disabled = True
 
     def _create_agent(self) -> Agent[None, ProcessingMethodBatch]:
         """Create the main categorization agent."""
@@ -583,6 +615,32 @@ class ProcessCategorizer:
         conflicts: dict[str, list[str]],
         protected_common_names: set[str] | None = None,
     ) -> dict[str, list[str]]:
+        """Resolve potential conflicts, preferring the Jev engine.
+
+        Dispatches to the TypeSafe Jev conflict engine when available and falls
+        back to the legacy LLM conflict agent on any failure (permanently
+        disabling the engine for this instance).  Returns the same
+        ``{common_name: original_names}`` mapping the LLM path returns.
+        """
+        engine = self._get_jev_engine()
+        if engine is not None:
+            try:
+                result = await engine.resolve_conflicts(conflicts, protected_common_names=protected_common_names)
+                for common, note in (result.get("notes") or {}).items():
+                    logger.info(f"Jev conflict '{common}': {note}")
+                return result.get("resolved", {})
+            except Exception as e:  # noqa: BLE001
+                logger.error(
+                    f"Jev conflict resolution failed ({type(e).__name__}: {e}); falling back to LLM conflict agent"
+                )
+                self._disable_jev_engine()
+        return await self._resolve_conflicts_llm(conflicts, protected_common_names)
+
+    async def _resolve_conflicts_llm(
+        self,
+        conflicts: dict[str, list[str]],
+        protected_common_names: set[str] | None = None,
+    ) -> dict[str, list[str]]:
         """Use AI to resolve potential conflicts.
 
         ``conflicts`` maps a ``common_name`` to the original names currently
@@ -829,7 +887,62 @@ class ProcessCategorizer:
         return self.mappings_file
 
     async def review_and_merge_common_names(self) -> None:
-        """Review existing common names and suggest additional merges."""
+        """Review existing common names and suggest additional merges.
+
+        Prefers the TypeSafe Jev merge engine; on any failure it permanently
+        disables the engine for this instance and falls back to the legacy LLM
+        merge agent.
+        """
+        engine = self._get_jev_engine()
+        if engine is not None:
+            try:
+                await self._review_and_merge_jev(engine)
+                return
+            except Exception as e:  # noqa: BLE001
+                logger.error(f"Jev merge review failed ({type(e).__name__}: {e}); falling back to LLM merge agent")
+                self._disable_jev_engine()
+        await self._review_and_merge_llm()
+
+    async def _review_and_merge_jev(self, engine) -> None:
+        """Review + apply merges via the Jev engine (fresh file read after a save)."""
+        type(self).load_mappings.cache_clear()  # fresh read after a prior save
+        mappings = list(self.load_mappings().values())
+
+        if not mappings:
+            logger.info("No mappings to review")
+            return
+
+        result = await engine.review_merges([m.model_dump() for m in mappings])
+        merges = result.get("merges") or {}
+        review_components = result.get("review_components") or []
+        review_pairs = result.get("review_pairs") or []
+
+        if merges:
+            console.print(f"[green]Found {len(merges)} canonical name(s) to merge[/green]")
+
+            # Apply merges
+            for mapping in mappings:
+                target = merges.get(mapping.common_name)
+                if target:
+                    mapping.common_name = target
+
+            # Save updated mappings
+            self.save_mappings(mappings)
+            console.print("[green]✅ Merges applied and saved[/green]")
+        else:
+            console.print("[yellow]No additional merges suggested[/yellow]")
+
+        if review_components or review_pairs:
+            console.print(
+                f"[yellow]Warning: {len(review_components)} ambiguous merge group(s) need manual review[/yellow]"
+            )
+            for members in review_components[:5]:
+                console.print(f"  {members}")
+            for a, b, score in list(review_pairs)[:5]:
+                console.print(f"  '{a}' vs '{b}' (score={score})")
+
+    async def _review_and_merge_llm(self) -> None:
+        """Review existing common names and suggest additional merges (LLM agent)."""
         mappings = list(self.load_mappings().values())
 
         if not mappings:
