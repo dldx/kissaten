@@ -9333,5 +9333,5345 @@
     "original_name": "washed – sugar cane decaf",
     "common_name": "Washed, Sugarcane EA Decaf",
     "confidence": 1.0
+  },
+  {
+    "original_name": "\"Advanced Washed\" Thermal Shock with Lemon and Peach Yeast Extract",
+    "common_name": "Thermal Shock Co-fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "\"Geo\" Natural",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "120 Multi-Stage Washed Fermentation",
+    "common_name": "Multi-Stage Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "120 hour Macerated",
+    "common_name": "Carbonic Maceration",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "144 Anaerobic Culturing",
+    "common_name": "Anaerobic Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "144-hour anaerobic washed",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "144hr CO2 Natural",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "15 Hours Fully Washed",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "16hr fermentation, Washed",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "2-Phase Washed",
+    "common_name": "Multi-Stage Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "20% Washed, 80% Carbonic Maceration Natural",
+    "common_name": "Washed & Natural Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "20% cultured, 80% washed Arabica",
+    "common_name": "Cultured Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "24hr fermentation in cherry, 60hr Anaerobic Fermentation; dried in marquesina for 15 days",
+    "common_name": "Double Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "44hr Anaerobic Bioprocess",
+    "common_name": "Anaerobic Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "48 hour cinnamon co-ferment, washed",
+    "common_name": "Cinnamon Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "48-hour Anaerobic Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "48-hour Anaerobic Washed",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "48-hour Double Anaerobic White Honey",
+    "common_name": "Double Anaerobic Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "48h Anaerobic Hydro Honey",
+    "common_name": "Hydro Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "48h Anaerobic, Washed",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "48hr Anaerobic Advanced Natural",
+    "common_name": "Advanced Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "60 hr Washed",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "60h anaerobic + thermal shock, Sugar cane decaf",
+    "common_name": "Sugarcane EA Decaf, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "72 HOUR ANAEROBIC NATURAL",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "72 hrs in-cherry natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "72-Hour Shaded Anaerobic",
+    "common_name": "Shade-Dried Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "720h extended fermentation with lactobacillus and thermal shock",
+    "common_name": "Thermal Shock Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "72hr Anaerobic Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "777 Honey",
+    "common_name": "777",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "777 natural",
+    "common_name": "777",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "96 Hour Natural",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "96-hour Natural",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "96hr Anaerobic Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "96hr Carbonic Maceration + Natural",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "96hr Yeast Anaerobic",
+    "common_name": "Anaerobic Yeast Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "ASD Cold Ferment",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "ASD Natural (Anaerobic Slow Dry)",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "ASD RF3D Natural",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Abbaye Ale Yeast Inoculated Anoxic Natural",
+    "common_name": "Anoxic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Anaerobic",
+    "common_name": "Advanced Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Anaerobic Natural",
+    "common_name": "Advanced Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Advanced Anaerobic Thermal Shock Natural",
+    "common_name": "Anaerobic Natural, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Double-Anaerobic Natural",
+    "common_name": "Double Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Honey",
+    "common_name": "Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Natural EA Decaf",
+    "common_name": "Sugarcane EA Decaf Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Natural with Yeast Inoculation",
+    "common_name": "Yeast Inoculated Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Natural\" Thermal Shock with Citrus and Cacao Yeast Extracts",
+    "common_name": "Natural Thermal Shock",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Advanced Natural, Sugarcane E.A. Decaf",
+    "common_name": "Sugarcane EA Decaf Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Advanced Washed + Adjuncts (Yeast, Passionfruit, Blackberry extracts) with multi-stage fermentation.",
+    "common_name": "Washed Co-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Advanced Washed Process",
+    "common_name": "Advanced Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Advanced Washed with Adjuncts (Yeast, Orange & Red Fruit Extract) and multi-stage fermentation.",
+    "common_name": "Washed Co-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Advanced Washed with Thermal Shock",
+    "common_name": "Advanced Washed, Thermal Shock",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Aerobic & Anaerobic Washed",
+    "common_name": "Anaerobic + Aerobic Fermentation, Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Aerobic Natural (45hr fermentation, 8\n12 day raised bed dry)",
+    "common_name": "Aerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Aerobic Natural (45hr fermentation, 8-12 day raised bed dry)",
+    "common_name": "Aerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Aerobic Natural CM SD",
+    "common_name": "Aerobic Slow Dry Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Aerobic Oxidation, Depulped, Anaerobic Fermentation, Fully Washed",
+    "common_name": "Anaerobic + Aerobic Fermentation, Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Aerobic fermentation, anaerobic fermentation, outdoor oxidation, secondary anaerobic seal",
+    "common_name": "Anaerobic + Aerobic Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Aerobic, Anaerobic., Thermal Shock",
+    "common_name": "Anaerobic + Aerobic Fermentation, Thermal Shock",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Alchemy XI (Carbonic Maceration Natural)",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Alchemy XV",
+    "common_name": "Alchemy Process",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Alma Negra",
+    "common_name": "Alma Negra",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Alo ASD",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerob Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerob bärtorkat",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic & co-fermented with watermelon decaf Swiss Water",
+    "common_name": "Anaerobic & co-fermented with watermelon",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic + NO2",
+    "common_name": "Nitrogen Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic - two stage fermentation",
+    "common_name": "Double Anaerobic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic 777",
+    "common_name": "777 Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Black Honey",
+    "common_name": "Anaerobic Black Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Co-fermentation with IPA Yeast",
+    "common_name": "Anaerobic Yeast Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Dry (48-hour fermentation)",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Experimental Washed",
+    "common_name": "Anaerobic Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Fermentation \n\t\t\t\t\t– River Submerged",
+    "common_name": "Anaerobic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Fermentation - River Submerged",
+    "common_name": "River Submerged Anaerobic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Honey + Cherry Co-Ferment",
+    "common_name": "Anaerobic Honey Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Honey Arabica",
+    "common_name": "Anaerobic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Honey Infused Strawberry",
+    "common_name": "Strawberry Co-Fermented Honey Anaerobic",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Honey Infused Wine yeast & Pasion Fruit",
+    "common_name": "Anaerobic Honey, Wine Yeast Inoculated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Honey Process",
+    "common_name": "Anaerobic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Honey Processed",
+    "common_name": "Anaerobic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Honey Yeast Fermentation",
+    "common_name": "Anaerobic Honey, Wine Yeast Inoculated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Honey, Mosto Fermentation",
+    "common_name": "Anaerobic Honey, Mosto Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Lager Yeast Inoculation",
+    "common_name": "Anaerobic Yeast Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Natural & Dried on Raised Beds for 18 days",
+    "common_name": "Anaerobic Natural, Raised Bed Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Natural & Thermal Shock",
+    "common_name": "Anaerobic Natural, Thermal Shock",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural (48 hrs whole cherry, 24 hrs depulped) then Washed",
+    "common_name": "Anaerobic Washed, Anaerobic Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Natural - Champagne Yeast Fermented",
+    "common_name": "Champagne Yeast Inoculated Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural - Fully Washed",
+    "common_name": "Anaerobic Washed, Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Natural 48H",
+    "common_name": "Anaerobic Natural, 48h Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural 64H",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Natural 72 hrs + Wine Yeast + Lychee",
+    "common_name": "Anaerobic Natural Co-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Natural 72 hrs + Wine Yeast + Rose Tea",
+    "common_name": "Anaerobic Natural Co-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Natural ASD and DRD",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic Natural Co-Fermented",
+    "common_name": "Anaerobic Natural Co-Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural Extended Fermentation",
+    "common_name": "Anaerobic Natural, Extended Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural, ASD - Anaerobic Slow Dry",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural, Cinnamon-infused Washed",
+    "common_name": "Cinnamon Co-Ferment",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Anaerobic Natural, Decaf",
+    "common_name": "Decaf Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Natural, Fully Washed",
+    "common_name": "Anaerobic Washed, Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural, Sugarcane Decaf",
+    "common_name": "Anaerobic Natural, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Natural. 96 hour anaerobic fermentation in plastic barrels. Dried on tarps for 25 days.",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Thermal Shock",
+    "common_name": "Anaerobic Washed, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Thermal Shock Washed Decaf",
+    "common_name": "Thermal Shock Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Wash",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Washed & Thermal Shock",
+    "common_name": "Anaerobic Washed, Thermal Shock",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Washed + Extended Fermentation",
+    "common_name": "Anaerobic Washed, Extended Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Washed + Lemongrass Fermentation",
+    "common_name": "Anaerobic Washed, Lemongrass Co-Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Washed - Yeast and Watermelon fermented",
+    "common_name": "Washed, Watermelon Yeast Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Washed Process",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Washed Rose Co-Fermentation",
+    "common_name": "Anaerobic Washed Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Washed Xochimilco",
+    "common_name": "Anaerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Washed with Mossto",
+    "common_name": "Anaerobic Washed, Mosto Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic Washed with Yeast Inoculation & Thermal Shock",
+    "common_name": "Yeast Inoculated Anaerobic Washed, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic Washed, EA Process Decaf",
+    "common_name": "Anaerobic Washed, Ethyl Acetate Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic fermentation with green apple infusion",
+    "common_name": "Anaerobic Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic fermentation with leachate culture, Ozone-sterilised, Thermal shock and Enigma drying",
+    "common_name": "Anaerobic, Thermal Shock, Ozone/UV Sterilization, Controlled Drying",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic natural + lemongrass",
+    "common_name": "Anaerobic Natural Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic natural 48 hrs",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic natural 48hrs with yeast + termal shock, two-phase anaerobic fermentation",
+    "common_name": "Yeast Inoculated Anaerobic Natural, Thermal Shock, Double Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic natural 72hrs",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic natural 777",
+    "common_name": "777 Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic natural, 72 hours",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic natural, sugarcane decaffination",
+    "common_name": "Anaerobic Natural, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic washed 52hrs with yeast + termal shock (two-phase bioreactor fermentation)",
+    "common_name": "Yeast Inoculated Anaerobic Washed, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic washed 52hrs with yeast + thermal shock",
+    "common_name": "Yeast Inoculated Anaerobic Washed, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anaerobic washed and thermal shock",
+    "common_name": "Anaerobic Washed, Thermal Shock",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic washed with yeast inoculation",
+    "common_name": "Anaerobic Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic with Sugar Cane Decaffeination",
+    "common_name": "Anaerobic Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic with Thermal Shock",
+    "common_name": "Anaerobic Washed, Thermal Shock",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Anaerobic, Washed",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobic, natural & washed",
+    "common_name": "Anaerobic, Natural, and Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobically Fermented and Washed",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anaerobically jasmine Co-Fermented, washed",
+    "common_name": "Anaerobic Washed Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anarobic Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anoxic \"Macerated\" Natural",
+    "common_name": "Anoxic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anoxic 'Yellow' Honey",
+    "common_name": "Anoxic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anoxic Fermentation with Wine Yeast",
+    "common_name": "Anoxic Fermentation with Wine Yeast",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anoxic Honey Process Co-Ferment",
+    "common_name": "Anaerobic Honey Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anoxic Natural (Mulberry Starter)",
+    "common_name": "Anoxic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Anoxic Pillow Washed",
+    "common_name": "Anoxic Water Pillow Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anoxic honey process",
+    "common_name": "Anoxic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anoxically-fermented natural",
+    "common_name": "Anoxic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Anti Maceration Fermentation",
+    "common_name": "AntiMaceration",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Aponte Floral",
+    "common_name": "Honey",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Arabica",
+    "common_name": "Not Applicable",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Artisanal",
+    "common_name": "Special Process",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Banana Co-Ferment",
+    "common_name": "Banana Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Banana Co-Ferment Anaerobic",
+    "common_name": "Banana Co-Ferment Anaerobic",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Barrel Aged",
+    "common_name": "Barrel-aged",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Beeswax Smoked Natural",
+    "common_name": "Beeswax Smoked Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Bio Innovation Natural",
+    "common_name": "Bio-innovation Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Bio-Washed",
+    "common_name": "Bio-Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Bioprocess / Thermal Shock Driven",
+    "common_name": "Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Black Cherry",
+    "common_name": "Black Cherry",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Black Honey (carbonic maceration lactic fermentation, co-fermented with Enigma Hops)",
+    "common_name": "Black Honey Hoppy Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Black Honey Mossto Lactic Extended Fermentation",
+    "common_name": "Black Honey, Lactic Mossto Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Black Moon",
+    "common_name": "Extended Black Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Black Moon (Extended Black Honey)",
+    "common_name": "Extended Black Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Black Moon Washed",
+    "common_name": "Black Moon Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Blackberries Washed Co-Ferment",
+    "common_name": "Blackberry Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Blend of Naturals, AAA Washed and Yeast Carbonic Naturals",
+    "common_name": "Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Blend of washed and natural coffees",
+    "common_name": "Washed & Natural Blend",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Blueberry Co Ferment",
+    "common_name": "Blueberry Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Blueberry Co-Ferment",
+    "common_name": "Blueberry Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Blueberry Washed Anaerobic Co-Ferment",
+    "common_name": "Blueberry Anaerobic Washed Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Brandy Barrel Aged",
+    "common_name": "Brandy Barrel Aged",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Brewing",
+    "common_name": "Not Applicable",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Bærtørket",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "CM Natural Hybrid Washed",
+    "common_name": "Carbonic Maceration Natural, Washed Hybrid",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "CM Natural Jasper",
+    "common_name": "Carbonic Maceration Natural Jasper",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "CM Natural Koji",
+    "common_name": "Carbonic Maceration Natural Koji",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "CM White Honey + Yeast Inoculated",
+    "common_name": "Carbonic Maceration White Honey, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "CO2",
+    "common_name": "Carbonic Maceration",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "CO2 Natural",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "CO2 anaerobic natural",
+    "common_name": "Carbonic Maceration Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "CO₂ Decaf & Natural",
+    "common_name": "CO2 Decaf Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "CR95",
+    "common_name": "Not Applicable",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "CRD Washed",
+    "common_name": "CRD Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Caramel Coferment",
+    "common_name": "Caramel Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbon Dioxide",
+    "common_name": "Carbonic Maceration",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic",
+    "common_name": "Carbonic Maceration",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic Macerated Honey + Adjuncts (Cinnamon Quills)",
+    "common_name": "Carbonic Maceration Honey, Cinnamon Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Carbonic Macerated Washed",
+    "common_name": "Carbonic Maceration Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic Maceration (5 days)",
+    "common_name": "Carbonic Maceration",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic Maceration (Washed)",
+    "common_name": "Carbonic Maceration Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic Maceration HSD",
+    "common_name": "Carbonic Maceration HSD",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Carbonic Maceration, Cherry Dried",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic Maceration, Dried Whole",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic Maceration, Natural",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Carbonic maceration White Honey",
+    "common_name": "Carbonic Maceration White Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Cardamom Cloud",
+    "common_name": "Cardamom Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Cardamom Co-Ferment",
+    "common_name": "Cardamom Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Cascaded reinoculation (Back Slopping)",
+    "common_name": "Cascaded Reinoculation (Back Slopping)",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cascara Carbonic Macerated Washed",
+    "common_name": "Cascara Infused Carbonic Maceration Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Cascara Infused Carbonic Maceration",
+    "common_name": "Cascara Infused Carbonic Maceration",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Cascara infused and fully washed, dried on raised beds",
+    "common_name": "Cascara Infused Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cascara-fermented Washed",
+    "common_name": "Cascara Infused Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Ceremonial Grade",
+    "common_name": "Not Applicable",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Champagne yeast inoculated anoxic natural",
+    "common_name": "Champagne Yeast Inoculated Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cherry Anaerobic",
+    "common_name": "Anaerobic Cherry Fermentation",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Cherry Co-Ferment",
+    "common_name": "Cherry Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cherry Coferment Washed",
+    "common_name": "Washed, Cherry Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cherry Hilling",
+    "common_name": "Cherry Hilling",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Cherry and Cinnamon Co-Ferment",
+    "common_name": "Cherry and Cinnamon Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cherry fermentation washed",
+    "common_name": "Washed, Cherry Co-Fermented",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Cherry-rested Honey",
+    "common_name": "Honey, Mosto Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Cinnamon + Sugarcane Inoculated",
+    "common_name": "Cinnamon Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Cinnamon Anaerobic",
+    "common_name": "Cinnamon Anaerobic",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Cinnamon Co-Fermented Washed",
+    "common_name": "Cinnamon Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cinnamon Coferment",
+    "common_name": "Cinnamon Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cinnamon Strawberry",
+    "common_name": "Cinnamon Strawberry Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Cinnamon co-ferment, washed",
+    "common_name": "Cinnamon Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Classic Roast",
+    "common_name": "Roasted",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Classic Washed - Patio Drying",
+    "common_name": "Washed, Patio Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Clean Anaerobic",
+    "common_name": "Anaerobic Washed",
+    "confidence": 0.88
+  },
+  {
+    "original_name": "Co-Ferment Honey",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-Ferment Washed",
+    "common_name": "Co-Fermented Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-Ferment with Blackcurrant",
+    "common_name": "Blackcurrant Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Co-Fermented Washed",
+    "common_name": "Co-Fermented Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-ferment (Maracuja)",
+    "common_name": "Passionfruit Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Co-ferment Natural",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-ferment Watermelon",
+    "common_name": "Watermelon Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-fermentation with pineapple & yeast (washed after fermentation)",
+    "common_name": "Pineapple Yeast Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Co-fermentation, Honey",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-fermented with Coconut and Lemonade",
+    "common_name": "Coconut Lemonade Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Co-fermented with cardamom",
+    "common_name": "Cardamom Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-fermented with grapes",
+    "common_name": "Grape Co-Fermentation",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Co-fermented with guanábana",
+    "common_name": "Guanabana Co-Ferment",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Co-fermented, Natural",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Coconut Co-Fermented Washed",
+    "common_name": "Coconut Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Coconut Lemonade Natural",
+    "common_name": "Coconut Lemonade Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Coconut Mossto Co-Ferment",
+    "common_name": "Coconut Mossto Co-Ferment",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Coferment - Honey process, double fermented with added coffee cherry must and dehydrated peaches",
+    "common_name": "Peach Co-Fermented Honey",
+    "confidence": 0.88
+  },
+  {
+    "original_name": "Coferment: Strawberry, Cherry, Apple, Watermelon, Citric",
+    "common_name": "Fruit Co-Fermented",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Cold Anoxic Natural",
+    "common_name": "Cold Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold Ferment Natural (12hr Cold Water Ferment + 36hr Dry Ferment)",
+    "common_name": "Cold Fermentation Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold Ferment Natural - Dark Room Drying",
+    "common_name": "Cold Fermentation Natural, Dark Room Drying",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Cold Ferment Washed",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold Ferment Washed (96hr cold water ferment)",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold Fermentation Gesha Natural",
+    "common_name": "Cold Fermentation Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold Fermentation Honey with Climate Control Drying",
+    "common_name": "Cold Fermentation Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold Fermentation Thermal Shock Washed",
+    "common_name": "Cold Fermentation Thermal Shock Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold Fermentation Washed with Climate Control Drying",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold Fermentation Washed “Flower Touch”",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold Fermented Anaerobic Natural",
+    "common_name": "Cold Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold Natural",
+    "common_name": "Cold Fermentation Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold Room Dried Washed",
+    "common_name": "Cold Room Dry Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold Room Dry, Washed",
+    "common_name": "Cold Room Dry Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold Water Fermentation Washed",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold fermentation (Natural)",
+    "common_name": "Cold Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold fermented",
+    "common_name": "Cold Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cold-Ferment Anaerobic Natural",
+    "common_name": "Cold Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold-Ferment Washed",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold-Fermentation Natural",
+    "common_name": "Cold Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Cold-Fermented Anaerobic Natural",
+    "common_name": "Cold Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Concentrate",
+    "common_name": "Concentrate",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Controlled Anaerobic Natural",
+    "common_name": "Controlled Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Controlled Fermentation, Natural",
+    "common_name": "Controlled Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Controlled Honey Process",
+    "common_name": "Controlled Honey",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Controlled Washed",
+    "common_name": "Controlled Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Controlled fermentation with selected yeasts, washed with thermal shock",
+    "common_name": "Washed, Yeast Inoculated, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Criomacerated",
+    "common_name": "Criolic Process",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Culture Process",
+    "common_name": "Culturing",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Cultured",
+    "common_name": "Cultured",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Cultured Naturals",
+    "common_name": "Cultured Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Culturing Co-Fermented Washed",
+    "common_name": "Culturing Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Culturing New Generation",
+    "common_name": "Culturing",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "DRD (Dark Room Dry) Washed",
+    "common_name": "Dark Room Dry Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "DRD Natural - Extended Fermentation",
+    "common_name": "Dark Room Dry Natural, Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "DRF Natural",
+    "common_name": "Dark Room Dry Fermentation Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dark Process",
+    "common_name": "Dark Process",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dark Room Anaerobic Natural",
+    "common_name": "Anaerobic Natural, Dark Room",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Dark Room Dried \"DRD\" White Honey",
+    "common_name": "Dark Room Dry Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dark Room Dried Natural",
+    "common_name": "Dark Room Dry Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Dark Room Natural",
+    "common_name": "Dark Room Dry Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Dark Room Natural Yeast",
+    "common_name": "Dark Room Dry Natural, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Decaf CO2",
+    "common_name": "CO2 Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Decaf Natural",
+    "common_name": "Decaf Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Decaf Natural Anaerobic",
+    "common_name": "Decaf Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Decaf Sugar Cane",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Decaf Washed Sugar Cane / EA Process",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Decaffeinated (Mosto Process)",
+    "common_name": "Decaf Mosto Process",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Deep Fermentation Process",
+    "common_name": "Extended Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Depulped (honey like)",
+    "common_name": "Honey",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Depulped Inoculation",
+    "common_name": "Depulped, Yeast Inoculated",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Depulped Washed",
+    "common_name": "Depulped Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Depulped, controlled fermentation",
+    "common_name": "Controlled Fermentation Depulped",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Descafeinado",
+    "common_name": "Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Descamex water mountain",
+    "common_name": "Mountain Water Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Dobbel anaerobisk fermentering + thermoshock",
+    "common_name": "Double Anaerobic Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double Anaerobic Fermentation 116hrs + Yeast",
+    "common_name": "Double Anaerobic Fermentation, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double Anaerobic Fermentation Washed",
+    "common_name": "Double Anaerobic Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Double Anaerobic Fermentation w/ Thermal Shock",
+    "common_name": "Double Anaerobic Thermal Shock",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Double Anaerobic Milk Culture Lacto Inoculated Leachates Assisted Thermal Shock Washed",
+    "common_name": "Thermal Shock Bacterial Double Anaerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double Anoxic Natural",
+    "common_name": "Double Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double Fermentation Natural",
+    "common_name": "Double Fermentation Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Double Fermentation Thermal Shock Washed",
+    "common_name": "Double Fermentation Thermal Shock Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double Fermented and Washed",
+    "common_name": "Double Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Double Fermented, Washed",
+    "common_name": "Double Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Double Phase Honey",
+    "common_name": "Double Phase Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double Soaked Anaerobic",
+    "common_name": "Double Soaked Anaerobic",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Double Soaked Washed",
+    "common_name": "Double Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double Staggered Natural",
+    "common_name": "Double Staggered Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Double Washed Anaerobic",
+    "common_name": "Double Anaerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double anaerobic leachate natural",
+    "common_name": "Double Anaerobic Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Double fermentation with yeast",
+    "common_name": "Double Fermentation, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double-Phase Washed",
+    "common_name": "Double Phase Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double-Stage fermentation; Honey",
+    "common_name": "Double Fermentation Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double-anaerobic, Semi-washed, Thermal Shock, Dehumidifier Dried",
+    "common_name": "Double Anaerobic Semi-Washed Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Double-fermented washed process, shade dried initially, then raised-bed sun dried for 14–21 days",
+    "common_name": "Double Fermentation Washed, Raised Bed Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dried",
+    "common_name": "Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dried Coffee Cherries",
+    "common_name": "Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dry Anaerobic Fermentation with strawberries and wine yeast, then pulped and dried on raised beds",
+    "common_name": "Strawberry Co-Fermented Dry Anaerobic Honey",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Dry Anaerobic Yeast",
+    "common_name": "Dry Anaerobic Fermentation, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dry Fermentation (40%) and Wet Fermentation (60%)",
+    "common_name": "Dry & Wet Double Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dry Fermented Natural",
+    "common_name": "Dry Fermentation Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Dry Process",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Dry co-ferment (lime, orange)",
+    "common_name": "Citrus Co-Fermented Dry Anaerobic",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Dry, Yeast Fermentation (Intenso)",
+    "common_name": "Yeast Inoculated Dry Fermentation Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Dry-Fermented",
+    "common_name": "Dry Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dual Fermented Arabica",
+    "common_name": "Double Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dual Fermented Washed",
+    "common_name": "Double Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Dynamic Cherry",
+    "common_name": "Dynamic Cherry",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Dynamic Cherry (96 hour anaerobic fermentation)",
+    "common_name": "Anaerobic Dynamic Cherry",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "E.A. Sugarcane Decaffeination",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "EA Decaf Anaerobic Washed",
+    "common_name": "Anaerobic Washed, Ethyl Acetate Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "EA Lowcaf",
+    "common_name": "Ethyl Acetate Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "EA Natural Decaf",
+    "common_name": "Sugarcane EA Decaf Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "EA Sugarcane Decaf Washed",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "EA Sugarcane Decaffeination",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "EA sukkerrør prosess",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Electric Kettle",
+    "common_name": "Not Applicable",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Enzyflow Honey",
+    "common_name": "Enzyflow Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Enzyme Fermented Anaerobic Washed",
+    "common_name": "Enzyme Fermented Anaerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Enzyme Washed",
+    "common_name": "Enzyme Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Espresso Roast",
+    "common_name": "Roasted",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Ethyl Acetate Decaffeination",
+    "common_name": "Ethyl Acetate Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Experimental - Co-fermented with lavender",
+    "common_name": "Lavender Co-Fermentation Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Experimental Cinnamon Fermentation",
+    "common_name": "Cinnamon Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Experimental Drying Washed",
+    "common_name": "Experimental Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extended Anaerobic Washed",
+    "common_name": "Anaerobic Washed, Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extended Carbonic Maceration Natural",
+    "common_name": "Extended Carbonic Maceration Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Extended Cold Double Fermentation",
+    "common_name": "Extended Cold Double Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extended Dry Fermentation Washed",
+    "common_name": "Extended Dry Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extended Dry Natural",
+    "common_name": "Extended Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Extended Fermentation, Natural",
+    "common_name": "Extended Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Extended Fermented Honey",
+    "common_name": "Extended Fermentation Honey",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Extended Fermented Natural",
+    "common_name": "Extended Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Extended Fermented Wash",
+    "common_name": "Extended Fermentation Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Extended Mosto Washed",
+    "common_name": "Extended Mosto Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extended Natural",
+    "common_name": "Extended Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Extended Natural CM Washed",
+    "common_name": "Extended Carbonic Maceration Natural, Washed Finish",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extended Natural CM Washed Finish",
+    "common_name": "Extended Carbonic Maceration Natural, Washed Finish",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Extended Natural Fermentation",
+    "common_name": "Extended Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Extended Yeast Fermentation Washed",
+    "common_name": "Washed, Yeast Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extended double fermentation washed",
+    "common_name": "Extended Double Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Extra Fermentation 2days",
+    "common_name": "Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fair trade",
+    "common_name": "Not Applicable",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Fed-batch Washed",
+    "common_name": "Fed-batch Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fermentation Washed",
+    "common_name": "Fermented Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fermentation with selected yeasts",
+    "common_name": "Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fermented Natural (Anaerobic & Aerobic)",
+    "common_name": "Natural, Double Fermentation (Aerobic + Anaerobic)",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fermented Washed Pacas",
+    "common_name": "Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Filter",
+    "common_name": "Not Applicable",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Flavored",
+    "common_name": "Infusion",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Florcita Double Honey",
+    "common_name": "Double Fermentation Honey",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Forest Ferment Natural",
+    "common_name": "Forest Ferment Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Freeze-dried",
+    "common_name": "Not Applicable",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "French roast",
+    "common_name": "Dark Roast",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fruit Fermented Naturals",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fruit Honey",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fruit Juice Fermentation (Solsticio)",
+    "common_name": "Fruit Juice Co-Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fruit ferment/Wine yeast-Washed",
+    "common_name": "Washed, Fruit Co-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Fruit special fermentation",
+    "common_name": "Fruit Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Full-City Plus",
+    "common_name": "Dark Roast",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully Washed & E.A Sugar Cane Sugar Decaffeination",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully Washed & Sundried Natural",
+    "common_name": "Washed and Natural Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully Washed Process",
+    "common_name": "Fully Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Fully Washed with mechanical drying",
+    "common_name": "Fully Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully Washed with patio drying",
+    "common_name": "Fully Washed, Patio Dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully Washed, 12-Hour Fermentation, Sun-Dried",
+    "common_name": "Fully Washed, Sun-dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully Washed, CO2 Decaffeination",
+    "common_name": "Washed, CO2 Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully Washed, Patio Dried",
+    "common_name": "Fully Washed, Patio Dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Fully Washed, Sun Dried",
+    "common_name": "Fully Washed, Sun-dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully Washed, Sun-dried",
+    "common_name": "Fully Washed, Sun-dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Fully Washed. 24 hours of fermentation in cherry with another 36-72 after depulping. Patio dried.",
+    "common_name": "Fully Washed, Patio Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully Washed. 60 hours of anaerobic fermentation in cherry before depulping.",
+    "common_name": "Anaerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully Washed; 26 hour dry fermentation",
+    "common_name": "Dry Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully natural",
+    "common_name": "Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully washed and Sundried",
+    "common_name": "Fully Washed, Sun-dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully washed and dried in the sun",
+    "common_name": "Fully Washed, Sun-dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully washed and natural coffees",
+    "common_name": "Washed and Natural Blend",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Fully washed, EA Sugarcane Decaf",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully washed, about 16 hrs natural fermentation, slow-dried 8–13 days",
+    "common_name": "Fully Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Fully washed. Sun dried on patios at Beneficio La Esperanza.",
+    "common_name": "Fully Washed, Sun-dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Funky Honey",
+    "common_name": "Honey",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Gardelli Red",
+    "common_name": "Gardelli Red",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Giling Basah (wet-hulled), sun-dried",
+    "common_name": "Wet Hulled",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Grape Honey",
+    "common_name": "Grape Co-Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Green Apple",
+    "common_name": "Green Apple Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Green Apple Coferment",
+    "common_name": "Green Apple Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Green Mist",
+    "common_name": "Green Mist",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Green Zest Coferment",
+    "common_name": "Co-Ferment",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Guanabana Washed",
+    "common_name": "Guanabana Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Guanábana (soursop) co-fermentation",
+    "common_name": "Guanabana Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "HSN Thermal Fermentation",
+    "common_name": "Thermal Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "High intervention natural",
+    "common_name": "Advanced Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey & Grape Co-Fermentation / Sugarcane Decaf",
+    "common_name": "Sugarcane EA Decaf, Co-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey & Lactobacillus #1 (48-72 hours)",
+    "common_name": "Honey Lactic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey (Banana Fermentation)",
+    "common_name": "Banana Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey (CAFREE Special Lot)",
+    "common_name": "Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey (Slow Jam)",
+    "common_name": "Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey + Aerobic Fermentation",
+    "common_name": "Aerobic Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey + Fruit Ferment + Decaf",
+    "common_name": "Sugarcane EA Decaf, Co-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey + Wine Yeast Fermentation",
+    "common_name": "Honey, Wine Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey - Mosto Ferment",
+    "common_name": "Honey, Mosto Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey / Washed",
+    "common_name": "Washed & Honey Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey 106 hrs",
+    "common_name": "Honey",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey Anaerobic 96H",
+    "common_name": "Anaerobic Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Anaerobic Natural 72 hrs + Wine Yeast + Strawberry",
+    "common_name": "Strawberry Co-Fermented Honey Anaerobic",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Anaerobic Slow Dry",
+    "common_name": "Anaerobic Slow Dry Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Cinnamon Co-Ferment",
+    "common_name": "Cinnamon Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Co-fermentation",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Honey Co-fermented with cinnamon",
+    "common_name": "Cinnamon Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Double Anaerobic",
+    "common_name": "Double Anaerobic Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Fermented",
+    "common_name": "Fermented Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Honey IPA",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Honey Mosto Ferment - Dark Room Drying",
+    "common_name": "Honey, Mosto Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey Oxydation",
+    "common_name": "Honey",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Honey Process, Passionfruit Co-Ferment",
+    "common_name": "Passionfruit Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Reposado",
+    "common_name": "Honey Reposado",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Sun Dried Arabica",
+    "common_name": "Honey, Sun-dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey Swiss Water Process",
+    "common_name": "Swiss Water Decaf",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey Washed",
+    "common_name": "Washed Honey",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey Waterfall",
+    "common_name": "Honey Waterfall",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey anaerobic, Cherry co-ferment",
+    "common_name": "Anaerobic Honey Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey and Washed",
+    "common_name": "Washed & Honey Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey process, co-fermented with Roses and Watermelon",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey process, co-fermented with beer hops",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Honey then fermented",
+    "common_name": "Fermented Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey, Anaerobic Slow Drying (ASD), Carbonic Maceration (CM), Cold Room Drying (CRD)",
+    "common_name": "Anaerobic Slow Dry Honey",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Honey, Co-fermented",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Honey, Cofermented",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Honey, blackberry co-ferment",
+    "common_name": "Honey, Blackberry Co-Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Honey, fermented for 72 hours with hops",
+    "common_name": "Hoppy Honey Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey, shade-dried for 15 days",
+    "common_name": "Shade-Dried Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey-Osmotic Dehydration",
+    "common_name": "Honey Osmotic Dehydration",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey-style Dry Fermentation Washed",
+    "common_name": "Honey-Style Dry Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Honey/Co-ferment",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Honey/Pulped Natural",
+    "common_name": "Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Honey/Pulped Natural, Extended Fermentation",
+    "common_name": "Extended Fermentation Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Husk Fermentation Natural",
+    "common_name": "Husk Fermentation Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Hybrid Natural",
+    "common_name": "Hybrid Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Hybrid Nitrogen CTF & Dark Room Slow Dry",
+    "common_name": "Hybrid Nitrogen CTF & Dark Room Slow Dry",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Hydro Honey Pineapple Juice Co-Ferment",
+    "common_name": "Hydro Honey, Pineapple Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Hydro Honey with Yeasts",
+    "common_name": "Hydro Honey, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Hydro-Honey",
+    "common_name": "Hydro Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Hydro-Honey (48–64 hr full-immersion fermentation)",
+    "common_name": "Hydro Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Hydronat",
+    "common_name": "Hydro Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Hydronatural",
+    "common_name": "Hydro Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "In-Fruit Fermentation - Four Days",
+    "common_name": "In-Fruit Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "In-cherry fermentation with pichia & lactic acid bacteria",
+    "common_name": "In-Cherry Fermentation with Pichia & Lactic Acid Bacteria",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Infused",
+    "common_name": "Infusion",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Infused & Co-Fermentation",
+    "common_name": "Infused & Co-Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Innoculated",
+    "common_name": "Inoculation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Inoculated Fermentation",
+    "common_name": "Inoculated Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Inoculated Mossto Honey",
+    "common_name": "Inoculated Mosto Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Inoculated carbonic honey process",
+    "common_name": "Inoculated Carbonic Honey Process",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Irish Cream Co-Fermented Washed",
+    "common_name": "Irish Cream Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "JL Dark Room Natural",
+    "common_name": "Dark Room Dry Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Jasmin Washed",
+    "common_name": "Jasmine Infused Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "K72 Experimental Double Washed",
+    "common_name": "K72 Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Kefir Culture",
+    "common_name": "Kefir Culture Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Kenya",
+    "common_name": "Kenyan Style Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Kiyora (Reverse Submerged Washed)",
+    "common_name": "Submerged Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Koji Honey",
+    "common_name": "Koji Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Kombucha Fermentation",
+    "common_name": "Kombucha Experimental Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Kombucha Natural (Grade 1)",
+    "common_name": "Kombucha Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Kveik fermentation",
+    "common_name": "Kveik Yeast Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Lab Processed Natural",
+    "common_name": "Lab Process Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Lactic Honey",
+    "common_name": "Lactic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Lactobacillus",
+    "common_name": "Lactobacillus Inoculated Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Lactobacillus Inoculated Fermentation",
+    "common_name": "Lactobacillus Inoculated Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Lactobacillus Inoculated Fermentation (48 hour submerged fermentation with Lactobacillus)",
+    "common_name": "Lactobacillus Inoculated Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Lactobacillus Inoculated · 48 hours",
+    "common_name": "Lactobacillus Inoculated Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Lavé à la canne à sucre",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Layered Ferment (dry)",
+    "common_name": "Layered Ferment (Dry)",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Lemongrass + Yellow Honey",
+    "common_name": "Lemongrass Co-Fermented Yellow Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Long natural fermentation",
+    "common_name": "Extended Fermentation Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Lot 16 DRD Washed",
+    "common_name": "Dark Room Dry Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Low Intervention Washed",
+    "common_name": "Low Intervention Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Low-Oxygen Anaerobic Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Lychee + Niche Washed",
+    "common_name": "Washed Co-Fermented with Lychee",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Lychee Co Ferment",
+    "common_name": "Lychee Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "MC Process",
+    "common_name": "MC Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mandarin Co-Ferment",
+    "common_name": "Mandarin Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mandarin Co-Fermentation",
+    "common_name": "Mandarin Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mandarin Washed",
+    "common_name": "Mandarin Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mandarin co-ferment, washed",
+    "common_name": "Mandarin Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mango Coferment",
+    "common_name": "Mango Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Maypop - purple passionflower & its fruit - co-infused",
+    "common_name": "Passion Fruit Co-Ferment",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Mechanical Demucilaged",
+    "common_name": "Mechanical Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mechanical Washed · no fermentation",
+    "common_name": "Mechanical Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mechanically Demucilaged (Control, unfermented)",
+    "common_name": "Mechanical Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Melon Coferment",
+    "common_name": "Melon Co-Ferment",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Merojado",
+    "common_name": "Merojado",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Minimal intervention natural",
+    "common_name": "Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Moon Shadow Natural #3 (MSN #3)",
+    "common_name": "Moon Shadow Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mossto Anaerobic Natural",
+    "common_name": "Mosto Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mossto Anaerobic Washed",
+    "common_name": "Mosto Anaerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mossto Decaf Thermal Shock",
+    "common_name": "Mosto Thermal Shock Decaf",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Mossto and Watermelon Co-fermentation",
+    "common_name": "Watermelon Mosto Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mossto co-ferment",
+    "common_name": "Mosto Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mossto ferment",
+    "common_name": "Mosto Fermentation",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mossto, Shade Dried",
+    "common_name": "Mosto Natural, Shade Dried",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Most Anaerobic Honey",
+    "common_name": "Mosto Anaerobic Honey",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mosto Anaerobic Honey",
+    "common_name": "Mosto Anaerobic Honey",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mosto EA",
+    "common_name": "Mosto EA Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mosto Fermentation Natural",
+    "common_name": "Mosto Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mosto Natural",
+    "common_name": "Mosto Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mosto Process",
+    "common_name": "Mosto Process",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mosto Thermal Shock Natural",
+    "common_name": "Mosto Thermal Shock Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mosto Thermal Shock Washed",
+    "common_name": "Mosto Thermal Shock Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Mosto yeast thermal shock",
+    "common_name": "Mosto Yeast Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Mulberry Mosto Fermentation",
+    "common_name": "Mulberry Mosto Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Must Recirculation Thermal Shock Decaf",
+    "common_name": "Mosto Thermal Shock Decaf",
+    "confidence": 0.92
+  },
+  {
+    "original_name": "Naked Fermentation",
+    "common_name": "Naked Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Native Culture Natural",
+    "common_name": "Native Culture Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural \"Waterfall\"",
+    "common_name": "Natural Waterfall",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural & Cinnamon Co Ferment",
+    "common_name": "Cinnamon Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural & Co-fermented Blackberry",
+    "common_name": "Blackberry Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural & Dried in Patios",
+    "common_name": "Natural, Patio Dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural & Sugarcane EA",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural 'Cherry Madness' Cofermented",
+    "common_name": "Cherry Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural (Grade 1)",
+    "common_name": "Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural (Pineapple Co-fermented)",
+    "common_name": "Pineapple Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural (Raised bed)",
+    "common_name": "Natural, Raised Bed Dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural (SHB)",
+    "common_name": "Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural (Static Oxidation & Anaerobic Fermentation)",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural (Yeast-controlled)",
+    "common_name": "Natural, Yeast Inoculated",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural (anaerobic fermentation)",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural (dried whole in the cherry on raised beds in the sun)",
+    "common_name": "Natural, Raised Bed Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural (raised-bed dried)",
+    "common_name": "Natural, Raised Bed Dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural (traditional washed)",
+    "common_name": "Traditional Washed",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Natural + Dark Room Drying",
+    "common_name": "Natural, Dark Room Drying",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural + EA Sugarcane",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural + Red Cherry Co-fermentation",
+    "common_name": "Cherry Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural + Sugar cane decaf",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural - Carbonic Maceration",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural - Dark Room",
+    "common_name": "Dark Room Dry Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural - Dry Fermentation Mosto",
+    "common_name": "Dry Fermentation Mosto Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural - Kickstart",
+    "common_name": "Kickstart Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural - Nuruk Fermentation",
+    "common_name": "Nuruk Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural - Polar Bear",
+    "common_name": "Natural",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Natural / Lactic Fermented",
+    "common_name": "Natural Lactic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural / Pulped Natural",
+    "common_name": "Honey",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural / Swiss Water Decaffeinated",
+    "common_name": "Natural, Swiss Water Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural / Yeast Inoculation",
+    "common_name": "Natural, Yeast Inoculated",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural ASD RF2D",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural Aerobic Fermentation",
+    "common_name": "Aerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Alcoholic Fermentation",
+    "common_name": "Alcoholic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Anaeorobic",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Anaerob",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Anaerob 300H",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Anaerob Fast Dry",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Anaerobic (72-hour fermentation)",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Anaerobic - Cool Drying",
+    "common_name": "Anaerobic Natural, Cold Room Stored",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural Anaerobic 120h",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Anaerobic Slow Dried",
+    "common_name": "Anaerobic Slow Dry Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Anaerobic TS",
+    "common_name": "Anaerobic Natural, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Anaerobic Thermal Shock - \"Sugar cane\" Decaffeinated",
+    "common_name": "Anaerobic Natural, Sugarcane EA Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Anaeróbico",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural CDR",
+    "common_name": "Natural, Climate Controlled Drying",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural Carbonic - Maceration",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Carbonic Macerated",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Cherry Flavoring & Yeast Co-Fermentation",
+    "common_name": "Cherry Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Classic",
+    "common_name": "Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Cold Anaerobic Fermentation",
+    "common_name": "Cold Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Controlled Ferment",
+    "common_name": "Controlled Fermentation Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural DBL Anaerobic",
+    "common_name": "Double Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural DFC",
+    "common_name": "Dry Fermentation Natural",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Natural DFM",
+    "common_name": "DFM Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Dark Room Dried",
+    "common_name": "Dark Room Dry Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Dark Room process",
+    "common_name": "Natural, Dark Room Drying",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Decaffeinated",
+    "common_name": "Decaf Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Dry",
+    "common_name": "Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Dry Fermentation Mossto",
+    "common_name": "Dry Fermentation Mosto Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural EA",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural EA decaffeination process",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Exotic",
+    "common_name": "Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural Ext. Fermentation, Lactobacillus Cerevisiae",
+    "common_name": "Natural Lactic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural G1",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Gnf349",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Ice",
+    "common_name": "Cold Fermentation Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural Inoculation",
+    "common_name": "Inoculated Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Jade Imperial",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Kismis",
+    "common_name": "Natural Kismis",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Koji",
+    "common_name": "Koji Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Koji Anaerobic",
+    "common_name": "Anaerobic Koji Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Lactic Ferment",
+    "common_name": "Natural Lactic Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Mejorado",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Mossto",
+    "common_name": "Mosto Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Mosto Anaerobic",
+    "common_name": "Mosto Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Mosto Fermentation",
+    "common_name": "Mosto Fermentation Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Mountain Water Process decaf",
+    "common_name": "Mountain Water Decaf Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Nitro Maceration",
+    "common_name": "Nitrogen Macerated Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Nitro Maceration 120H",
+    "common_name": "Nitrogen Macerated Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural Organic",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Oxidation",
+    "common_name": "Oxidative Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Parainema",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Peaberry",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Process. Dried on Raised Beds.",
+    "common_name": "Natural, Raised Bed Dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Process: Sterilization, Anaerobic Yeast Fermentation, Controlled Drying.",
+    "common_name": "Anaerobic Yeast Fermentation, Thermal Shock, Controlled Drying",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural Pyramid",
+    "common_name": "Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural RFF5",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural RH",
+    "common_name": "Natural Re-hydrated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural Semi-Carbonic Maceration",
+    "common_name": "Semi-Carbonic Maceration Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Slow Dried",
+    "common_name": "Slow Dry Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Sundried",
+    "common_name": "Natural, Sun-dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Swiss Water Process Decaf",
+    "common_name": "Natural, Swiss Water Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural Vacuum Seal",
+    "common_name": "Anoxic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural Wine Process",
+    "common_name": "Winey Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural anaerobic fermentation; 72 hours of fermentation",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural and Pulped Natural",
+    "common_name": "Honey and Natural Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural co-fermented (lime, orange)",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural co-fermented with mandarin leaves and bitter orange",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural co-fermented with raspberry",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural double fermentation with yeasts",
+    "common_name": "Double Fermentation Natural, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural re-hydrated",
+    "common_name": "Natural Re-hydrated",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural with 48hr Carbonic Maceration",
+    "common_name": "Carbonic Maceration Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural with Cold-Room Anaerobic Fermentation and Climate-Controlled Drying (BANC)",
+    "common_name": "Cold Anaerobic Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural with mosto",
+    "common_name": "Natural with Mosto",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural | Anaerobic Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Natural+",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, 40hr fermented",
+    "common_name": "Fermented Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural, 40hs fermented",
+    "common_name": "Fermented Natural",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural, 84-hour yeast inoculated fermentation",
+    "common_name": "Natural, Yeast Inoculated",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Natural, Anaerobic, Dry",
+    "common_name": "Dry Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Anaerobic, Thermo Shock",
+    "common_name": "Anaerobic Natural, Thermal Shock",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Bette Buna’s ‘Kickstart’ Process",
+    "common_name": "Kickstart Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Co-fermented",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Cofermented",
+    "common_name": "Co-Fermented Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Decaffeinated using the Swiss Water Process",
+    "common_name": "Natural, Swiss Water Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, EA Decaffeinated, Co-Ferment",
+    "common_name": "Natural, Ethyl Acetate Decaf, Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural, Ethyl Acetate Decaffeination",
+    "common_name": "Natural, Ethyl Acetate Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Extended Anaerobic",
+    "common_name": "Anaerobic Natural, Extended Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Hypoxia Fermentation",
+    "common_name": "Anoxic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural, Mosto",
+    "common_name": "Mosto Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Sugarcane (EA)",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Thermal Shock & Sugar Cane Decaf",
+    "common_name": "Natural, Thermal Shock, Sugarcane EA Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural, Washed and 50% Swiss Water Decaf Process",
+    "common_name": "Washed & Natural Blend, Swiss Water Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural, Washed and Pulped Natural",
+    "common_name": "Washed & Pulped Natural Blend",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Water decaf process",
+    "common_name": "Decaf Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural, Yeast Fermented",
+    "common_name": "Natural, Yeast Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, Zuckerrohr-Prozess (Ethylacetatverfahren)",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, anaerobic extended fermentation (72 hrs in cherry, 30 days solar-dried)",
+    "common_name": "Anaerobic Natural, Extended Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, dried for 30 days",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, dried in the sun on raised beds for around 21-28 days",
+    "common_name": "Natural, Raised Bed Dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, dry fermentation with mosto",
+    "common_name": "Dry Fermentation Mosto Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, patio-dried 72 hours",
+    "common_name": "Natural, Patio Dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, then Ethyl Acetate/sugarcane decaffeinated",
+    "common_name": "Natural, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, with extended fermentation",
+    "common_name": "Extended Fermentation Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, with raised bed drying for 21-27 days",
+    "common_name": "Natural, Raised Bed Dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural, yeast fermentation (Intenso)",
+    "common_name": "Natural, Yeast Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural-Hydro-Honey",
+    "common_name": "Hydro Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural. 54hr yeast fermentation. Slow drying (27 days) on raised beds.",
+    "common_name": "Natural, Yeast Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Natural. Anaerobic.",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural/Anaerobic Natural",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Natural/Dry process, extended anaerobic fermentation",
+    "common_name": "Anaerobic Natural, Extended Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Naturally Dried",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Nature Anaerobique",
+    "common_name": "Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Nitro",
+    "common_name": "Nitro Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Nitro Lactic Natural",
+    "common_name": "Nitro Lactic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Nitro fermented",
+    "common_name": "Nitro Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Nitrogen Culturing Fermentation",
+    "common_name": "Nitrogen Culturing",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Nitrogen Natural Opal",
+    "common_name": "Nitrogen Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "None",
+    "common_name": "Not Applicable",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "ORO Yeast Natural",
+    "common_name": "ORO Yeast Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Ocean Air Infused",
+    "common_name": "Ocean Air Infusion",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Ocean Air Infusion",
+    "common_name": "Ocean Air Infusion",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Omni roast",
+    "common_name": "Omni Roast",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Open Fermentation",
+    "common_name": "Open Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Orange Coferment",
+    "common_name": "Orange Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Orange Washed",
+    "common_name": "Orange Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Orange co-fermented natural",
+    "common_name": "Orange Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Organic Washed",
+    "common_name": "Organic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Organic Washed – Mountain Water Decaf",
+    "common_name": "Organic Washed – Mountain Water Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Oxi Washed",
+    "common_name": "Oxi Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Oxidation Natural",
+    "common_name": "Oxidative Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Oxidation Washed",
+    "common_name": "Oxidative Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Oxidation, Double Fermentation and Thermal Shock",
+    "common_name": "Oxidation, Double Fermentation and Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Oxidized | Sun-dried",
+    "common_name": "Oxidative Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Oxydator washed",
+    "common_name": "Oxidative Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Oxygenated Cascara Mosto Natural",
+    "common_name": "Oxygenated Cascara Mosto Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Panela Yeast Washed",
+    "common_name": "Panela Yeast Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Parchment",
+    "common_name": "Parchment Dried",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Passion Fruit Fermentation",
+    "common_name": "Passion Fruit Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Passion Fruits Semi Washed",
+    "common_name": "Passion Fruit Co-Fermented Semi-Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Passion Honey",
+    "common_name": "Passion Fruit Co-Fermented Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Passionfruit Anaerobic Fermentation",
+    "common_name": "Passion Fruit Anaerobic Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Passionfruit infused",
+    "common_name": "Passion Fruit Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Patio Dried Natural",
+    "common_name": "Natural, Patio Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Peach & Wine Yeast Co-Ferment",
+    "common_name": "Peach and Wine Yeast Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Peach Co-Ferment + Washed",
+    "common_name": "Peach Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Peach Co-Fermented Washed",
+    "common_name": "Peach Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Peach Mossto Co-Ferment",
+    "common_name": "Peach Mosto Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Philly Sour & Voss Kveik Yeast Inoculated Anoxic Natural",
+    "common_name": "Yeast Inoculated Anoxic Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Pile Fermentation",
+    "common_name": "Pile Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pineapple + Panela Coferment Anaerobic Natural",
+    "common_name": "Pineapple & Panela Co-Fermented Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pineapple Co-fermentation, Nitrogen Infusion",
+    "common_name": "Pineapple Co-Fermentation, Nitrogen Infusion",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pineapple Co-fermented honey",
+    "common_name": "Pineapple Co-Fermented Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pineapple Honey",
+    "common_name": "Pineapple Co-Fermented Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pink Honey / Anaerobic Fermentation",
+    "common_name": "Anaerobic Pink Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Polyculture",
+    "common_name": "Polyculture Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Polycultures",
+    "common_name": "Polyculture Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pre-Dried Forest Ferment Gesha Natural",
+    "common_name": "Pre-Dried Forest Ferment Natural",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Pre-dry mosto anaerobic natural",
+    "common_name": "Pre-Dried Mosto Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pre-fermented",
+    "common_name": "Pre-Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Prolonged Anaerobic Fermentation",
+    "common_name": "Extended Anaerobic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pulp removed, controlled inoculation",
+    "common_name": "Depulped, Yeast Inoculated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Pulped Natural Decaf MWP",
+    "common_name": "Pulped Natural Mountain Water Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Pulped, double fermented then fully washed and dried on raised beds",
+    "common_name": "Double Fermentation Washed, Raised Bed Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Reactor Fermentation",
+    "common_name": "Bioreactor Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Reactor Washed Mosto",
+    "common_name": "Bioreactor Mosto Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Red Cherry Coferment, Natural",
+    "common_name": "Red Cherry Co-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Red Fruits & Wine Yeast Co-Ferment",
+    "common_name": "Red Fruits and Wine Yeast Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Rich Honey - Co-Fermented",
+    "common_name": "Honey Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "River Flow Natural",
+    "common_name": "River Flow Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "River Submerged Anaerobic Natural",
+    "common_name": "River Submerged Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "River submerged 96 hour anaerobic",
+    "common_name": "River Submerged Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Robusta",
+    "common_name": "Not Applicable",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Rosé Yeast Inoculated Anoxic Natural",
+    "common_name": "Rosé Yeast Inoculated Anoxic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Rum Barrel Aged",
+    "common_name": "Rum Barrel Aged",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Rum Barrel Fermentation",
+    "common_name": "Rum Barrel Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Rusticano",
+    "common_name": "Rusticano",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "SOE",
+    "common_name": "Not Applicable",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Saccharomyces Yeast Inoculated",
+    "common_name": "Saccharomyces Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Saccharomyces Yeast Inoculated · 48 hours",
+    "common_name": "Saccharomyces Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Sakura Washed",
+    "common_name": "Sakura Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Scoby Anaerobic 72h",
+    "common_name": "Scoby Anaerobic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Scoby Rose Anaerobic 72h",
+    "common_name": "Scoby Rose Anaerobic Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Semi-Anaerobic Honey",
+    "common_name": "Semi Anaerobic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Semi-Anaerobic Washed",
+    "common_name": "Semi Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Semi-Washed with Passion fruit",
+    "common_name": "Passion Fruit Co-Fermented Semi-Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Semi-washed Anaerobic",
+    "common_name": "Semi-washed, Anaerobic Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Semi-washed, Passionfruit co-fermantation",
+    "common_name": "Passion Fruit Co-Fermented Semi-Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Session IPA",
+    "common_name": "Session IPA",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Shade-grown",
+    "common_name": "Shade-Grown",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Sherry Cask",
+    "common_name": "Sherry Cask Aged",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Slow-dried Naturals",
+    "common_name": "Slow Dry Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Special Processing",
+    "common_name": "Special Process",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Spontaneous Fermentation",
+    "common_name": "Spontaneous Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Stainless Steel",
+    "common_name": "Stainless Steel Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Steamed",
+    "common_name": "Steamed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Strawberry & Yeast Co-fermented, Honey",
+    "common_name": "Strawberry Co-Fermented Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Strawberry Co-Fermented",
+    "common_name": "Strawberry Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Strawberry Co-ferment (Eureka culture process)",
+    "common_name": "Strawberry Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Strawberry Co-fermentation",
+    "common_name": "Strawberry Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Strawberry Coferment",
+    "common_name": "Strawberry Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Strawberry co-ferment washed",
+    "common_name": "Washed Co-Fermented with Strawberry",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sublimation dried with zeolites",
+    "common_name": "ZEO Process",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Submerged fermentation",
+    "common_name": "Submerged Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Sugar Cane Decaf (EA)",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugar Cane Decaf - Natural",
+    "common_name": "Sugarcane EA Decaf Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugar Cane Decaf Process",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane (Ethyl Acetate) Decaf",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane Decaf & Washed",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane Decaf Blend",
+    "common_name": "Sugarcane EA Decaf Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Sugarcane Decaf Method",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane Decaffeination (EA, Ethyl Acetate)",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane E.A. Decaf | Washed",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane E.A. decaf",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane Maceration Natural",
+    "common_name": "Sugarcane Maceration Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Sugarcane decaf/washed",
+    "common_name": "Sugarcane EA Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane decaffeination, natural",
+    "common_name": "Sugarcane EA Decaf Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sugarcane method, Decaffeinated",
+    "common_name": "Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Sundried Natural",
+    "common_name": "Sun-dried Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Super Natural - Grade 1",
+    "common_name": "Supernatural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Super Natural, Decaffeinated",
+    "common_name": "Supernatural Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Super Natural, Sun Dried",
+    "common_name": "Supernatural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Super Washed",
+    "common_name": "Super Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Sweet Nectar Co-Ferment",
+    "common_name": "Sweet Nectar Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Swiss Water & Sugar Cane Decaf",
+    "common_name": "Swiss Water & Sugar Cane Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Swiss Water Decaf Process",
+    "common_name": "Swiss Water Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Swiss Water Process Decaf",
+    "common_name": "Swiss Water Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Swiss Water Process Decaf Natural",
+    "common_name": "Swiss Water Decaf Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Swiss Water Process Washed Decaf",
+    "common_name": "Swiss Water Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "TBC",
+    "common_name": "Unknown",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Tamarind + Red Fruit Co-ferment Washed",
+    "common_name": "Tamarind + Red Fruit Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Tank-fermented natural",
+    "common_name": "Tank-Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Tetsu Process (Double Anaerobic Honey)",
+    "common_name": "Double Anaerobic Honey",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Thermal Shock + Anaerobic Washed",
+    "common_name": "Thermal Shock Anaerobic Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Thermal Shock + Yeast",
+    "common_name": "Thermal Shock, Yeast Inoculation",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Thermal Shock / Washed / Yeast Inoculated",
+    "common_name": "Washed, Yeast Inoculated, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Thermal Shock Anaerobic Fermentation",
+    "common_name": "Thermal Shock Anaerobic Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Thermal Shock Honey",
+    "common_name": "Thermal Shock Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Thermal Shock Honey Process",
+    "common_name": "Thermal Shock Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Thermal Shock, Double Anaerobic Fermentation, Washed",
+    "common_name": "Double Anaerobic Thermal Shock Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Thermal Shock, Yeast Inoculation",
+    "common_name": "Thermal Shock, Yeast Inoculation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Thermal shock + Washed",
+    "common_name": "Thermal Shock Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Thermal shock with cardamon",
+    "common_name": "Thermal Shock with Cardamom",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Thermal shock, anaerobic natural 24hrs then washed / sugar cane decaf",
+    "common_name": "Thermal Shock, Anaerobic Natural, Washed, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Thermal-Shock Washed",
+    "common_name": "Thermal Shock Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Tradional Washed",
+    "common_name": "Traditional Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Traditional Natural / E.A. Decaf",
+    "common_name": "Natural, Ethyl Acetate Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Triple Phase",
+    "common_name": "Triple Phase",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Triple Processed 3D Washed",
+    "common_name": "Triple Processed 3D Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Tropical Co-fermentation (pineapple, passion fruit, orange, mango)",
+    "common_name": "Tropical Co-Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Tropical Co-fermented Washed",
+    "common_name": "Tropical Co-Fermented Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Two-Stage fermentation; Honey-Processed",
+    "common_name": "Double Fermentation Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "TyOxidator",
+    "common_name": "TyOxidator",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Uchuva Honey",
+    "common_name": "Uchuva Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Vacuum fermented and dehydrated",
+    "common_name": "Vacuum Fermented and Dehydrated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Vacuum-Shocked Natural",
+    "common_name": "Vacuum-Shocked Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Vanilla",
+    "common_name": "Vanilla Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Varies with the blend",
+    "common_name": "Varies",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Volcanic Natural",
+    "common_name": "Volcanic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Voss Kveik Yeast Inoculated Anoxic Natural",
+    "common_name": "Voss Kveik Yeast Inoculated Anoxic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed & Anaerobic Washed mix",
+    "common_name": "Washed & Anaerobic Washed Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed & Cultured",
+    "common_name": "Washed & Cultured",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed & Mountain Water Decaffeination",
+    "common_name": "Mountain Water Decaf Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed & Sun-Dried",
+    "common_name": "Washed, Sun-dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed & Yeast Inoculated",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed (48h anaerobic dry in mucilage)",
+    "common_name": "Dry Anaerobic Fermentation Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed (48hr anaerobic dry)",
+    "common_name": "Dry Anaerobic Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed (AB)",
+    "common_name": "Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed (MWP)",
+    "common_name": "Mountain Water Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed (Semi Anaerobic, Double & Extended Fermentation)",
+    "common_name": "Semi-Anaerobic Washed, Double Extended Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed (Sugarcane EA decaf process)",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed (TyOxidator)",
+    "common_name": "Tyoxidator Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed (anaerobic + oxidation + thermal shock)",
+    "common_name": "Thermal Shock Anaerobic Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed (anaerobic + submerged fermentation)",
+    "common_name": "Submerged Anaerobic Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed (anaerobic double fermentation)",
+    "common_name": "Anaerobic Double Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed (dry ferment)",
+    "common_name": "Dry Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed (dual-phase fermentation)",
+    "common_name": "Double Phase Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed (on-farm pulping, extended fermentation, gradual drying)",
+    "common_name": "Extended Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed (with 48 hour fermentation)",
+    "common_name": "Washed, Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed + 3 Cochadas",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed + Co-Ferment",
+    "common_name": "Washed Co-Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed + Ethyl Acetate Decaf",
+    "common_name": "Washed, Ethyl Acetate Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed + Gardenia Scenting",
+    "common_name": "Gardenia Infused Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed + Organic",
+    "common_name": "Organic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed + Yeast Inoculation",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed + natural decaf (EA)",
+    "common_name": "Washed, Ethyl Acetate Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - 24 hours in cherry, 36 hours in mucilage",
+    "common_name": "Double Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed - Anaerobic Fermentation",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - Cold Fermentation 120h",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - Cold Room Drying",
+    "common_name": "Washed, Cold Room Drying",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - Controlled Lactic Fermentation with Thermal Shock",
+    "common_name": "Lactic Fermentation Thermal Shock Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed - Decaf (Sugarcane Process)",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - EA Decaf",
+    "common_name": "Washed, EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - Ethyl Acetate",
+    "common_name": "Washed, Ethyl Acetate Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - Ethyl Acetate (derived from sugar cane)",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed - Water-processed",
+    "common_name": "Washed, Mountain Water Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed / Decaf",
+    "common_name": "Decaf Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed / Jasmine Infused",
+    "common_name": "Jasmine Infused Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed 72+72hr anaerobic",
+    "common_name": "Anaerobic Washed, Double Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed 7FB/Natural 4ANC",
+    "common_name": "Washed and Natural Hybrid",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed AA",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed AA Arabica",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed AA TOP",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed AA TOP CR94",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Anacafé",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Anaerobic - Raised Beds",
+    "common_name": "Anaerobic Washed, Raised Bed Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Anaerobic Hydro-fermented",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Anaerobic Oxidation",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Anaerobic Slow Dried - Dark Room Dried",
+    "common_name": "Anaerobic Slow Dry Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Anaerobic Thermal Shock",
+    "common_name": "Thermal Shock Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Anaerobic double fermentation",
+    "common_name": "Anaerobic Washed, Double Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Arabica, Honey Sun-Dried Arabica",
+    "common_name": "Washed & Honey Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Bourbon",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Carbonic Macerated",
+    "common_name": "Carbonic Maceration Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Co Fermented",
+    "common_name": "Washed Co-Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Cold Ext. Fermentation",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Cold Room Dried",
+    "common_name": "Cold Room Dry Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Controlled Anaerobic Fermentation",
+    "common_name": "Anaerobic Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Cookies and Cream Infused",
+    "common_name": "Cookies and Cream Infused Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed DRD (dark room drying)",
+    "common_name": "Washed DRD",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Dark Room",
+    "common_name": "Dark Room Dry Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Dark-Room Dried",
+    "common_name": "Dark Room Dry Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Diamond",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Double-Fermentation",
+    "common_name": "Double Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Dry Room",
+    "common_name": "Dark Room Dry Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed EF2",
+    "common_name": "Washed EF2",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Fermented",
+    "common_name": "Washed, Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed Guava Infused",
+    "common_name": "Guava Infused Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed HX Lactic Fermentation with Most",
+    "common_name": "Washed HX Lactic Fermentation with Must",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed HX Lactic Fermentation with must",
+    "common_name": "Washed HX Lactic Fermentation with Must",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Infused Ferment",
+    "common_name": "Washed Infused Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed Lacto Fermentation",
+    "common_name": "Lactic Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Layered Fermentation",
+    "common_name": "Washed Layered Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed Mossto",
+    "common_name": "Washed, Mosto Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Mountain Water Decaffeinated",
+    "common_name": "Washed, Mountain Water Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed Natural Carbonic",
+    "common_name": "Carbonic Maceration Natural, Washed Hybrid",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Washed Peach Infused",
+    "common_name": "Peach Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Plantation Arabica",
+    "common_name": "Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Reactor",
+    "common_name": "Bioreactor Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Red Bourbon",
+    "common_name": "Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed Sugar Cane Decaf",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed Sugar Cane Decaffeinated",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed Sugarcane EA Decaf",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed Thermal Shock & Anaerobic Natural",
+    "common_name": "Thermal Shock, Anaerobic Natural, Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed Thermal Shock Decaffeinated",
+    "common_name": "Washed Thermal Shock Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Yeast Fermentation",
+    "common_name": "Washed, Yeast Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Yeast Inoculation",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed Yeast Inoculation With Thermal Shock",
+    "common_name": "Washed, Yeast Inoculated, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed and Cold Room Dried",
+    "common_name": "Washed, Cold Room Drying",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed and Dark Room Dried",
+    "common_name": "Washed, Dark Room Drying",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed and EA Sugarcane Decaffeinated",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed and co-fermented",
+    "common_name": "Washed Co-Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed and co-fermented with cinnamon and red fruits",
+    "common_name": "Washed Co-Fermented with Cinnamon and Red Fruits",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed and sun dried in parabolic driers",
+    "common_name": "Washed, Parabolic Dryer",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed and sun-dried",
+    "common_name": "Washed, Sun-dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed and sun-dried on patios",
+    "common_name": "Washed, Patio Dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed decaf (Sugarcane / Ethyl Acetate)",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed double anaerobic fermentation with lager yeast",
+    "common_name": "Double Anaerobic Fermentation Washed, Yeast Inoculated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed then processed 4 ways",
+    "common_name": "Multiple",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed with 4 fermentation styles",
+    "common_name": "Multiple",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed with 92 hour fermentation",
+    "common_name": "Washed, Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed with Fermentation",
+    "common_name": "Washed, Fermented",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed with Mossto",
+    "common_name": "Washed, Mosto Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed with ORO yeast",
+    "common_name": "Washed, Oro Yeast Inoculated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed with a short anaerobic fermentation",
+    "common_name": "Light Anaerobic Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed with blueberry osmotic dehydration",
+    "common_name": "Blueberry Anaerobic Washed Co-Ferment",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Washed with yeast inoculation",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed · 18-hour anoxic fermentation · dark-room dried",
+    "common_name": "Anoxic Washed, Dark Room Dried",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed · 36-hour sealed-bag fermentation · 15-day solar drying",
+    "common_name": "Anaerobic Washed, Sun-dried",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed – Cold Fermentation 144h",
+    "common_name": "Cold Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed – wet fermentation",
+    "common_name": "Washed, Wet Fermentation",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed – yeast-assisted fermentation",
+    "common_name": "Washed, Yeast Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed — 30hr underwater fermentation",
+    "common_name": "Submerged Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed — double fermentation",
+    "common_name": "Washed, Double Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, 36 Hour fermentation",
+    "common_name": "Washed, Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, 48-hour aerobic fermentation",
+    "common_name": "Aerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, 72-hour fermentation",
+    "common_name": "Washed, Extended Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Anaerobic Fermentation, On-farm decaf with must",
+    "common_name": "Washed, Anaerobic Fermentation, On-Farm Decaf with Must",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Anaerobic Washed",
+    "common_name": "Anaerobic Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Anaerobic infused with cardamom",
+    "common_name": "Cardamom Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Anaerobic, EA Decaf",
+    "common_name": "Anaerobic Washed, Ethyl Acetate Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, CO2 Process",
+    "common_name": "Washed, CO2 Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, CO2 decaf",
+    "common_name": "Washed, CO2 Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Co Ferment",
+    "common_name": "Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Co-Fermentation",
+    "common_name": "Co-Fermented Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Decaf EA",
+    "common_name": "Washed, Ethyl Acetate Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Decaf with Cascara Tea & Botanicals",
+    "common_name": "Cascara Infused Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, EA Process",
+    "common_name": "Washed, Ethyl Acetate Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, EA Sugar Cane Decaf",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Ethyl Acetate Decaffeination",
+    "common_name": "Washed, Ethyl Acetate Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Ethyl acetate",
+    "common_name": "Washed, Ethyl Acetate Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Fermented in glass",
+    "common_name": "Washed, Wineglobe Fermented",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Floral Coferment",
+    "common_name": "Flower Fermentation Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, Honey Sun Dried Arabica",
+    "common_name": "Washed & Honey Blend",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, Infused, Natural",
+    "common_name": "Natural, Infused",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, Lacto-fermentation",
+    "common_name": "Lactic Fermentation Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Mountain Water Process Decaffeination",
+    "common_name": "Washed, Mountain Water Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Natural, Honey",
+    "common_name": "Washed, Natural and Honey Blend",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Natural, and Anaerobic natural",
+    "common_name": "Washed, Natural, Honey and Anaerobic",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, Parchment Dried",
+    "common_name": "Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Raised Bed Sun Dried",
+    "common_name": "Washed, Raised Bed Dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Soaked And Sun Dried",
+    "common_name": "Washed & Soaked",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Sugar Cane Processed",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Sun Dried, Mountain Water Decaffeination",
+    "common_name": "Washed, Mountain Water Decaf",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Sundried",
+    "common_name": "Washed, Sun-dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Sundried Natural",
+    "common_name": "Washed & Natural Blend",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Swiss Water Decaffeinated",
+    "common_name": "Washed, Swiss Water Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Swiss Water Process",
+    "common_name": "Washed, Swiss Water Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Twice Anaerobically Fermented",
+    "common_name": "Double Anaerobic Fermentation Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, Yeast Innoculation",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Yeast Inoculated",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, Yeast inoculation with cacao extraction",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, Zero Fermentation",
+    "common_name": "Zero fermentation washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, anaerobic fermented",
+    "common_name": "Anaerobic Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, co-fermented with cinnamon (48-hour dry anaerobic)",
+    "common_name": "Cinnamon Co-Fermented Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, cold room dry",
+    "common_name": "Cold Room Dry Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, double anaerobic fermentation",
+    "common_name": "Double Anaerobic Fermentation Washed",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, double anaerobic, thermal shock and decaffeination (sugar cane)",
+    "common_name": "Double Anaerobic Thermal Shock, Sugarcane EA Decaf",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, dried for 18 days",
+    "common_name": "Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, dried on patios",
+    "common_name": "Washed, Patio Dried",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, fermented 8 days in stainless steel tanks with LOY-007P/LOB-001P yeasts, dried 18.3 days.",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, fermented for 24 hours and sun-dried for 20 days",
+    "common_name": "Washed, Sun-dried",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, prolonged fermentation",
+    "common_name": "Washed, Extended Fermentation",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, special preparation",
+    "common_name": "Washed",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Washed, sugar cane decaf",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, sugarcane (EA) decaf",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 0.98
+  },
+  {
+    "original_name": "Washed, then decaffeinated on the farm with hot water and coffee-fruit must",
+    "common_name": "Washed, Anaerobic Fermentation, On-Farm Decaf with Must",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Washed, varying fermentation and drying methods",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed, varying fermentation and drying methods.",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed, with approximately 30 hours of dry fermentation after depulping, dried on raised beds.",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed-Backslopping",
+    "common_name": "Cascaded Reinoculation (Back Slopping)",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed-Bio",
+    "common_name": "Bio-Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed-Fruit infused",
+    "common_name": "Washed, Fruit Co-Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed. 48 hours of fermentation in cement tanks, dried on raised beds for 13-14 days",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed. Fermented in glass",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed. Sundried",
+    "common_name": "Washed, Sun-dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed/Yeast Inoculated",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed: 60hr Wet fermentation; dried in marquesina for 10-12 days",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed: 90hr Dry Fermentation, dried on raised beds",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed; EA \"Sugar-cane\" Processed",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Washed; Sugarcane E.A.",
+    "common_name": "Washed, Sugarcane EA Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Water-mountain-processing",
+    "common_name": "Mountain Water Decaf",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Water-processed",
+    "common_name": "Water Processed Decaffeinated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Watermelon & Yeast Co-fermented, Honey",
+    "common_name": "Watermelon Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Watermelon Co Ferment",
+    "common_name": "Watermelon Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Watermelon Co-fermentation Honey",
+    "common_name": "Watermelon Co-Ferment",
+    "confidence": 0.9
+  },
+  {
+    "original_name": "Watermelon Infused Honey Process SWP Decaf",
+    "common_name": "Watermelon Co-Ferment",
+    "confidence": 0.85
+  },
+  {
+    "original_name": "Watermelon Washed",
+    "common_name": "Watermelon Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wave Hybrid",
+    "common_name": "Wave Hybrid",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wave Natural",
+    "common_name": "Wave Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wave Natural CF",
+    "common_name": "Wave Natural CF",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wet-Hulled Jasmine + Yeast Inoculation",
+    "common_name": "Wet Hulled, Co-fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Wet-hull",
+    "common_name": "Wet Hulled",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wet-process",
+    "common_name": "Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Whisky Barrel Aged",
+    "common_name": "Whisky Barrel Aged",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Whisky and bourbon barrel aged",
+    "common_name": "Whisky Barrel Aged",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "White Honey Process",
+    "common_name": "White Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wild Fermentation (Traditional, 48 hour submerged fermentation with local, wild microbes)",
+    "common_name": "Spontaneous Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Wild Fermentation · 48 hours",
+    "common_name": "Spontaneous Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Windsor Ale Yeast Inoculated Anoxic Natural",
+    "common_name": "Yeast Inoculated Anoxic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wine Globe Anaerobic Natural",
+    "common_name": "Anaerobic Natural, Wineglobe Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wine Globe Washed",
+    "common_name": "Wineglobe Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wine Yeast Inoculation",
+    "common_name": "Wine Yeast Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Wine process, extended anaerobic natural fermentation",
+    "common_name": "Anaerobic Natural, Wine Process",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Winey / Anaerobic Natural",
+    "common_name": "Anaerobic Natural, Wine Process",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Wush Wush",
+    "common_name": "Unknown",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "X324 experimental",
+    "common_name": "Experimental",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "XO Honey",
+    "common_name": "XO Process",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "XP Washed",
+    "common_name": "Experimental Washed",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast (Saccharomyces)",
+    "common_name": "Saccharomyces Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Anaerobic Honey",
+    "common_name": "Yeast Anaerobic Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Anaerobic Natural",
+    "common_name": "Yeast Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Co-Ferment",
+    "common_name": "Yeast Co-Ferment",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculated & Washed",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculated / Bioreactor Vacuum Natural",
+    "common_name": "Bioreactor Fermented Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast Inoculated Double Anaerobic Washed",
+    "common_name": "Double Anaerobic Fermentation Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculated Fermentation",
+    "common_name": "Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculated Fermentation (48 hour submerged fermentation with saccharomyces yeast)",
+    "common_name": "Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast Inoculated Thermal Shock Washed",
+    "common_name": "Thermal Shock, Yeast Inoculated, Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculated, Thermal Shock Washed",
+    "common_name": "Thermal Shock, Yeast Inoculated, Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculated, Washed",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculation",
+    "common_name": "Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Inoculation, Extended Fermentation",
+    "common_name": "Yeast Inoculated, Extended Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Lacto. Natural",
+    "common_name": "Yeast Lactic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast Macerated Natural",
+    "common_name": "Yeast Macerated Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast Thermal Shock Natural",
+    "common_name": "Thermal Shock Yeast Anaerobic Natural",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast Washed Process",
+    "common_name": "Washed, Yeast Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast fermented, Washed",
+    "common_name": "Washed, Yeast Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast inoculated and thermal shock",
+    "common_name": "Thermal Shock, Yeast Inoculated",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast inoculation + thermal shock washed",
+    "common_name": "Thermal Shock, Yeast Inoculated, Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast inoculation process with co-fermentation",
+    "common_name": "Yeast Inoculated Co-Ferment",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yeast inoculation | washed",
+    "common_name": "Washed, Yeast Inoculated",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast-Fermented, Washed",
+    "common_name": "Washed, Yeast Fermentation",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yeast-inoculated Anaerobic Natural",
+    "common_name": "Yeast Inoculated Anaerobic Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yellow Diamond (Anaerobic Honey)",
+    "common_name": "Yellow Diamond Anaerobic Honey",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Yellow Diamond Honey",
+    "common_name": "Yellow Diamond Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yellow Honey Sun Dried",
+    "common_name": "Yellow Honey, Sun-dried",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Yellow Honey, Dual Fermentation",
+    "common_name": "Yellow Honey, Double Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "Zeolite Natural",
+    "common_name": "Zeolite Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Zero ferment washed",
+    "common_name": "Zero Fermentation Washed",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "honey - double fermentation",
+    "common_name": "Double Fermentation Honey",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "mixed - double carbonic maceration, lactic fermentation, yeast fermentation, and natural",
+    "common_name": "Mixed Fermentation",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "natural 64h",
+    "common_name": "Natural",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "semi-washed wet-hulled",
+    "common_name": "Wet Hulled",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "washed & co-fermented",
+    "common_name": "Washed Co-Fermented",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "washed dog? ...dog covered in honey?",
+    "common_name": "Unknown",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "wet-hulled (giling basah)",
+    "common_name": "Wet Hulled",
+    "confidence": 1.0
+  },
+  {
+    "original_name": "Аnaerobic washed 52hrs with yeast + thermal shock",
+    "common_name": "Anaerobic Washed, Yeast Inoculated, Thermal Shock",
+    "confidence": 0.95
+  },
+  {
+    "original_name": "⅔ Natural ⅓ Anaerobic Wet-Hulled",
+    "common_name": "Blend",
+    "confidence": 0.95
   }
 ]
