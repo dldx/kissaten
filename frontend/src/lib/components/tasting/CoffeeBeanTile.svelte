@@ -120,9 +120,15 @@
 >
 	{#if (bean?.image_data || bean?.image_url) && !isLabel}
 		<div class="relative mr-3 shrink-0">
-			<img
-				src={bean.image_data || bean.image_url}
+			<!-- Thumbnail is 64–80 CSS px: request a resized variant instead of the
+			     full-resolution original (some are 4500×4500 PNGs). data:/blob:
+			     and external URLs pass through untransformed. -->
+			<ResponsiveImage
+				src={(bean.image_data || bean.image_url) as string}
 				alt={bean.name}
+				widths={defaultWidths.logo}
+				sizes="80px"
+				fit="cover"
 				class="bg-muted dark:opacity-90 shadow-sm border border-emerald-500/10 dark:border-cyan-500/30 rounded-lg w-16 sm:w-20 h-16 sm:h-20 object-cover"
 			/>
 			{#if bean.cupping_score}

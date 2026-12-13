@@ -4,7 +4,7 @@
 	import { cn, resizeImage } from "$lib/utils";
 	import { Search, Loader2, X, Star, History, Sparkles, Camera, Image as ImageIcon } from "lucide-svelte";
 	import * as Dialog from "$lib/components/ui/dialog";
-	import { onMount } from "svelte";
+	import { onMount, type Snippet } from "svelte";
 	import { browser } from "$app/environment";
 	import { slide } from "svelte/transition";
 	import { api, type CoffeeBean } from "$lib/api";
@@ -65,6 +65,9 @@
 	let open = $state(false);
 	let viewportWidth = $state(browser ? window.innerWidth : 1024);
 	let tooltipSide: "bottom" | "right" = $derived(viewportWidth < 1024 ? "bottom" : "right");
+	// Hover-card tooltips are CSS-hidden below `sm`, so don't mount a Tooltip.Root
+	// per item on phones: it is pure overhead there.
+	let showBeanTooltips = $derived(viewportWidth >= 640);
 	let searchQuery = $state("");
 	let isLoading = $state(false);
 	let apiResults = $state<CoffeeBean[]>([]);
@@ -78,6 +81,12 @@
 	let isSearchOpen = $derived(open || (!!pageState.state?.searchOpenId && window.innerWidth < 640));
 
 	let savedPage = $state(1);
+	// Empty-query grouped sections render SECTION_PAGE_SIZE × sectionPage beans
+	// each; scrolling near the bottom bumps sectionPage. Rendering every local
+	// suggestion at once (600+ for an active user) froze the page for seconds
+	// on phones.
+	const SECTION_PAGE_SIZE = 5;
+	let sectionPage = $state(1);
 	let hasMoreSaved = $derived(savedBeanPaths.length > savedPage * 10);
 
 	let isMoreLoading = $state(false);
@@ -341,11 +350,11 @@
 	function handleScroll(e: Event) {
 		const target = e.currentTarget as HTMLElement;
 		const threshold = 100; // px from bottom
-		if (
-			target.scrollHeight - target.scrollTop - target.clientHeight < threshold &&
-			(hasNextPage || hasMoreSaved) &&
-			!isMoreLoading
-		) {
+		if (target.scrollHeight - target.scrollTop - target.clientHeight >= threshold) return;
+		if (groupedSuggestions.hasMore) {
+			sectionPage += 1;
+		}
+		if ((hasNextPage || hasMoreSaved) && !isMoreLoading) {
 			loadMore();
 		}
 	}
@@ -517,6 +526,7 @@
 		open = false;
 		searchQuery = '';
 		apiResults = [];
+		sectionPage = 1;
 		if (enableImageSearch) clearImage();
 	}
 
@@ -576,11 +586,16 @@
 	/**
 	 * Empty-query suggestions grouped by activity, in priority order:
 	 * Recently Brewed → Recently Viewed → Saved → anything else. Each bean
-	 * appears at most once, in the first group it qualifies for.
+	 * appears at most once, in the first group it qualifies for. Each section
+	 * shows at most SECTION_PAGE_SIZE × sectionPage beans; `hasMore` is true
+	 * when any section was truncated.
 	 */
-	const groupedSuggestionSections = $derived.by<SuggestionSection[]>(() => {
-		if (!groupSuggestionsByActivity) return [];
-		if (searchQuery.trim() || imagePreview) return [];
+	const groupedSuggestions = $derived.by<{ sections: SuggestionSection[]; hasMore: boolean }>(() => {
+		if (!groupSuggestionsByActivity) return { sections: [], hasMore: false };
+		if (searchQuery.trim() || imagePreview) return { sections: [], hasMore: false };
+
+		const sectionLimit = SECTION_PAGE_SIZE * sectionPage;
+		let hasMore = false;
 
 		const pathOf = (bean: CoffeeBean) => bean.bean_url_path || api.getBeanUrlPath(bean);
 		const candidates = localSuggestions
@@ -597,8 +612,14 @@
 			const beans: CoffeeBean[] = [];
 			for (const entry of entries) {
 				if (used.has(entry.path)) continue;
+				// Claim every qualifying bean, even past the limit, so a bean
+				// truncated from an earlier section doesn't resurface in a later one.
 				used.add(entry.path);
-				beans.push(entry.bean);
+				if (beans.length < sectionLimit) {
+					beans.push(entry.bean);
+				} else {
+					hasMore = true;
+				}
 			}
 			if (beans.length > 0) sections.push({ title, beans });
 		};
@@ -627,9 +648,14 @@
 			);
 		addSection("Saved", saved);
 
-		addSection("More", candidates);
+		// Remaining beans (mostly tasted-only), most recent activity first.
+		const latestTs = new Map(candidates.map((c) => [c.path, latestActivity(c.path)?.ts ?? 0]));
+		const more = [...candidates].sort(
+			(a, b) => (latestTs.get(b.path) ?? 0) - (latestTs.get(a.path) ?? 0)
+		);
+		addSection("More", more);
 
-		return sections;
+		return { sections, hasMore };
 	});
 
 	/**
@@ -761,38 +787,58 @@
 							role="presentation"
 							onmousedown={(e) => e.preventDefault()}
 						>
-						{#snippet suggestionItem(bean: CoffeeBean)}
-							<Tooltip.Root delayDuration={300}>
-								<Tooltip.Trigger>
-									{#snippet child({ props })}
-										<Command.Item
-											{...props}
-											value={bean.name + " " + bean.roaster + " " + (bean.bean_url_path || "")}
-											onSelect={() => handleSelect(bean)}
-											class="group/item relative flex items-center gap-2 p-2 rounded-none w-full"
+						{#snippet suggestionCommandItem(bean: CoffeeBean, props: Record<string, unknown>)}
+							<Command.Item
+								{...props}
+								value={bean.name + " " + bean.roaster + " " + (bean.bean_url_path || "")}
+								onSelect={() => handleSelect(bean)}
+								class="group/item relative flex items-center gap-2 p-2 rounded-none w-full"
+							>
+								<div class="flex-1 min-w-0">
+									<CoffeeBeanTile {bean} size="md" noLink class="bg-transparent hover:bg-muted/50 border-none rounded-none w-full p-1.5" />
+								</div>
+							</Command.Item>
+						{/snippet}
+
+						{#snippet resultCommandItem(bean: CoffeeBean, props: Record<string, unknown>)}
+							<Command.Item
+								{...props}
+								value={bean.name + " " + bean.roaster + " " + (bean.bean_url_path || "")}
+								onSelect={() => handleSelect(bean)}
+								class="p-0 rounded-none w-full"
+							>
+								<CoffeeBeanTile {bean} size="md" noLink class="bg-transparent hover:bg-muted/50 border-none rounded-none w-full p-1.5" />
+							</Command.Item>
+						{/snippet}
+
+						<!-- Hover-card tooltip on sm+ screens only; phones get the bare item. -->
+						{#snippet withBeanTooltip(bean: CoffeeBean, item: Snippet<[CoffeeBean, Record<string, unknown>]>)}
+							{#if showBeanTooltips}
+								<Tooltip.Root delayDuration={300}>
+									<Tooltip.Trigger>
+										{#snippet child({ props })}
+											{@render item(bean, props)}
+										{/snippet}
+									</Tooltip.Trigger>
+									<Tooltip.Portal>
+										<Tooltip.Content
+											side={tooltipSide}
+											class="bg-transparent shadow-none p-0 border-none"
+											sideOffset={10}
+											avoidCollisions={true}
+											collisionPadding={12}
+											sticky="always"
+											onmousedown={handleTooltipContentClick}
 										>
-											<div class="flex-1 min-w-0">
-												<CoffeeBeanTile {bean} size="md" noLink class="bg-transparent hover:bg-muted/50 border-none rounded-none w-full p-1.5" />
+											<div class="w-[min(20rem,calc(100vw-1.5rem))] pointer-events-none">
+												<CoffeeBeanCard {bean} />
 											</div>
-										</Command.Item>
-									{/snippet}
-								</Tooltip.Trigger>
-								<Tooltip.Portal>
-									<Tooltip.Content
-										side={tooltipSide}
-										class="hidden sm:block bg-transparent shadow-none p-0 border-none"
-										sideOffset={10}
-										avoidCollisions={true}
-										collisionPadding={12}
-										sticky="always"
-										onmousedown={handleTooltipContentClick}
-									>
-										<div class="w-[min(20rem,calc(100vw-1.5rem))] pointer-events-none">
-											<CoffeeBeanCard {bean} />
-										</div>
-									</Tooltip.Content>
-								</Tooltip.Portal>
-							</Tooltip.Root>
+										</Tooltip.Content>
+									</Tooltip.Portal>
+								</Tooltip.Root>
+							{:else}
+								{@render item(bean, {})}
+							{/if}
 						{/snippet}
 
 						<Command.List
@@ -840,18 +886,18 @@
 							</Button>
 						</div>
 
-						{#if groupedSuggestionSections.length > 0}
-							{#each groupedSuggestionSections as section}
+						{#if groupedSuggestions.sections.length > 0}
+							{#each groupedSuggestions.sections as section}
 								<Command.Group heading={section.title} class="[&_[data-command-group-items]]:flex [&_[data-command-group-items]]:flex-col p-0">
 									{#each section.beans as bean}
-										{@render suggestionItem(bean)}
+										{@render withBeanTooltip(bean, suggestionCommandItem)}
 									{/each}
 								</Command.Group>
 							{/each}
 						{:else if suggestions.length > 0}
 							<Command.Group heading="Recently Viewed & Saved" class="[&_[data-command-group-items]]:flex [&_[data-command-group-items]]:flex-col p-0">
 								{#each suggestions as bean}
-									{@render suggestionItem(bean)}
+									{@render withBeanTooltip(bean, suggestionCommandItem)}
 								{/each}
 							</Command.Group>
 						{/if}
@@ -860,35 +906,7 @@
 								<Command.Group heading={imagePreview ? "Image Search Results" : "Search Results"} class="[&_[data-command-group-items]]:flex [&_[data-command-group-items]]:flex-col p-0">
 									{#each apiResults as bean}
 										{#if !suggestions.some(s => (s.bean_url_path || api.getBeanUrlPath(s)) === (bean.bean_url_path || api.getBeanUrlPath(bean)))}
-											<Tooltip.Root delayDuration={300}>
-												<Tooltip.Trigger asChild>
-													{#snippet children({ props })}
-														<Command.Item
-															{...props}
-															value={bean.name + " " + bean.roaster + " " + (bean.bean_url_path || "")}
-															onSelect={() => handleSelect(bean)}
-															class="p-0 rounded-none w-full"
-														>
-															<CoffeeBeanTile {bean} size="md" noLink class="bg-transparent hover:bg-muted/50 border-none rounded-none w-full p-1.5" />
-														</Command.Item>
-													{/snippet}
-												</Tooltip.Trigger>
-											<Tooltip.Portal>
-												<Tooltip.Content
-													side={tooltipSide}
-													class="hidden sm:block bg-transparent shadow-none p-0 border-none"
-													sideOffset={10}
-													avoidCollisions={true}
-													collisionPadding={12}
-													sticky="always"
-													onmousedown={handleTooltipContentClick}
-												>
-													<div class="w-[min(20rem,calc(100vw-1.5rem))] pointer-events-none">
-														<CoffeeBeanCard {bean} />
-													</div>
-												</Tooltip.Content>
-											</Tooltip.Portal>
-										</Tooltip.Root>
+											{@render withBeanTooltip(bean, resultCommandItem)}
 										{/if}
 									{/each}
 									{#if isMoreLoading}
