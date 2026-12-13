@@ -190,41 +190,15 @@
 					<VarietalCard {varietal} />
 				{/each}
 			{:else}
-				<!-- Skeleton placeholders to prevent layout shift -->
+				<!-- Placeholders keep the grid height (and so back-navigation scroll
+				     positions) close to the real cards, ~250px each on phones. One
+				     plain block per item: a full skeleton card with animate-pulse
+				     cost ~10 nodes and a running animation per item (15k+ nodes,
+				     seconds of style recalc on this page). -->
 				{#each sortedVarietals as _}
 					<div
-						class="flex flex-col bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-cyan-500/30 rounded-lg animate-pulse"
-					>
-						<!-- Header placeholder -->
-						<div
-							class="bg-gray-200 dark:bg-slate-700 rounded-t-lg w-full h-24 sm:h-32"
-						></div>
-						<!-- Content placeholder -->
-						<div class="space-y-3 p-3 sm:p-4">
-							<div
-								class="bg-gray-200 dark:bg-slate-700 rounded w-3/4 h-4"
-							></div>
-							<div
-								class="bg-gray-200 dark:bg-slate-700 rounded w-1/2 h-3"
-							></div>
-							<div class="space-y-2">
-								<div
-									class="bg-gray-200 dark:bg-slate-700 rounded w-full h-3"
-								></div>
-								<div
-									class="bg-gray-200 dark:bg-slate-700 rounded w-5/6 h-3"
-								></div>
-							</div>
-							<div class="flex gap-2 pt-2">
-								<div
-									class="flex-1 bg-gray-200 dark:bg-slate-700 rounded h-8 sm:h-9"
-								></div>
-								<div
-									class="flex-1 bg-gray-200 dark:bg-slate-700 rounded h-8 sm:h-9"
-								></div>
-							</div>
-						</div>
-					</div>
+						class="bg-white dark:bg-slate-800/80 border border-gray-200 dark:border-cyan-500/30 rounded-lg h-[250px] sm:h-[302px]"
+					></div>
 				{/each}
 			{/if}
 		</div>

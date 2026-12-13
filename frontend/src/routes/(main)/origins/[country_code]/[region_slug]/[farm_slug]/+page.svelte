@@ -13,7 +13,7 @@
         Leaf,
         TrendingUp,
     } from "lucide-svelte";
-    import { scale } from "svelte/transition";
+    import { introAnimation } from "$lib/utils/introAnimation";
     import { api, groupPodcastHits, type GroupedPodcastHit } from "$lib/api";
     import { getProcessIcon } from "$lib/utils";
     import { userSettings } from "$lib/stores/userSettings.svelte";
@@ -261,7 +261,7 @@
                 class="gap-4 sm:gap-6 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             >
                 {#each farm.beans as bean, i (bean.id)}
-                    <div in:scale|global={{ delay: (i % 20) * 30 }}>
+                    <div {...introAnimation(i, true, 30)}>
                         <CoffeeBeanCard {bean} />
                     </div>
                 {/each}

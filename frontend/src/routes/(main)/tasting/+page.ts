@@ -1,5 +1,5 @@
 import { getSavedBeans } from "$lib/api/vault.remote";
-import { getCustomBeans } from "$lib/api/custom_beans.remote";
+import { getCustomBeanByPath, getCustomBeanPaths } from "$lib/api/custom_beans.remote";
 import { getUserWithoutRedirect } from "$lib/api/auth.remote";
 import { api } from "$lib/api";
 import { browser } from "$app/environment";
@@ -35,8 +35,7 @@ export const load: PageLoad = async ({ url, fetch }) => {
 			// Fallback: if not in browser or not in Dexie, try fetching from remote custom beans
 			if (!preselectedBean) {
 				try {
-					const customBeans = await getCustomBeans();
-					const match = customBeans.find(b => b.bean_url_path === preselectedBeanPath);
+					const match = await getCustomBeanByPath(preselectedBeanPath);
 					if (match) {
 						preselectedBean = match;
 						console.log("[Tasting Load] Found custom bean in Remote:", preselectedBean.name);
@@ -69,14 +68,14 @@ export const load: PageLoad = async ({ url, fetch }) => {
 		const user = await getUserWithoutRedirect();
 
 		if (user) {
-			const [beans, customBeans] = await Promise.all([
+			const [beans, customBeanPaths] = await Promise.all([
 				getSavedBeans(),
-				getCustomBeans()
+				getCustomBeanPaths()
 			]);
 			return {
 				savedBeanPaths: [
 					...beans.map((b) => b.beanUrlPath),
-					...customBeans.map((b) => b.bean_url_path || `/custom/${b.id}`)
+					...customBeanPaths
 				],
 				preselectedBean,
 				prefilledBrewingNotes

@@ -3,7 +3,7 @@
 	import { Search, Loader2 } from "lucide-svelte";
 	import { searchOrigins, type OriginSearchResult } from "$lib/originsApi.js";
 	import OriginResultCard from "$lib/components/OriginResultCard.svelte";
-	import { scale } from "svelte/transition";
+	import { introAnimation } from "$lib/utils/introAnimation";
 
 	interface Props {
 		defaultResults: OriginSearchResult[];
@@ -23,6 +23,9 @@
 
 	let searchResults: OriginSearchResult[] = $state(defaultResults);
 	let isSearching = $state(false);
+	// Entrance animation for the first screenful only (see introAnimation);
+	// turned off once the user searches.
+	let introDone = $state(false);
 	let searchTimeout: ReturnType<typeof setTimeout>;
 	let searchVersion = 0;
 
@@ -77,6 +80,7 @@
 		/>
 		<Input
 			bind:value={searchQuery}
+			oninput={() => (introDone = true)}
 			{placeholder}
 			class="bg-white dark:bg-slate-700/60 pl-10 border-gray-200 focus:border-orange-500 dark:border-slate-600 dark:focus:border-emerald-500 focus:ring-orange-500 dark:focus:ring-emerald-500/50 text-gray-900 dark:placeholder:text-cyan-400/70 dark:text-cyan-200 placeholder:text-gray-500"
 		/>
@@ -112,7 +116,7 @@
 		class="gap-4 sm:gap-6 grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mb-8"
 	>
 		{#each searchResults as result, result_index (result.type + result.country_code + (result.region_slug || "") + (result.farm_slug || ""))}
-			<div in:scale|global={{ delay: (result_index % 20) * 30 }}>
+			<div {...introAnimation(result_index, !introDone, 30)}>
 				<OriginResultCard {result} />
 			</div>
 		{/each}

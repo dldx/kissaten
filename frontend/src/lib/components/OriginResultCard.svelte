@@ -96,23 +96,26 @@
         </div>
     </CardHeader>
     <CardContent class="flex flex-col flex-1 p-3 sm:p-4 pt-0 sm:pt-0">
+        <!-- Tight minimum padding (flex-1 still stretches the buttons when
+             there is room) and no Learn icon on phones, where cards sit two
+             to a row: needed for 4-digit counts like "6,501 Beans" to fit. -->
         <div class="flex flex-row gap-1 sm:gap-2 mt-auto">
             <Button
-                class="flex-1 px-2 sm:px-4 h-8 sm:h-10 text-xs sm:text-sm"
+                class="flex-1 px-1.5 sm:px-2 h-8 sm:h-10 text-xs sm:text-sm"
                 variant="secondary"
                 href={getHref()}
             >
                 {#if result.type === "country"}
-                    <MapPin class="mr-1 sm:mr-2 w-3 sm:w-4 h-3 sm:h-4" />
+                    <MapPin class="hidden sm:block sm:mr-1.5 sm:w-4 sm:h-4" />
                 {:else if result.type === "region"}
-                    <Warehouse class="mr-1 sm:mr-2 w-3 sm:w-4 h-3 sm:h-4" />
+                    <Warehouse class="hidden sm:block sm:mr-1.5 sm:w-4 sm:h-4" />
                 {:else}
-                    <Users class="mr-1 sm:mr-2 w-3 sm:w-4 h-3 sm:h-4" />
+                    <Users class="hidden sm:block sm:mr-1.5 sm:w-4 sm:h-4" />
                 {/if}
                 Learn
             </Button>
             <Button
-                class="flex-1 px-2 sm:px-4 h-8 sm:h-10 text-xs sm:text-sm"
+                class="flex-1 px-1.5 sm:px-2 h-8 sm:h-10 text-xs sm:text-sm"
                 variant="outline"
                 href={getSearchHref()}
             >

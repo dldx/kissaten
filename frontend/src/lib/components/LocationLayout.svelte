@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Roaster } from '$lib/api.js';
 	import { MapPin, Building2, Leaf, Search, LayoutGrid, Sticker, ChevronRight } from 'lucide-svelte';
-	import { scale, fade } from 'svelte/transition';
+	import { fade } from 'svelte/transition';
+	import { introAnimation } from '$lib/utils/introAnimation';
 	import { Button } from '$lib/components/ui/button';
 	import InsightCard from '$lib/components/InsightCard.svelte';
 	import RoasterCard from '$lib/components/RoasterCard.svelte';
@@ -38,12 +39,16 @@
 	// Shared state for search and view toggle
 	let searchQuery = $state('');
 	let debouncedSearchQuery = $state('');
+	// Entrance animation for the first screenful only (see introAnimation);
+	// turned off once the user searches.
+	let introDone = $state(false);
 	let showStickerWall = $state(false);
 	let debounceTimer: any;
 
 	function handleSearchInput(e: Event & { currentTarget: HTMLInputElement }) {
 		const value = e.currentTarget.value;
 		searchQuery = value;
+		introDone = true;
 
 		if (debounceTimer) clearTimeout(debounceTimer);
 		if (value === '') {
@@ -213,7 +218,7 @@
 			{:else}
 				<div class="gap-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" in:fade={{ duration: 300 }}>
 					{#each filteredRoasters as roaster, roaster_index (roaster.slug)}
-						<div in:scale|global={{ delay: 50 * roaster_index }}>
+						<div {...introAnimation(roaster_index, !introDone, 50)}>
 							<RoasterCard {roaster} />
 						</div>
 					{/each}

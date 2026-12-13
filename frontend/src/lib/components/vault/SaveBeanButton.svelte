@@ -430,6 +430,11 @@
         </Button>
     {/if}
 {:else}
+    <!-- Loading placeholders are static, not animate-spin/animate-pulse: the
+         vault renders one per card (~100) and they stay up until the saved
+         status cache loads, so running animations forced thousands of style
+         recalcs while the page opened. Same icons as the loaded state, greyed
+         out, so nothing shifts when it loads. -->
     {#if variant === "ribbon"}
         <div class="hidden sm:block top-0 right-4 absolute drop-shadow-md w-4 h-8 overflow-visible transition-all duration-300">
             <button
@@ -439,7 +444,7 @@
                 title="Loading..."
             >
                 <div class="flex justify-center items-center mt-3 w-full">
-                    <Bookmark class="w-3 h-3 text-white animate-pulse" />
+                    <Bookmark class="w-3 h-3 text-white" />
                 </div>
             </button>
         </div>
@@ -450,7 +455,7 @@
             disabled
             class="opacity-50 h-7 text-xs"
         >
-            <LoadingIcon width="12" height="12" class="mr-1 animate-spin" />
+            <Trash2 class="mr-1 w-3 h-3" />
             Unsave
         </Button>
     {:else if variant === "ghost-save"}
@@ -460,7 +465,7 @@
             disabled
             class="opacity-50 h-7 text-xs"
         >
-            <LoadingIcon width="12" height="12" class="mr-1 animate-spin" />
+            <Bookmark class="mr-1 w-3 h-3" />
             Save
         </Button>
     {:else}
@@ -472,7 +477,7 @@
             title="Loading status..."
         >
             <div class="relative flex justify-center items-center w-full h-full">
-                <Bookmark class="w-5 h-5 animate-pulse" />
+                <Bookmark class="w-5 h-5" />
             </div>
         </Button>
     {/if}

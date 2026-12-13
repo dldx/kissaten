@@ -55,7 +55,22 @@ export const handleFetch: HandleFetch = async ({ event, request, fetch }) => {
 	return fetch(request);
 };
 
-export const handle: Handle = sequence(Sentry.sentryHandle(), async ({ event, resolve }) => {
+// Tag HTML so a deploy can purge every page Cloudflare has cached (query
+// strings included) in one call, without touching cached images. See
+// scripts/cf_purge.sh.
+const tagHtmlForCdnPurge: Handle = async ({ event, resolve }) => {
+	const response = await resolve(event);
+	if (response.headers.get('content-type')?.startsWith('text/html')) {
+		try {
+			response.headers.set('Cache-Tag', 'html');
+		} catch {
+			// Immutable headers (e.g. a proxied fetch Response): leave untagged.
+		}
+	}
+	return response;
+};
+
+export const handle: Handle = sequence(Sentry.sentryHandle(), tagHtmlForCdnPurge, async ({ event, resolve }) => {
 	const session = await auth.api.getSession({
 		headers: event.request.headers,
 	})

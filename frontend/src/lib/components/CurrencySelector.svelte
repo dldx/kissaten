@@ -50,6 +50,31 @@
         });
     });
 
+    // ~170 currencies: rendering every Command.Item on open blocked the main
+    // thread for 120–345ms on a phone (more on large pages). Show "Original",
+    // the selected currency and common ones until the user types, then search
+    // the full list.
+    const COMMON_CURRENCIES = new Set([
+        "GBP", "EUR", "USD", "JPY", "AUD", "CAD", "CHF", "NZD", "SEK", "NOK",
+        "DKK", "SGD", "HKD", "KRW", "CNY", "TWD", "PLN", "CZK"
+    ]);
+    let searchValue = $state("");
+    const visibleCurrencies = $derived.by(() => {
+        const q = searchValue.trim().toUpperCase();
+        if (!q) {
+            return currencies.filter(
+                (c) => c.code === "" || c.code === value || COMMON_CURRENCIES.has(c.code)
+            );
+        }
+        return currencies.filter(
+            (c) => c.code.toUpperCase().includes(q) || c.name.toUpperCase().includes(q)
+        );
+    });
+    const hiddenCount = $derived(currencies.length - visibleCurrencies.length);
+    $effect(() => {
+        if (!open) searchValue = "";
+    });
+
     // Get display value for the selected currency
     const selectedCurrency = $derived(currencies.find(c => c.code === value));
     const displayValue = $derived(selectedCurrency ? selectedCurrency.name : "Select currency...");
@@ -59,6 +84,7 @@
         value = selectedCode;
         currencyState.setCurrency(selectedCode);
         open = false;
+        searchValue = "";
         invalidateAll(); // Refresh data with new currency
     }
 </script>
@@ -75,12 +101,12 @@
             <ChevronDown class="opacity-50 ml-2 w-4 h-4 shrink-0" />
         </Popover.Trigger>
         <Popover.Content class="p-0 w-[120px]" align="start">
-            <Command.Root>
-                <Command.Input placeholder="Search..." class="h-9" />
+            <Command.Root shouldFilter={false}>
+                <Command.Input placeholder="Search..." class="h-9" bind:value={searchValue} />
                 <Command.Empty>No currency found.</Command.Empty>
                 <Command.List class="max-h-[240px] overflow-y-scroll no-scrollbar">
                     <Command.Group>
-                        {#each currencies as currency}
+                        {#each visibleCurrencies as currency (currency.code)}
                             <Command.Item
                                 value={currency.code}
                                 onSelect={() => handleCurrencySelect(currency.code)}
@@ -93,6 +119,11 @@
                             </Command.Item>
                         {/each}
                     </Command.Group>
+                    {#if !searchValue.trim() && hiddenCount > 0}
+                        <p class="px-2 py-1.5 text-muted-foreground text-xs">
+                            Type to search {hiddenCount} more
+                        </p>
+                    {/if}
                 </Command.List>
             </Command.Root>
         </Popover.Content>

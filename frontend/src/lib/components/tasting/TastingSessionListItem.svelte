@@ -105,11 +105,11 @@
 	<div class="flex items-start sm:items-center w-full min-w-0">
 		{#if showThumb}
 			<div class="relative mr-3 shrink-0 self-start sm:self-center pointer-events-none">
-				<img
+				<ResponsiveImage
 					src={thumbImage}
 					alt={session.beanName || "Coffee bean"}
-					loading="lazy"
-					decoding="async"
+					widths={defaultWidths.logo}
+					sizes="80px"
 					onerror={() => { imageError = true; }}
 					class="bg-muted dark:opacity-90 shadow-sm border border-emerald-500/10 dark:border-cyan-500/30 rounded-lg w-16 sm:w-20 h-16 sm:h-20 object-cover"
 				/>

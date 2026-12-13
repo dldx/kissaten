@@ -71,6 +71,15 @@ describe("resolveInternalApiBase", () => {
     ).toBe("http://192.168.1.163:8000");
   });
 
+  it("uses BACKEND_PORT when set", () => {
+    expect(resolveInternalApiBase({ BACKEND_PORT: "8010" })).toBe(
+      "http://127.0.0.1:8010",
+    );
+    expect(
+      resolveInternalApiBase({ VITE_BACKEND_URL: "192.168.1.163", BACKEND_PORT: "8010" }),
+    ).toBe("http://192.168.1.163:8010");
+  });
+
   it("collapses 0.0.0.0 and empty to 127.0.0.1", () => {
     expect(resolveInternalApiBase({})).toBe("http://127.0.0.1:8000");
     expect(resolveInternalApiBase({ VITE_BACKEND_URL: "0.0.0.0" })).toBe(

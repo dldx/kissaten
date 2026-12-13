@@ -26,6 +26,8 @@
   import { getCategoryEmoji } from "$lib/utils";
   import { onMount } from "svelte";
   import "iconify-icon";
+  import ResponsiveImage from "$lib/components/ResponsiveImage.svelte";
+  import { defaultWidths } from "$lib/utils/cfImage";
 
   let { data }: { data: PageData } = $props();
 
@@ -268,9 +270,14 @@
           <div
             class="flex justify-center items-center bg-gray-50 dark:bg-slate-400/60 border border-gray-200 dark:border-slate-600 rounded-lg w-28 sm:w-36 md:w-44 h-28 sm:h-36 md:h-44 overflow-hidden shrink-0"
           >
-            <img
+            <ResponsiveImage
               src={logoSrc}
               alt="{roaster.name} logo"
+              widths={defaultWidths.logo}
+              sizes="176px"
+              fit="contain"
+              loading="eager"
+              fetchpriority="high"
               class="max-w-full max-h-full object-contain"
             />
           </div>

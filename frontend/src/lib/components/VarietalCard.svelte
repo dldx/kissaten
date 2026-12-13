@@ -119,15 +119,15 @@
 		<!-- Explore Beans Button -->
 		<div class="flex flex-row gap-1 sm:gap-2 mt-auto">
 			<Button
-				class="flex-1 px-2 sm:px-4 sm:w-full h-8 sm:h-10 text-xs sm:text-sm"
+				class="flex-1 px-2 sm:w-full h-8 sm:h-10 text-xs sm:text-sm"
 				variant="secondary"
 				href={`/varietals/${varietal.slug}`}
 			>
-				<LeafIcon class="mr-1 sm:mr-2 w-3 sm:w-4 h-3 sm:h-4"></LeafIcon>
+				<LeafIcon class="mr-1 sm:mr-1.5 w-3 sm:w-4 h-3 sm:h-4"></LeafIcon>
 				Learn
 			</Button>
 			<Button
-				class="flex-1 px-2 sm:px-4 sm:w-full h-8 sm:h-10 text-xs sm:text-sm"
+				class="flex-1 px-2 sm:w-full h-8 sm:h-10 text-xs sm:text-sm"
 				variant="outline"
 				href={`/search?variety="${encodeURIComponent(varietal.name)}"&apply_location_defaults=false`}
 			>

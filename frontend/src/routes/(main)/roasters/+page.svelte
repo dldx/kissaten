@@ -12,7 +12,8 @@
   import RoasterStickerWall from "$lib/components/RoasterStickerWall.svelte";
   import { type Roaster } from "$lib/api.js";
   import type { PageData } from "./$types";
-  import { scale, fade } from "svelte/transition";
+  import { fade } from "svelte/transition";
+  import { introAnimation } from "$lib/utils/introAnimation";
   import { LayoutGrid, Sticker } from "lucide-svelte";
   import * as Dialog from "$lib/components/ui/dialog/index.js";
   import { Input } from "$lib/components/ui/input/index.js";
@@ -53,9 +54,14 @@
   let nameFieldContainer: HTMLDivElement | null = $state(null);
   let upvotingId: string | null = $state(null);
 
+  // Entrance animation for the first screenful only (see introAnimation);
+  // turned off once the user searches.
+  let introDone = $state(false);
+
   function handleSearchInput(e: Event & { currentTarget: HTMLInputElement }) {
     const value = e.currentTarget.value;
     searchQuery = value;
+    introDone = true;
 
     if (debounceTimer) clearTimeout(debounceTimer);
     if (value === "") {
@@ -402,7 +408,7 @@
         in:fade={{ duration: 300 }}
       >
         {#each filteredRoasters as roaster, roaster_index (roaster.id)}
-          <div in:scale|global={{ delay: 10 * roaster_index }}>
+          <div {...introAnimation(roaster_index, !introDone)}>
             <RoasterCard {roaster} />
           </div>
         {/each}

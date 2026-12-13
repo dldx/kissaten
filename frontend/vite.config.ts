@@ -9,6 +9,9 @@ export default defineConfig(({ mode }) => {
     org: "kissaten",
     project: "kissaten-frontend"
   })] : [];
+  // Dev proxy target for the FastAPI backend. BACKEND_PORT is also read by
+  // SSR fetches (src/lib/server/internalApi.ts), so one setting covers both.
+  const backendTarget = `http://${process.env.VITE_BACKEND_URL || "0.0.0.0"}:${process.env.BACKEND_PORT || "8000"}`;
   return {
   plugins: [...sentryPlugins, sveltekit(), tailwindcss(), Icons({
     compiler: "svelte",
@@ -60,7 +63,7 @@ export default defineConfig(({ mode }) => {
   server: {
     proxy: {
       "/api": {
-        target: `http://${process.env.VITE_BACKEND_URL || "0.0.0.0"}:8000`,
+        target: backendTarget,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
         bypass: (req) => {
@@ -70,7 +73,7 @@ export default defineConfig(({ mode }) => {
         },
       },
       "/static": {
-        target: `http://${process.env.VITE_BACKEND_URL || "0.0.0.0"}:8000`,
+        target: backendTarget,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/static/, ""),
       },

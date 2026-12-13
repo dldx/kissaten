@@ -1,6 +1,7 @@
 import { getFlavourCategoryHexColor, getCategoryEmoji } from '../utils';
 import { TASTING_CONVERSATION, DEFECT_CONVERSATION } from '../tasting/conversation';
 import type { CoffeeBean } from '../api';
+import { buildCfImage } from './cfImage';
 
 export interface TastingImageOptions {
 	sessionName?: string;
@@ -100,8 +101,9 @@ function getChipColors(categoryName: string, isDarkMode: boolean): { bg: string;
 export async function generateTastingImage(options: TastingImageOptions): Promise<Blob> {
 	const { sessionName, dateOrNotes, basics, mouthfeel, allSelectedNotesList, beanData, isDarkMode = false } = options;
 
-	// Use a scale factor for HiDPI/Retina output (e.g., 2x or 3x)
-	const scale = 4;
+	// Scale factor for HiDPI output. 2 gives a 2000px-wide image, plenty for
+	// sharing; 4 (16× the pixels of 1x) took ~3.5s of main thread on a phone.
+	const scale = 2;
 	const baseWidth = 1000;
 	const width = baseWidth * scale;
 	const padding = 60 * scale;
@@ -201,7 +203,13 @@ export async function generateTastingImage(options: TastingImageOptions): Promis
 		// 2. Bean Image (Left aligned like the tile)
 		let imageOffset = 0;
 		let beanImg: HTMLImageElement | null = null;
-		const beanImageSrc = (beanData as any)?.image_data || beanData.image_url;
+		// Request a variant at the drawn size: drawImage() synchronously decodes
+		// the whole source, and originals can be 4500×4500. data:/external URLs
+		// pass through buildCfImage unchanged.
+		const rawBeanImageSrc = (beanData as any)?.image_data || beanData.image_url;
+		const beanImageSrc = rawBeanImageSrc
+			? buildCfImage(rawBeanImageSrc, { width: imgSize, fit: 'cover', quality: 90 })
+			: rawBeanImageSrc;
 		if (beanImageSrc) {
 			try {
 beanImg = new Image();

@@ -7,6 +7,8 @@ import { nanoid } from 'nanoid';
 import { beanFormSchema } from '$lib/schemas/beanFormSchema';
 import { KissatenAPI, type CoffeeBean } from '$lib/api';
 import { createHash } from 'node:crypto';
+import { env } from '$env/dynamic/private';
+import { resolveInternalApiBase } from '$lib/server/internalApi';
 
 function requireAuth() {
 	const { locals } = getRequestEvent();
@@ -29,7 +31,7 @@ export const extractBeanFromImage = command(z.string(), async (base64Image) => {
 	const imageBuffer = Buffer.from(matches[2], 'base64');
 	const blob = new Blob([imageBuffer], { type: contentType });
 
-	const serverApi = new KissatenAPI('http://localhost:8000');
+	const serverApi = new KissatenAPI(resolveInternalApiBase(env));
 	const result = await serverApi.extractBeanForSearch(blob);
 
 	if (!result.success || !result.data) {
@@ -55,30 +57,73 @@ export const getCustomBeans = query(async () => {
 		.where(eq(customBeans.userId, currentUser.id))
 		.orderBy(desc(customBeans.updatedAt));
 
-	return results.map(row => {
-		try {
-			const data = JSON.parse(row.beanData) as CoffeeBean;
+	return results.map(rowToCustomBean).filter(b => b !== null);
+});
 
-			// Migrating custom beans: ensure variety_canonical exists for UI consistency
-			if (data.origins && data.origins.length > 0) {
-				data.origins = data.origins.map(o => ({
-					...o,
-					variety_canonical: o.variety_canonical || (o.variety ? [o.variety] : [])
-				}));
-			}
+function rowToCustomBean(row: { id: string; beanData: string }) {
+	try {
+		const data = JSON.parse(row.beanData) as CoffeeBean;
 
-			// Ensure it has its local ID for references
-			return {
-				...data,
-				id: row.id,
-				is_custom: true,
-				bean_url_path: `/custom/${row.id}`
-			};
-		} catch (e) {
-			console.error(`Failed to parse custom bean data for ${row.id}:`, e);
-			return null;
+		// Migrating custom beans: ensure variety_canonical exists for UI consistency
+		if (data.origins && data.origins.length > 0) {
+			data.origins = data.origins.map(o => ({
+				...o,
+				variety_canonical: o.variety_canonical || (o.variety ? [o.variety] : [])
+			}));
 		}
-	}).filter(b => b !== null);
+
+		// Ensure it has its local ID for references
+		return {
+			...data,
+			id: row.id,
+			is_custom: true,
+			bean_url_path: `/custom/${row.id}`
+		};
+	} catch (e) {
+		console.error(`Failed to parse custom bean data for ${row.id}:`, e);
+		return null;
+	}
+}
+
+/**
+ * Bean URL paths of the user's custom beans (same rows and order as
+ * getCustomBeans), without the bean data. getCustomBeans() includes base64
+ * `image_data`, and a query called from a universal load during SSR is
+ * embedded in the page: /tasting was 3.5 MB of HTML, 3.2 MB of it images,
+ * just to build a list of paths.
+ */
+export const getCustomBeanPaths = query(async () => {
+	const { locals } = getRequestEvent();
+	if (!locals.user) {
+		return [];
+	}
+
+	const rows = await db
+		.select({ id: customBeans.id })
+		.from(customBeans)
+		.where(eq(customBeans.userId, locals.user.id))
+		.orderBy(desc(customBeans.updatedAt));
+
+	return rows.map(row => `/custom/${row.id}`);
+});
+
+/** One of the user's custom beans by its `/custom/<id>` path, or null. */
+export const getCustomBeanByPath = query(z.string(), async (path) => {
+	const { locals } = getRequestEvent();
+	if (!locals.user || !path.startsWith('/custom/')) {
+		return null;
+	}
+
+	const [row] = await db
+		.select()
+		.from(customBeans)
+		.where(and(
+			eq(customBeans.userId, locals.user.id),
+			eq(customBeans.id, path.slice('/custom/'.length))
+		))
+		.limit(1);
+
+	return row ? rowToCustomBean(row) : null;
 });
 
 export const addCustomBean = command(beanFormSchema, async (data) => {

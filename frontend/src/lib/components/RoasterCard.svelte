@@ -13,6 +13,8 @@
 	import MapMarkerIcon from "virtual:icons/mdi/map-marker";
 	import WebIcon from "virtual:icons/mdi/web";
 	import { addUtmParams } from "$lib/utils";
+	import ResponsiveImage from "$lib/components/ResponsiveImage.svelte";
+	import { defaultWidths } from "$lib/utils/cfImage";
 
 	interface Props {
 		roaster: Roaster;
@@ -51,9 +53,14 @@
 		<div
 			class="flex justify-center items-center bg-gray-50 dark:bg-slate-400/60 p-3 sm:p-4 rounded-t-lg w-full h-24 sm:h-32"
 		>
-			<img
+			<!-- Resized + lazy: originals are up to 2000×2000 for a ~100px slot,
+			     and /roasters renders hundreds of these. -->
+			<ResponsiveImage
 				src="/static/data/roasters/{roaster.slug}/logo_sticker.png"
 				alt="{roaster.name} Logo"
+				widths={defaultWidths.logo}
+				sizes="160px"
+				fit="contain"
 				class="max-w-full max-h-full object-contain"
 				onerror={handleImageError}
 			/>

@@ -4,6 +4,8 @@
   import { Badge } from "$lib/components/ui/badge/index.js";
   import { cn, formatPrice } from "$lib/utils";
   import type { FlagQueueItem } from "./flagQueue";
+  import ResponsiveImage from "$lib/components/ResponsiveImage.svelte";
+  import { defaultWidths } from "$lib/utils/cfImage";
 
   let {
     item,
@@ -30,9 +32,11 @@
       <div class="flex-1 min-w-0 space-y-1">
         <div class="flex flex-wrap items-center gap-2">
           {#if item.bean?.image_url}
-            <img
+            <ResponsiveImage
               src={item.bean.image_url}
               alt=""
+              widths={defaultWidths.logo}
+              sizes="40px"
               class="bg-muted w-10 h-10 rounded object-cover shrink-0"
             />
           {:else if item.icon}

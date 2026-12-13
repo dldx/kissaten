@@ -111,11 +111,20 @@ async function getTastingImageBlob(options: TastingImageOptions): Promise<Blob> 
 /**
  * Warm the image cache ahead of a user tap so the native share sheet opens on
  * the first tap. Fire-and-forget; failures just fall back to a fresh generate.
+ * Runs when the browser is idle so drawing the canvas doesn't block the page
+ * as it opens.
  */
 export function prewarmTastingImage(options: TastingImageOptions): void {
-	void getTastingImageBlob(options).catch((e) => {
-		console.warn('Prewarm tasting image failed', e);
-	});
+	const run = () => {
+		void getTastingImageBlob(options).catch((e) => {
+			console.warn('Prewarm tasting image failed', e);
+		});
+	};
+	if (typeof requestIdleCallback === 'function') {
+		requestIdleCallback(run, { timeout: 4000 });
+	} else {
+		setTimeout(run, 1500);
+	}
 }
 
 /**

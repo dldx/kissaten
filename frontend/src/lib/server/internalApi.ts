@@ -6,13 +6,14 @@
  * (`cf-mitigated: challenge` → 403). Server-side rendering therefore cannot
  * fetch its own API via the public hostname. The reverse proxy (nginx in
  * production, Vite in dev) strips the `/api` prefix and forwards `/v1/*` to the
- * FastAPI service on :8000, so SSR talks to that service directly instead.
+ * FastAPI service (port `BACKEND_PORT`, default 8000), so SSR talks to that
+ * service directly instead.
  *
  * `/api/v1/beans/x` → `<internalBase>/v1/beans/x`
  */
 
 const DEFAULT_BACKEND_HOST = "127.0.0.1";
-const BACKEND_PORT = 8000;
+const DEFAULT_BACKEND_PORT = "8000";
 
 /**
  * Resolve the internal (direct-to-backend) URL for a server-side API request.
@@ -38,6 +39,7 @@ export function resolveInternalApiUrl(
 export function resolveInternalApiBase(env: {
   INTERNAL_API_BASE?: string;
   VITE_BACKEND_URL?: string;
+  BACKEND_PORT?: string;
   // Accept `$env/dynamic/private` (which has a broader index signature) without
   // forcing every caller to cast.
   [key: string]: string | undefined;
@@ -45,5 +47,5 @@ export function resolveInternalApiBase(env: {
   if (env.INTERNAL_API_BASE) return env.INTERNAL_API_BASE.replace(/\/+$/, "");
   const host = env.VITE_BACKEND_URL;
   const resolved = !host || host === "0.0.0.0" ? DEFAULT_BACKEND_HOST : host;
-  return `http://${resolved}:${BACKEND_PORT}`;
+  return `http://${resolved}:${env.BACKEND_PORT || DEFAULT_BACKEND_PORT}`;
 }

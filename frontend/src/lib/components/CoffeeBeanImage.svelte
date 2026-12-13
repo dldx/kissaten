@@ -86,8 +86,12 @@
 			type="button"
 		>
 			{#if imageUrl && !imageLoaded && !imageError}
+				<!-- Static (not animate-pulse): lazy images below the fold stay
+				     "loading" indefinitely, and a running CSS animation per card
+				     forced a style recalc every frame on large grids (the vault
+				     spent ~60% of main-thread time on it). -->
 				<div
-					class="z-0 absolute inset-0 flex justify-center items-center bg-gray-200 animate-pulse"
+					class="z-0 absolute inset-0 flex justify-center items-center bg-gray-200"
 				>
 					<div class="text-gray-400 text-xs">Loading...</div>
 				</div>
@@ -165,8 +169,12 @@
 			style="view-transition-name: {bean.clean_url_slug ? `bean-image-${bean.clean_url_slug}` : 'none'};"
 		>
 			{#if imageUrl && !imageLoaded && !imageError}
+				<!-- Static (not animate-pulse): lazy images below the fold stay
+				     "loading" indefinitely, and a running CSS animation per card
+				     forced a style recalc every frame on large grids (the vault
+				     spent ~60% of main-thread time on it). -->
 				<div
-					class="z-0 absolute inset-0 flex justify-center items-center bg-gray-200 animate-pulse"
+					class="z-0 absolute inset-0 flex justify-center items-center bg-gray-200"
 				>
 					<div class="text-gray-400 text-xs">Loading...</div>
 				</div>
