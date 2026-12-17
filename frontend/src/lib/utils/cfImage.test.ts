@@ -150,9 +150,58 @@ describe('buildCfSrcset', () => {
 	});
 });
 
+describe('bean images (resized by our API)', () => {
+	const base = '/static/data/roasters/foo/20261201/bar_120000';
+
+	it('uses the API file for the smallest width that covers the request', () => {
+		expect(buildCfImage(`${base}.png`, { width: 800, fit: 'cover' })).toBe(`${base}.w800.webp`);
+		expect(buildCfImage(`${base}.png`, { width: 640 })).toBe(`${base}.w800.webp`);
+		expect(buildCfImage(`${base}.png`, { width: 150, dpr: 2 })).toBe(`${base}.w400.webp`);
+		expect(buildCfImage(`${base}.png`, { width: 9000 })).toBe(`${base}.w1600.webp`);
+	});
+
+	it('handles same-origin absolute URLs', () => {
+		expect(buildCfImage(`https://kissaten.app${base}.png`, { width: 400 })).toBe(`${base}.w400.webp`);
+	});
+
+	it('lists only existing widths, with matching descriptors', () => {
+		expect(buildCfSrcset(`${base}.png`, { widths: defaultWidths.bean }).srcset).toBe(
+			`${base}.w400.webp 400w, ${base}.w800.webp 800w, ${base}.w1200.webp 1200w, ${base}.w1600.webp 1600w`,
+		);
+		expect(buildCfSrcset(`${base}.png`, { widths: [640, 1024, 1600, 1920] }).srcset).toBe(
+			`${base}.w800.webp 800w, ${base}.w1200.webp 1200w, ${base}.w1600.webp 1600w`,
+		);
+		expect(buildCfSrcset(`${base}.png`, { widths: defaultWidths.logo }).srcset).toBe(
+			`${base}.w200.webp 200w, ${base}.w400.webp 400w, ${base}.w800.webp 800w`,
+		);
+	});
+
+	it('supports fixed sizes', () => {
+		expect(buildCfSrcset(`${base}.png`, { width: 96, dprs: [1, 2, 3] })).toEqual({
+			primarySrc: `${base}.w200.webp`,
+			srcset: `${base}.w200.webp 1x, ${base}.w200.webp 2x, ${base}.w400.webp 3x`,
+		});
+	});
+
+	it('leaves logos and bean images on other sites alone', () => {
+		expect(buildCfImage('/static/data/roasters/foo/logo_sticker.png', { width: 256 })).toContain('/cdn-cgi/image/');
+		const external = `https://cdn.example.com${base}.png`;
+		expect(buildCfImage(external, { width: 400 })).toBe(external);
+	});
+
+	it('also works in dev mode, where the dev server proxies to the API', async () => {
+		vi.resetModules();
+		vi.doMock('$app/environment', () => ({ dev: true }));
+		const { buildCfSrcset } = await import('./cfImage');
+		expect(buildCfSrcset(`${base}.png`, { widths: [400] }).srcset).toBe(`${base}.w400.webp 400w`);
+		vi.doMock('$app/environment', () => ({ dev: false }));
+		vi.resetModules();
+	});
+});
+
 describe('defaultWidths', () => {
 	it('exposes the documented presets', () => {
-		expect(defaultWidths.bean).toEqual([400, 800, 1200, 1600, 2000]);
+		expect(defaultWidths.bean).toEqual([400, 800, 1200, 1600]);
 		expect(defaultWidths.logo).toEqual([128, 256, 512]);
 		expect(defaultWidths.painting).toEqual([640, 1280, 1920, 2560, 3840]);
 	});

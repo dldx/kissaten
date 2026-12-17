@@ -1,5 +1,12 @@
 /**
- * Helpers for building Cloudflare Image Resizing URLs.
+ * Helpers for building resized-image URLs. There are two kinds:
+ *
+ * - Bean images (`/static/data/roasters/<roaster>/<date>/<bean>.png`) are
+ *   resized by our own API, which saves each size next to the original (see
+ *   src/kissaten/api/static_images.py). There are far too many of them for
+ *   Cloudflare's free allowance of 5,000 resized versions a month; past that
+ *   it redirects to the full-size original.
+ * - Everything else (logos, paintings) goes through Cloudflare, as below.
  *
  * Cloudflare intercepts requests to `/cdn-cgi/image/<params>/<path>` on the
  * kissaten.app zone, fetches the original from the origin (nginx), and
@@ -16,10 +23,29 @@ import { dev } from '$app/environment';
 export type FitMode = 'cover' | 'contain' | 'scale-down';
 
 export const defaultWidths = {
-	bean: [400, 800, 1200, 1600, 2000],
+	bean: [400, 800, 1200, 1600],
 	logo: [128, 256, 512],
 	painting: [640, 1280, 1920, 2560, 3840],
 } as const;
+
+/**
+ * The only widths the API makes for bean images. Keep in sync with `WIDTHS` in
+ * src/kissaten/api/static_images.py; other widths return 404.
+ */
+export const beanImageWidths = [200, 400, 800, 1200, 1600] as const;
+
+const BEAN_IMAGE_PATH = /^(\/static\/data\/roasters\/[^/]+\/\d{8}\/[^/?#]+)\.png$/;
+
+/** The smallest available bean image width that covers `width`. */
+function beanImageWidth(width: number): number {
+	return beanImageWidths.find((w) => w >= width) ?? beanImageWidths[beanImageWidths.length - 1];
+}
+
+/** URL of a bean image at one of `beanImageWidths`, or null if `src` isn't a bean image. */
+function buildBeanImage(src: string, width: number): string | null {
+	const match = isOwnUrl(src) ? stripOrigin(src).match(BEAN_IMAGE_PATH) : null;
+	return match && `${match[1]}.w${beanImageWidth(width)}.webp`;
+}
 
 export interface CfImageOptions {
 	width: number;
@@ -48,7 +74,11 @@ const ZONE_ORIGIN = 'https://kissaten.app';
  *    /cdn-cgi/image/ path would 404)
  */
 export function isTransformable(src: string): boolean {
-	if (dev) return false;
+	return !dev && isOwnUrl(src);
+}
+
+/** True for relative and same-origin URLs. */
+function isOwnUrl(src: string): boolean {
 	if (!src) return false;
 	if (src.startsWith('data:') || src.startsWith('blob:')) return false;
 	if (src.startsWith('/')) return true;
@@ -74,8 +104,10 @@ function stripOrigin(src: string): string {
 	}
 }
 
-/** Build a single Cloudflare Image Resizing URL for the given width. */
+/** Build a single resized-image URL for the given width. */
 export function buildCfImage(src: string, opts: CfImageOptions): string {
+	const beanImage = buildBeanImage(src, opts.width * (opts.dpr ?? 1));
+	if (beanImage) return beanImage;
 	if (!isTransformable(src)) return src;
 	const params: string[] = [`width=${opts.width}`];
 	if (opts.dpr && opts.dpr !== 1) params.push(`dpr=${opts.dpr}`);
@@ -99,7 +131,8 @@ export function buildCfSrcset(
 	src: string,
 	opts: SrcsetOptions & { width?: number },
 ): { primarySrc: string; srcset: string } {
-	if (!isTransformable(src)) {
+	const isBeanImage = buildBeanImage(src, 1) !== null;
+	if (!isBeanImage && !isTransformable(src)) {
 		return { primarySrc: src, srcset: "" };
 	}
 	const fit = opts.fit ?? "cover";
@@ -119,9 +152,11 @@ export function buildCfSrcset(
 
 	// Mode 1: Responsive (w descriptors)
 	if (opts.widths && opts.widths.length > 0) {
-		const primaryWidth = opts.widths[Math.floor(opts.widths.length / 2)];
+		// The `w` descriptors must match the files, so use the widths that exist.
+		const widths = isBeanImage ? [...new Set(opts.widths.map(beanImageWidth))] : opts.widths;
+		const primaryWidth = widths[Math.floor(widths.length / 2)];
 		const primarySrc = buildCfImage(src, { width: primaryWidth, fit, quality });
-		const srcset = opts.widths
+		const srcset = widths
 			.map((w) => `${buildCfImage(src, { width: w, fit, quality })} ${w}w`)
 			.join(", ");
 		return { primarySrc, srcset };

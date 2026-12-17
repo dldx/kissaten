@@ -19,7 +19,7 @@ Kissaten is a coffee bean database and search application that scrapes coffee be
 - `src/kissaten/schemas/` holds the Pydantic models (`coffee_bean.py`, `roaster.py`, `search.py`, `api_models.py`, `scraping_session.py`, `podcast.py`, `ai_search.py`, `geography_models.py`).
 - `src/kissaten/services/` (geocoding), `src/kissaten/cli/` (Typer CLI), `src/kissaten/cache/`, `src/kissaten/ai/`, `src/kissaten/dedup/`.
 - `frontend/` is a Svelte 5 (runes) app; routes live under `frontend/src/routes/(main)/` (search, origins, processes, varietals, tasting, flavours, brew-assistant, admin, vault, …) and `(no-layout)/`.
-- `data/roasters/<roaster>/<YYYYMMDD>/` holds per-bean `<slug>_<HHMMSS>.json` files plus update artifacts (`<slug>_<hash8>.diffjson`, `_out_of_stock.diffjson`, `.review.diffjson`). DuckDB files (`kissaten.duckdb` prod, `rw_kissaten.duckdb` rw) live directly in `data/`.
+- `data/roasters/<roaster>/<YYYYMMDD>/` holds per-bean `<slug>_<HHMMSS>.json` files plus update artifacts (`<slug>_<hash8>.diffjson`, `_out_of_stock.diffjson`, `.review.diffjson`), the original image (`<slug>_<HHMMSS>.png`, whatever its real format) and resized copies the API makes on request (`<slug>_<HHMMSS>.w<width>.webp`, see `src/kissaten/api/static_images.py`; safe to delete). DuckDB files (`kissaten.duckdb` prod, `rw_kissaten.duckdb` rw) live directly in `data/`.
 - `data/cache/roasters/<roaster_dir>/<YYYYMMDD>/<filename>.tar.gz` is an append-only raw-page archive written by `BaseScraper._save_page_cache`, mirrored to Cloudflare R2 with `kissaten cache-sync`; the API exposes a read-only admin cache viewer. See [`docs/CACHE_ARCHIVE.md`](docs/CACHE_ARCHIVE.md).
 
 ## Technology Stack

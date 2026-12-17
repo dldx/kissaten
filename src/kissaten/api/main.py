@@ -20,10 +20,7 @@ from aiocache.backends.memory import SimpleMemoryCache
 from fastapi import Body, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError
-from starlette.responses import Response
-from starlette.types import Scope
 
 from kissaten.api.ai_search import create_ai_search_router
 from kissaten.api.beanconqueror_share import build_share_link
@@ -38,6 +35,7 @@ from kissaten.api.db import (
 )
 from kissaten.api.fx import convert_price, create_fx_router
 from kissaten.api.podcasts import router as podcast_router
+from kissaten.api.static_images import BeanImageStaticFiles, CacheControlledStaticFiles
 from kissaten.schemas import APIResponse, PaginationInfo
 from kissaten.schemas.api_models import (
     APIBean,
@@ -902,13 +900,6 @@ app.add_middleware(
 register_profiling_middleware(app)
 
 
-class CacheControlledStaticFiles(StaticFiles):
-    async def get_response(self, path: str, scope: Scope) -> Response:
-        response = await super().get_response(path, scope)
-        response.headers["Cache-Control"] = "public, max-age=360000"
-        return response
-
-
 # Serve static images (only if the directories exist, e.g. skip in CI / fresh dev envs)
 _roasters_dir = Path(__file__).parent.parent.parent.parent / "data" / "roasters"
 _flavours_dir = Path(__file__).parent.parent.parent.parent / "data" / "flavours"
@@ -916,7 +907,7 @@ _flavours_dir = Path(__file__).parent.parent.parent.parent / "data" / "flavours"
 if _roasters_dir.exists():
     app.mount(
         "/data/roasters",
-        CacheControlledStaticFiles(directory=_roasters_dir),
+        BeanImageStaticFiles(directory=_roasters_dir),
         name="roasters-data",
     )
 
