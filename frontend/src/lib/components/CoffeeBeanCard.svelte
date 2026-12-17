@@ -7,10 +7,12 @@
 		CardTitle,
 	} from "$lib/components/ui/card";
 	import CoffeeBeanImage from "./CoffeeBeanImage.svelte";
+	import BreakableText from "./BreakableText.svelte";
 	import type { CoffeeBean } from "$lib/api";
 	import { api } from "$lib/api";
 	import { page } from "$app/state";
 	import { formatPrice, getFlavourCategoryColors } from "$lib/utils";
+	import { makeTastingNoteMatcher } from "$lib/utils/tastingNoteMatch";
 	import { currencyState } from "$lib/stores/currency.svelte";
 	import {
 		TASTING_CONVERSATION,
@@ -53,6 +55,9 @@
 		onNotesChange?: (notes: string) => void;
 		// When true, show the largest-bag price instead of the default bag price
 		useBulkPrice?: boolean;
+		// The tasting-notes filter these results came from: notes that match
+		// it are highlighted, and shown even if they are beyond the first few.
+		highlightNotesQuery?: string | null;
 	}
 
 	let {
@@ -63,7 +68,41 @@
 		onRemove,
 		onNotesChange,
 		useBulkPrice = false,
+		highlightNotesQuery = null,
 	}: Props = $props();
+
+	// "auto" lets the browser use the image's real width (lazy images only).
+	// Browsers without it use the rest: cards sit two to a row below lg, except
+	// in the vault, where they fill the row on phones.
+	const imageSizes = $derived(
+		`auto, ${vaultMode ? "(max-width: 640px) 100vw, " : ""}(max-width: 1024px) 50vw, 400px`,
+	);
+
+	const MAX_TASTING_NOTES = 4;
+	const noteMatcher = $derived(makeTastingNoteMatcher(highlightNotesQuery));
+
+	// The first few notes in their original order (order reflects
+	// prominence). If a term of the tasting-notes filter matches none of them,
+	// the first note that matches it is added after them, so the reason the
+	// bean is in the results stays visible.
+	const shownNotes = $derived.by(() => {
+		const notes = (bean?.tasting_notes ?? []).map((note) => {
+			const name = typeof note === "string" ? note : note.note;
+			const primaryCategory = typeof note === "string" ? null : (note.primary_category ?? null);
+			return { name, primaryCategory, terms: noteMatcher?.(name, primaryCategory) ?? [] };
+		});
+		const shown = notes.slice(0, MAX_TASTING_NOTES);
+		if (noteMatcher) {
+			const covered = new Set(shown.flatMap((note) => note.terms));
+			for (const note of notes.slice(MAX_TASTING_NOTES)) {
+				if (note.terms.some((term) => !covered.has(term))) {
+					shown.push(note);
+					note.terms.forEach((term) => covered.add(term));
+				}
+			}
+		}
+		return shown.map((note) => ({ ...note, matched: note.terms.length > 0 }));
+	});
 
 	// Helper to get display data from origins
 	const primaryOrigin = $derived(api.getPrimaryOrigin(bean));
@@ -156,6 +195,7 @@
 		<CoffeeBeanImage
 			{bean}
 			fluid={true}
+			sizes={imageSizes}
 			class="dark:opacity-90 rounded-t-lg w-full h-full aspect-4/3"
 		/>
 
@@ -196,8 +236,8 @@
 	<CardContent class="flex-1 flex flex-col p-2 sm:p-4 pt-0">
 		<!-- Origin Info -->
 		<div class="mb-2 sm:mb-4">
-			<div class="font-medium text-[11px] sm:text-xs bean-origin-shadow">
-				{originDisplay}
+			<div class="font-medium text-[11px] sm:text-xs bean-origin-shadow [overflow-wrap:anywhere]">
+				<BreakableText text={originDisplay} />
 			</div>
 			{#if primaryOrigin?.elevation_min && primaryOrigin.elevation_min > 0}
 				<div class="text-[10px] sm:text-xs">
@@ -292,13 +332,7 @@
 					Tasting Notes
 				</div>
 				<div class="flex flex-wrap gap-1">
-					{#each bean.tasting_notes.slice(0, 4) as note}
-						{@const noteName =
-							typeof note === "string" ? note : note.note}
-						{@const primaryCategory =
-							typeof note === "string"
-								? null
-								: (note.primary_category ?? null)}
+					{#each shownNotes as { name: noteName, primaryCategory, matched }}
 						{@const cat = primaryCategory
 							? null
 							: getCategoryForNote(noteName)}
@@ -307,7 +341,18 @@
 						{@const flavourCategoryColors =
 							getFlavourCategoryColors(categoryKey)}
 						<span
-							class="inline-block {flavourCategoryColors.bg} {flavourCategoryColors.darkBg} {flavourCategoryColors.text} {flavourCategoryColors.darkText} bean-tasting-note-shadow px-1 sm:px-1.5 py-0.5 dark:border dark:border-cyan-500/30 rounded text-[10px] sm:text-xs"
+							class={[
+								"inline-block bean-tasting-note-shadow px-1 sm:px-1.5 py-0.5 rounded text-[10px] sm:text-xs",
+								flavourCategoryColors.bg,
+								flavourCategoryColors.darkBg,
+								flavourCategoryColors.text,
+								flavourCategoryColors.darkText,
+								matched
+									? "font-semibold ring-1 ring-current"
+									: "dark:border dark:border-cyan-500/30",
+							]}
+							data-match={matched ? "true" : undefined}
+							title={matched ? "Matches your tasting-note filter" : undefined}
 						>
 							{noteName}
 						</span>
@@ -316,8 +361,9 @@
 			</div>
 		{/if}
 
-		<!-- Price & Weight -->
-		<div class="flex justify-between items-center mt-auto">
+		<!-- Price & Weight. On narrow cards the stock badge drops below the price
+		     (kept to the right) instead of wrapping "Out of / Stock". -->
+		<div class="flex flex-wrap justify-between items-center gap-x-1 mt-auto">
 			<div class="bean-price-shadow font-bold text-sm sm:text-base">
 				{#if displayPrice}
 					{formatPrice(displayPrice, displayCurrency)}<span
@@ -332,9 +378,9 @@
 
 			<!-- Stock Status -->
 			{#if bean.in_stock !== null}
-				<div class="mt-1">
+				<div class="mt-1 ml-auto">
 					<span
-						class="inline-block px-1 sm:px-1.5 py-0.5 border dark:border rounded font-medium text-[10px] sm:text-xs"
+						class="inline-block px-1 sm:px-1.5 py-0.5 border dark:border rounded font-medium text-[10px] sm:text-xs whitespace-nowrap"
 						class:bg-green-100={bean.in_stock}
 						class:text-green-800={bean.in_stock}
 						class:bg-red-100={!bean.in_stock}

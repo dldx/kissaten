@@ -113,7 +113,7 @@
 				href={pageContext.locationCode ? `/search?roaster_location=${pageContext.locationCode}` : '/search'}
 				class="group bg-gray-50 hover:bg-gray-100 dark:bg-slate-700/40 dark:hover:bg-slate-700/60 shadow-sm hover:shadow-md p-4 border border-gray-100 hover:border-gray-200 dark:border-slate-600 dark:hover:border-slate-500 rounded-xl text-center transition-all cursor-pointer"
 			>
-				<div class="relative flex justify-center items-center mb-2 min-h-[2.5rem] overflow-hidden">
+				<div class="relative flex justify-center items-center mb-1 min-h-9 overflow-hidden">
 					<span class="font-bold text-gray-900 dark:text-cyan-100 text-3xl transition-transform group-hover:-translate-x-3">
 						{pageContext.statistics.total_beans.toLocaleString()}
 					</span>

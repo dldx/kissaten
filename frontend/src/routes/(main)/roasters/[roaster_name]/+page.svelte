@@ -169,6 +169,21 @@
   const logoSrc = $derived(
     `/static/data/roasters/${roaster?.slug || page.params.roaster_name || ""}/logo_sticker.png`,
   );
+  // Some roasters have no logo file yet: show their initials instead of a
+  // broken image with alt text.
+  let logoFailed = $state(false);
+  $effect(() => {
+    logoSrc;
+    logoFailed = false;
+  });
+  const roasterInitials = $derived(
+    (roaster?.name ?? "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((word: string) => word[0]?.toUpperCase())
+      .join(""),
+  );
 
   let searchQuery = $state("");
 
@@ -270,16 +285,24 @@
           <div
             class="flex justify-center items-center bg-gray-50 dark:bg-slate-400/60 border border-gray-200 dark:border-slate-600 rounded-lg w-28 sm:w-36 md:w-44 h-28 sm:h-36 md:h-44 overflow-hidden shrink-0"
           >
-            <ResponsiveImage
-              src={logoSrc}
-              alt="{roaster.name} logo"
-              widths={defaultWidths.logo}
-              sizes="176px"
-              fit="contain"
-              loading="eager"
-              fetchpriority="high"
-              class="max-w-full max-h-full object-contain"
-            />
+            {#if logoFailed}
+              <span
+                class="font-bold text-gray-400 dark:text-slate-200 text-4xl sm:text-5xl select-none"
+                aria-hidden="true">{roasterInitials}</span
+              >
+            {:else}
+              <ResponsiveImage
+                src={logoSrc}
+                alt="{roaster.name} logo"
+                widths={defaultWidths.logo}
+                sizes="176px"
+                fit="contain"
+                loading="eager"
+                fetchpriority="high"
+                class="max-w-full max-h-full object-contain"
+                onerror={() => (logoFailed = true)}
+              />
+            {/if}
           </div>
           <div class="min-w-0">
             <h1
@@ -288,7 +311,7 @@
               {roaster.name}
             </h1>
             {#if roaster.location || roaster.website}
-              <div class="flex items-center gap-2 mt-2">
+              <div class="flex flex-wrap items-center gap-2 mt-2">
                 {#if roaster.location}
                   <div
                     class="flex items-center gap-1.5 bg-gray-100 dark:bg-slate-700/60 px-2.5 py-1.5 rounded-md text-gray-600 dark:text-cyan-300/80"

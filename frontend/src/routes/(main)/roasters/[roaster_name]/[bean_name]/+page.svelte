@@ -767,9 +767,9 @@
                   {/if}
                   <div class="gap-4 grid grid-cols-1 md:grid-cols-2">
                     {#if origin.country}
-                      <div class="flex items-center space-x-2">
-                        <Globe class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <Globe class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Country:</span
                         >
                         <span class="font-medium">
@@ -784,9 +784,9 @@
                       </div>
                     {/if}
                     {#if origin.region}
-                      <div class="flex items-center space-x-2">
-                        <MapPin class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <MapPin class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Region:</span
                         >
                         <span>
@@ -804,18 +804,18 @@
                       </div>
                     {/if}
                     {#if origin.producer}
-                      <div class="flex items-center space-x-2">
-                        <User class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <User class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Producer:</span
                         >
                         <span>{origin.producer}</span>
                       </div>
                     {/if}
                     {#if origin.farm}
-                      <div class="flex items-center space-x-2">
-                        <TreePine class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <TreePine class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Farm:</span
                         >
                         <span>
@@ -833,9 +833,9 @@
                       </div>
                     {/if}
                     {#if origin.elevation_min && origin.elevation_min > 0}
-                      <div class="flex items-center space-x-2">
-                        <Mountain class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <Mountain class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Elevation:</span
                         >
                         <span>
@@ -848,9 +848,9 @@
                       </div>
                     {/if}
                     {#if origin.latitude && origin.longitude}
-                      <div class="flex items-center space-x-2">
-                        <MapPin class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <MapPin class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Coordinates:</span
                         >
                         <span
@@ -861,9 +861,9 @@
                       </div>
                     {/if}
                     {#if origin.process}
-                      <div class="flex items-center space-x-2">
-                        <Droplets class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <Droplets class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Process:</span
                         >
                         <span
@@ -875,9 +875,9 @@
                       </div>
                     {/if}
                     {#if origin.variety}
-                      <div class="flex items-center space-x-2">
-                        <Leaf class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <Leaf class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Variety:</span
                         >
                         <span
@@ -891,9 +891,9 @@
                       </div>
                     {/if}
                     {#if origin.harvest_date}
-                      <div class="flex items-center space-x-2">
-                        <Calendar class="mr-1 w-4 h-4 text-muted-foreground" />
-                        <span class="font-medium text-muted-foreground"
+                      <div class="flex items-start space-x-2">
+                        <Calendar class="mt-1 mr-1 w-4 h-4 text-muted-foreground shrink-0" />
+                        <span class="font-medium text-muted-foreground shrink-0"
                           >Harvest Date:</span
                         >
                         <span

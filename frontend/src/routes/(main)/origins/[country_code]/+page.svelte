@@ -164,8 +164,8 @@
                     href={`/search?origin=${country.country_code}&apply_location_defaults=false`}
                     class="group bg-gray-50 hover:bg-gray-100 dark:bg-slate-700/40 dark:hover:bg-slate-700/60 shadow-sm hover:shadow-md p-4 border border-gray-100 hover:border-gray-200 dark:border-slate-600 dark:hover:border-slate-500 rounded-xl text-center transition-all cursor-pointer"
                 >
-                    <div class="relative flex justify-center items-center mb-2 min-h-[2.5rem] overflow-hidden">
-                        <span class="font-bold text-gray-900 dark:text-cyan-100 text-3xl transition-transform group-hover:-translate-x-3">
+                    <div class="relative flex justify-center items-center mb-1 min-h-8 sm:min-h-9 overflow-hidden">
+                        <span class="font-bold text-gray-900 dark:text-cyan-100 text-2xl sm:text-3xl transition-transform group-hover:-translate-x-3">
                             {country.statistics.total_beans.toLocaleString()}
                         </span>
                         <Search class="top-1/2 right-1/2 absolute opacity-0 group-hover:opacity-100 w-5 h-5 text-gray-600 dark:text-cyan-300 transition-all -translate-y-1/2 translate-x-1/2 group-hover:translate-x-16 duration-300" />
@@ -180,7 +180,7 @@
                     class="bg-gray-50 dark:bg-slate-700/40 p-4 border border-gray-100 dark:border-slate-600 rounded-xl text-center"
                 >
                     <div
-                        class="mb-1 font-bold text-gray-900 dark:text-cyan-100 text-3xl"
+                        class="mb-1 font-bold text-gray-900 dark:text-cyan-100 text-2xl sm:text-3xl"
                     >
                         {country.statistics.total_regions}
                     </div>
@@ -194,7 +194,7 @@
                     class="bg-gray-50 dark:bg-slate-700/40 p-4 border border-gray-100 dark:border-slate-600 rounded-xl text-center"
                 >
                     <div
-                        class="mb-1 font-bold text-gray-900 dark:text-cyan-100 text-3xl"
+                        class="mb-1 font-bold text-gray-900 dark:text-cyan-100 text-2xl sm:text-3xl"
                     >
                         {country.statistics.total_farms}
                     </div>
@@ -208,7 +208,7 @@
                     class="bg-gray-50 dark:bg-slate-700/40 p-4 border border-gray-100 dark:border-slate-600 rounded-xl text-center"
                 >
                     <div
-                        class="mb-1 font-bold text-gray-900 dark:text-cyan-100 text-3xl"
+                        class="mb-1 font-bold text-gray-900 dark:text-cyan-100 text-2xl sm:text-3xl"
                     >
                         {country.statistics.avg_elevation
                             ? `${Math.round(country.statistics.avg_elevation)}m`
@@ -258,7 +258,7 @@
             <!-- Elevation Chart -->
             {#if country.elevation_distribution && (country.elevation_distribution.min || country.elevation_distribution.max)}
                 <div class="relative bg-white dark:bg-slate-800/80 shadow-sm mt-8 p-6 border border-gray-200 dark:border-slate-700 rounded-xl">
-                    <h3 class="top-6 left-6 z-10 absolute font-bold text-gray-900 dark:text-cyan-100 text-xl">
+                    <h3 class="sm:top-6 sm:left-6 z-10 sm:absolute mb-2 sm:mb-0 font-bold text-gray-900 dark:text-cyan-100 text-xl">
                         Elevation Range
                     </h3>
                     <ElevationMountainChart

@@ -66,7 +66,9 @@
     const style = $derived(variants[variant]);
 </script>
 
-<div class={`p-6 border rounded-lg transition-all ${style.card}`}>
+<!-- min-w-0: in a single-column grid the track otherwise grows to the
+     widest unwrapped label and the card overflows the screen. -->
+<div class={`min-w-0 p-6 border rounded-lg transition-all ${style.card}`}>
     <div class={`flex items-center gap-2 mb-4 ${style.title}`}>
         <Icon class={`w-5 h-5 ${style.iconShadow}`} />
         <h3 class={`font-semibold ${style.titleText}`}>

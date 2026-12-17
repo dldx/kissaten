@@ -196,57 +196,61 @@ input::placeholder {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
-/* Coffee Bean Card Shadow Effects - Dark Mode Only */
+/* Coffee Bean Card Shadow Effects - Dark Mode Only.
+   These use text-shadow/box-shadow rather than drop-shadow(): with ~8 filtered
+   elements per card, the filters made every redraw slow on phones. A filter's blur is twice as wide as a shadow's for the same value, so
+   the radii here are double the drop-shadow ones used on other pages. The
+   inset layer on tags stands in for the filter's tint behind their fill. */
 .bean-title-shadow {
-  @apply dark:drop-shadow-[0_0_8px_rgba(34,211,238,0.6)];
+  @apply dark:[text-shadow:0_0_16px_rgba(34,211,238,0.6)];
 }
 
 .bean-description-shadow {
-  @apply dark:drop-shadow-[0_0_4px_rgba(34,211,238,0.4)];
+  @apply dark:[text-shadow:0_0_8px_rgba(34,211,238,0.4)];
 }
 
 .bean-origin-shadow {
-  @apply dark:drop-shadow-[0_0_6px_rgba(16,185,129,0.5)];
+  @apply dark:[text-shadow:0_0_12px_rgba(16,185,129,0.5)];
 }
 
 .bean-weight-shadow {
-  @apply dark:drop-shadow-[0_0_4px_rgba(34,211,238,0.4)];
+  @apply dark:[text-shadow:0_0_8px_rgba(34,211,238,0.4)];
 }
 
 .bean-price-shadow {
-  @apply dark:drop-shadow-[0_0_10px_rgba(16,185,129,0.8)];
+  @apply dark:[text-shadow:0_0_20px_rgba(16,185,129,0.8)];
 }
 
 .bean-tasting-notes-shadow {
-  @apply dark:drop-shadow-[0_0_6px_rgba(16,185,129,0.5)];
+  @apply dark:[text-shadow:0_0_12px_rgba(16,185,129,0.5)];
 }
 
 .bean-tag-process {
-  @apply dark:shadow-[0_0_10px_rgba(34,211,238,0.3)] dark:drop-shadow-[0_0_4px_rgba(34,211,238,0.8)];
+  @apply dark:shadow-[0_0_10px_rgba(34,211,238,0.3),0_0_8px_rgba(34,211,238,0.4),inset_0_0_0_2em_rgba(34,211,238,0.18)];
 }
 
 .bean-tag-variety {
-  @apply dark:shadow-[0_0_10px_rgba(16,185,129,0.3)] dark:drop-shadow-[0_0_4px_rgba(16,185,129,0.8)];
+  @apply dark:shadow-[0_0_10px_rgba(16,185,129,0.3),0_0_8px_rgba(16,185,129,0.4),inset_0_0_0_2em_rgba(16,185,129,0.18)];
 }
 
 .bean-tag-roast-level {
-  @apply dark:shadow-[0_0_10px_rgba(251,146,60,0.3)] dark:drop-shadow-[0_0_4px_rgba(251,146,60,0.8)];
+  @apply dark:shadow-[0_0_10px_rgba(251,146,60,0.3),0_0_8px_rgba(251,146,60,0.4),inset_0_0_0_2em_rgba(251,146,60,0.18)];
 }
 
 .bean-tag-roast-profile {
-  @apply dark:shadow-[0_0_10px_rgba(168,85,247,0.3)] dark:drop-shadow-[0_0_4px_rgba(168,85,247,0.8)];
+  @apply dark:shadow-[0_0_10px_rgba(168,85,247,0.3),0_0_8px_rgba(168,85,247,0.4),inset_0_0_0_2em_rgba(168,85,247,0.18)];
 }
 
 .bean-tag-cupping-score {
-  @apply dark:shadow-[0_0_10px_rgba(234,179,8,0.3)] dark:drop-shadow-[0_0_4px_rgba(234,179,8,0.8)];
+  @apply dark:shadow-[0_0_10px_rgba(234,179,8,0.3),0_0_8px_rgba(234,179,8,0.4),inset_0_0_0_2em_rgba(234,179,8,0.18)];
 }
 
 .bean-tag-decaf {
-  @apply dark:shadow-[0_0_10px_rgba(239,68,68,0.3)] dark:drop-shadow-[0_0_4px_rgba(239,68,68,0.8)];
+  @apply dark:shadow-[0_0_10px_rgba(239,68,68,0.3),0_0_8px_rgba(239,68,68,0.4),inset_0_0_0_2em_rgba(239,68,68,0.18)];
 }
 
 .bean-tag-blend {
-  @apply dark:shadow-[0_0_10px_rgba(236,72,153,0.3)] dark:drop-shadow-[0_0_4px_rgba(236,72,153,0.8)];
+  @apply dark:shadow-[0_0_10px_rgba(236,72,153,0.3),0_0_8px_rgba(236,72,153,0.4),inset_0_0_0_2em_rgba(236,72,153,0.18)];
 }
 
 .bean-tasting-note-shadow {

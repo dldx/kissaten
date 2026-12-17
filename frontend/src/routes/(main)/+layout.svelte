@@ -30,8 +30,10 @@
 	import LoadingSpinner from "$lib/components/LoadingSpinner.svelte";
 	import FeedbackDialog from "$lib/components/feedback/FeedbackDialog.svelte";
 	import Fire from "virtual:icons/mdi/fire";
-	import { afterNavigate, onNavigate } from "$app/navigation";
+	import { afterNavigate, beforeNavigate, onNavigate } from "$app/navigation";
 	import { markHydrated } from "$lib/offline/apiCache";
+	import { nameBeanImages, trackViewTransition } from "$lib/utils/viewTransition";
+	import { countTransitionImages, navEnd, navMark, navStart } from "$lib/utils/navTiming";
 	import { smartSearchLoader } from "$lib/stores/smartSearchLoader.svelte";
 	import { browser } from "$app/environment";
 	import { cn } from "$lib/utils.js";
@@ -39,7 +41,7 @@
 	import { openFeedbackDialog } from "$lib/stores/feedbackDialog.svelte";
 	import { createOfflineBannerController } from "$lib/offline/offlineBanner";
 	import { flushOutbox } from "$lib/offline/outbox";
-	import { onMount } from "svelte";
+	import { onMount, tick } from "svelte";
 	import { defaultSeo, safeJsonLdStringify, toAbsoluteUrl } from "$lib/seo";
 
 	const defaultOgImage = toAbsoluteUrl(defaultSeo.defaultImage);
@@ -255,26 +257,70 @@
 	// covered layout first.
 	afterNavigate(() => markHydrated());
 
+	// `html { scroll-behavior: smooth }` would make SvelteKit's scroll on
+	// navigation glide: a new page would open at the old page's offset and
+	// slide up to the top, and back/forward would glide down from the top
+	// (passing, and firing, infinite-scroll triggers on the way). Jump instead.
+	// Changes within the same page (in-page #links, search filter updates)
+	// keep smooth scrolling.
+	beforeNavigate((navigation) => {
+		const { type, from, to, willUnload } = navigation;
+		if (willUnload) return;
+		navStart(
+			`${type} ${from?.url.pathname} -> ${to?.url.pathname}`,
+			"event" in navigation ? navigation.event : undefined,
+		);
+		if (type === "popstate" || from?.url.pathname !== to?.url.pathname) {
+			document.documentElement.style.scrollBehavior = "auto";
+		}
+	});
+	afterNavigate(() => {
+		document.documentElement.style.scrollBehavior = "";
+	});
+
 	onNavigate((navigation) => {
-		if (!document.startViewTransition) return;
+		navMark("load");
+		// Without a transition, the page change ends when the new page has rendered.
+		const renderedWithoutTransition = () => {
+			navigation.complete.then(() => navEnd("render"), () => {});
+		};
+		if (!document.startViewTransition) return renderedWithoutTransition();
 		// disable if page route remains the same
 		if (
 			navigation?.from?.route?.id === navigation?.to?.route?.id &&
 			navigation?.from?.route?.id?.includes("/search")
 		)
-			return;
+			return renderedWithoutTransition();
 		// disable view transitions within the vault layout to avoid duplicate view-transition-names
 		if (
 			navigation?.from?.route?.id?.includes("/vault/") &&
 			navigation?.to?.route?.id?.includes("/vault/")
 		)
-			return;
+			return renderedWithoutTransition();
 
 		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
+			const paths = [navigation.from?.url.pathname, navigation.to?.url.pathname] as const;
+			let clearNames = nameBeanImages(...paths);
+			const oldImages = countTransitionImages();
+			const transition = document.startViewTransition(async () => {
+				navMark("capture old", { oldImages });
 				resolve();
 				await navigation.complete;
+				// Going back to search restores its list and scroll position in a
+				// tick started before this one; wait so the bean is on screen.
+				await tick();
+				clearNames();
+				clearNames = nameBeanImages(...paths);
+				navMark("render", { newImages: countTransitionImages() });
 			});
+			trackViewTransition(transition);
+			const onDone = () => clearNames();
+			transition.finished.then(onDone, onDone);
+			transition.ready.then(
+				() => navMark("capture new"),
+				(reason) => navMark("aborted", { reason: String(reason) }),
+			);
+			transition.finished.then(() => navEnd("animate"), () => navEnd("failed"));
 		});
 	});
 

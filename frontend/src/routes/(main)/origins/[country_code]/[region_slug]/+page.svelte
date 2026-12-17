@@ -164,7 +164,7 @@
 					href={`/search?region=${encodeURIComponent(region.region_name)}&origin=${region.country_code}&apply_location_defaults=false`}
 					class="group bg-gray-50 hover:bg-gray-100 dark:bg-slate-700/40 dark:hover:bg-slate-700/60 shadow-sm hover:shadow-md p-4 border border-gray-100 hover:border-gray-200 dark:border-slate-600 dark:hover:border-slate-500 rounded-xl text-center transition-all cursor-pointer"
 				>
-					<div class="relative flex justify-center items-center mb-2 min-h-[2.5rem] overflow-hidden">
+					<div class="relative flex justify-center items-center mb-1 min-h-8 overflow-hidden">
 						<span class="font-bold text-gray-900 dark:text-cyan-100 text-2xl transition-transform group-hover:-translate-x-3">
 							{region.statistics.total_beans.toLocaleString()}
 						</span>
@@ -258,7 +258,7 @@
 			<!-- Elevation Chart -->
 			{#if farms.length > 0 && farms.some(f => f.avg_elevation && f.avg_elevation > 0)}
 				<div class="relative bg-white dark:bg-slate-800/80 shadow-sm mt-8 p-6 border border-gray-200 dark:border-slate-700 rounded-xl">
-					<h3 class="top-6 left-6 z-10 absolute font-bold text-gray-900 dark:text-cyan-100 text-xl">
+					<h3 class="sm:top-6 sm:left-6 z-10 sm:absolute mb-2 sm:mb-0 font-bold text-gray-900 dark:text-cyan-100 text-xl">
 						Farm Elevation Distribution
 					</h3>
 					<ElevationMountainChart

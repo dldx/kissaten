@@ -63,19 +63,26 @@
   // be hidden for being too small) and hide all others so the callout has
   // room to render without overlap.
   let hoveredKey = $state<string | null>(null);
+
+  // Callout labels need ~80px beside the donut on each side; a phone-width
+  // card doesn't have that, so labels were cut off at the card edges. Below
+  // this width, drop the callouts and show a legend under the chart instead.
+  const COMPACT_BELOW = 440;
+  let chartWidth = $state(typeof window === "undefined" ? 1024 : window.innerWidth);
+  const compact = $derived(chartWidth < COMPACT_BELOW);
 </script>
 
 {#if ordered.length > 0}
-  <div class="relative w-full">
+  <div class="relative w-full" bind:clientWidth={chartWidth}>
     <PieChart
       data={chartData}
       key="key"
       value="value"
       {cRange}
       innerRadius={50}
-      padding={{ top: 32, bottom: 32, left: 32, right: 32 }}
+      padding={compact ? { top: 16, bottom: 16, left: 16, right: 16 } : { top: 32, bottom: 32, left: 32, right: 32 }}
       tooltipContext={false}
-      height={320}
+      height={compact ? 260 : 320}
       motion={{ type: "spring", stiffness: 0.4, damping: 0.85 }}
     >
       {#snippet arc({ props: arcProps })}
@@ -85,7 +92,8 @@
         {@const isHovered = hoveredKey !== null && hoveredKey === arcData?.key}
         {@const anyHovered = hoveredKey !== null}
         {@const showLabel =
-          anyHovered ? isHovered : (arcData?.percentage ?? 0) >= MIN_LABEL_PERCENT}
+          !compact &&
+          (anyHovered ? isHovered : (arcData?.percentage ?? 0) >= MIN_LABEL_PERCENT)}
         <Arc
           {...arcProps}
           opacity={anyHovered ? (isHovered ? 1 : 0.35) : 1}
@@ -138,4 +146,18 @@
       </div>
     </div>
   </div>
+  {#if compact}
+    <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1.5 mt-3 text-gray-700 dark:text-cyan-100 text-xs">
+      {#each ordered as category (category.primary_category)}
+        <li class="flex items-center gap-1.5">
+          <span
+            class="rounded-full w-2.5 h-2.5 shrink-0"
+            style="background-color: {getFlavourCategoryHexColor(category.primary_category)}"
+          ></span>
+          {category.primary_category}
+          <span class="text-gray-500 dark:text-cyan-400/70">{Math.round(category.percentage)}%</span>
+        </li>
+      {/each}
+    </ul>
+  {/if}
 {/if}

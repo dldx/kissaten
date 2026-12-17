@@ -9,7 +9,7 @@
   import FilterTags from "./FilterTags.svelte";
   import type { CoffeeBean, Roaster } from "$lib/api.js";
   import { Separator } from "../ui/separator";
-  import { scale } from "svelte/transition";
+  import { introAnimation } from "$lib/utils/introAnimation";
   import type { UserDefaults } from "$lib/types/userDefaults";
 
   interface Props {
@@ -69,6 +69,10 @@
     onSearch: () => void;
     userDefaults: UserDefaults;
     isOffline?: boolean;
+    // Cards from this index on play the intro animation when inserted.
+    introFrom?: number;
+    // The tasting-notes filter the current results came from.
+    resultsNotesQuery?: string | null;
   }
 
   let {
@@ -88,6 +92,8 @@
     rateLimitResetAt = null,
     onSmartSearch: onSmartSearch,
     onImageSearch: onImageSearch,
+    introFrom = 0,
+    resultsNotesQuery = null,
 
     // Filter props
     searchQuery = $bindable(),
@@ -468,8 +474,9 @@
               : 'xl:grid-cols-4'} mb-8"
           >
             {#each filteredResults as bean, bean_index (bean.id)}
-              <a href={"/roasters" + bean.bean_url_path} class="block" in:scale={{ delay: (bean_index % 10) * 50 }}>
-                <CoffeeBeanCard {bean} useBulkPrice={useBulkPrice} class="h-full hover:scale-101" />
+              {@const intro = introAnimation(bean_index % 10, bean_index >= introFrom, 50)}
+              <a href={"/roasters" + bean.bean_url_path} class={["block", intro.class]} style={intro.style}>
+                <CoffeeBeanCard {bean} useBulkPrice={useBulkPrice} highlightNotesQuery={resultsNotesQuery} class="h-full hover:scale-101" />
               </a>
             {/each}
           </div>
@@ -492,7 +499,7 @@
             : 'xl:grid-cols-4'} mb-8"
         >
           {#each results.filter((bean) => bean.score < maxPossibleScore) as bean, bean_index (bean.id)}
-            <CoffeeBeanCard {bean} useBulkPrice={useBulkPrice} class="h-full" />
+            <CoffeeBeanCard {bean} useBulkPrice={useBulkPrice} highlightNotesQuery={resultsNotesQuery} class="h-full" />
           {/each}
         </div>
       {:else}
@@ -502,8 +509,9 @@
             : 'xl:grid-cols-4'} mb-8"
         >
           {#each results as bean, bean_index (bean.id)}
-            <a href={"/roasters" + bean.bean_url_path} class="block" in:scale={{ delay: (bean_index % 10) * 50 }}>
-              <CoffeeBeanCard {bean} useBulkPrice={useBulkPrice} class="h-full hover:scale-101" />
+            {@const intro = introAnimation(bean_index % 10, bean_index >= introFrom, 50)}
+            <a href={"/roasters" + bean.bean_url_path} class={["block", intro.class]} style={intro.style}>
+              <CoffeeBeanCard {bean} useBulkPrice={useBulkPrice} highlightNotesQuery={resultsNotesQuery} class="h-full hover:scale-101" />
             </a>
           {/each}
         </div>

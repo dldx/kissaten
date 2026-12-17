@@ -75,13 +75,16 @@
 				? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
 				: `${sizeToWidth[size]}px`),
 	);
+	// The fallback logo has no set width, which `sizes="auto"` needs: without one
+	// the browser lays the image out at a placeholder size.
+	const logoSizes = $derived(effectiveSizes.replace(/^auto,\s*/, ""));
 </script>
 
 {#if bean}
 	{#if clickable}
 		<button
 			class={`relative ${fluid ? "w-full h-full" : sizeClasses[size]} rounded-lg overflow-hidden bg-gray-100 dark:bg-slate-800 cursor-pointer hover:opacity-90 transition-opacity ${className}`}
-			style="view-transition-name: {bean.clean_url_slug ? `bean-image-${bean.clean_url_slug}` : 'none'};"
+			data-bean-image={api.getBeanUrlPath(bean)}
 			{onclick}
 			type="button"
 		>
@@ -143,7 +146,7 @@
 									src={fallbackLogoSrc}
 									alt="{bean.roaster} logo"
 									widths={defaultWidths.logo}
-									sizes={effectiveSizes}
+									sizes={logoSizes}
 									fit="contain"
 									class="drop-shadow-xs max-w-[70%] max-h-[70%] object-contain"
 								/>
@@ -153,7 +156,7 @@
 									alt="{bean.roaster} logo"
 									width={(size === 'sm' || size === 'md') ? 70 : 134}
 									dprs={[1, 2, 3]}
-									sizes={effectiveSizes}
+									sizes={logoSizes}
 									fit="contain"
 									class="drop-shadow-xs max-w-[70%] max-h-[70%] object-contain"
 								/>
@@ -166,7 +169,7 @@
 	{:else}
 		<div
 			class={`relative ${fluid ? "w-full h-full" : sizeClasses[size]} rounded-lg overflow-hidden bg-gray-100 dark:bg-slate-800 ${className}`}
-			style="view-transition-name: {bean.clean_url_slug ? `bean-image-${bean.clean_url_slug}` : 'none'};"
+			data-bean-image={api.getBeanUrlPath(bean)}
 		>
 			{#if imageUrl && !imageLoaded && !imageError}
 				<!-- Static (not animate-pulse): lazy images below the fold stay
@@ -226,7 +229,7 @@
 									src={fallbackLogoSrc}
 									alt="{bean.roaster} logo"
 									widths={defaultWidths.logo}
-									sizes={effectiveSizes}
+									sizes={logoSizes}
 									fit="contain"
 									class="drop-shadow-xs max-w-[70%] max-h-[70%] object-contain"
 								/>
@@ -236,7 +239,7 @@
 									alt="{bean.roaster} logo"
 									width={(size === 'sm' || size === 'md') ? 70 : 134}
 									dprs={[1, 2, 3]}
-									sizes={effectiveSizes}
+									sizes={logoSizes}
 									fit="contain"
 									class="drop-shadow-xs max-w-[70%] max-h-[70%] object-contain"
 								/>

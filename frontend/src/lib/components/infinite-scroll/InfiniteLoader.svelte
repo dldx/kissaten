@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount, onDestroy, type Snippet } from "svelte";
+	import { onMount, onDestroy, tick, type Snippet } from "svelte";
 	import { STATUS, LoaderState } from "./loaderState.svelte";
 	import { debugLog, debugWarn } from "$lib/utils/debugLog";
 
@@ -65,6 +65,7 @@
 					this.coolingOff = false;
 					this.#count = 0;
 					debugLog("InfiniteLoader", "LoopTracker cooling-off ENDED");
+					recheckIntersection();
 				}, loopTimeout);
 			}
 		}
@@ -90,6 +91,17 @@
 	let showNoData = $derived(loaderState.status === STATUS.COMPLETE && !loaderState.isFirstLoad);
 	let showCoolingOff = $derived(loaderState.status !== STATUS.COMPLETE && loopTracker.coolingOff);
 
+	// The observer only fires when the target enters or leaves the viewport. If
+	// it is still in view after a load (a tall window, or a short list after
+	// navigating back), nothing would load the next page. Observing again
+	// makes the observer report the current state, so loading carries on
+	// until the target is pushed out of view.
+	function recheckIntersection() {
+		if (!observer || !intersectionTarget || loaderState.status !== STATUS.READY) return;
+		observer.unobserve(intersectionTarget);
+		observer.observe(intersectionTarget);
+	}
+
 	// Plain (non-reactive) closure var for tracking the previous status value
 	// across `$effect` runs so we can log transitions without re-triggering it.
 	let prevStatus: string | null = null;
@@ -108,9 +120,11 @@
 
 		debugLog("InfiniteLoader", "attemptLoad: status=", loaderState.status, "-> LOADING");
 		loaderState.status = STATUS.LOADING;
+		const targetTopBefore = intersectionTarget?.offsetTop;
 
 		// Skip loading if we're in infinite loop cool-off
-		if (!loopTracker.coolingOff) {
+		const loaded = !loopTracker.coolingOff;
+		if (loaded) {
 			try {
 				await triggerLoad();
 			} catch (err) {
@@ -132,6 +146,14 @@
 			}
 		} else {
 			debugLog("InfiniteLoader", "attemptLoad: post-triggerLoad status=", loaderState.status);
+		}
+
+		// Only when the load added content (the target moved down): otherwise,
+		// e.g. offline, the observer would call straight back and spin. Not
+		// while cooling off either; the cool-off timer rechecks when it ends.
+		if (loaded && !loopTracker.coolingOff) {
+			await tick();
+			if (intersectionTarget?.offsetTop !== targetTopBefore) recheckIntersection();
 		}
 	}
 

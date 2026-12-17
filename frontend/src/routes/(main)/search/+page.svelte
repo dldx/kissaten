@@ -2,10 +2,13 @@
 	import SearchFilters from "$lib/components/search/SearchFilters.svelte";
 	import SearchResults from "$lib/components/search/SearchResults.svelte";
 	import { LoaderState } from "$lib/components/infinite-scroll";
-	import type { ActionData, PageData } from "./$types";
+	import type { ActionData, PageData, Snapshot } from "./$types";
 	import { browser } from "$app/environment";
 	import { replaceState } from "$app/navigation";
-	import { searchStore } from "$lib/stores/search";
+	import { page } from "$app/state";
+	import { tick } from "svelte";
+	import { viewTransitionSettled } from "$lib/utils/viewTransition";
+	import { searchStore, type SavedSearchResults } from "$lib/stores/search";
 	import { debugLog, debugWarn } from "$lib/utils/debugLog";
 
 	interface Props {
@@ -71,12 +74,73 @@
 		smartSearchRateLimited: false,
 		rateLimitResetAt: null,
 		scrollToTop: false,
+		introFrom: data.searchResults.length,
 
 		// Client-side state with default values
 		pageNumber: 1,
 		error: data.searchError || "",
 		smartSearchLoading: false,
 	});
+
+	// Going back to the search page re-runs its load, which only returns the
+	// first page, and SvelteKit restores the scroll position before calling
+	// snapshot.restore. So we save the loaded list and scroll position when
+	// leaving, put the list back on return, then scroll there ourselves.
+	type SearchSnapshot = {
+		search: string;
+		pageNumber: number;
+		scrollY: number;
+		// Only in the in-memory copy (back/forward in the same tab session).
+		results?: Omit<SavedSearchResults, "pageNumber">;
+	};
+
+	export const snapshot: Snapshot<SearchSnapshot> = {
+		capture: () => {
+			const persisted: SearchSnapshot = {
+				search: page.url.search,
+				pageNumber: $searchStore.pageNumber,
+				scrollY: Math.round(window.scrollY),
+			};
+			return {
+				...persisted,
+				results: {
+					allResults: $searchStore.allResults,
+					metadata: $searchStore.metadata,
+					totalResults: $searchStore.totalResults,
+				},
+				// SvelteKit also writes snapshots to sessionStorage with
+				// JSON.stringify. Leave the beans (~3 KB each) out of that copy;
+				// after a reload the pages are fetched again instead.
+				toJSON: () => persisted,
+			} as SearchSnapshot;
+		},
+		restore: async (saved) => {
+			if (!saved || saved.search !== page.url.search) return;
+			debugLog("SearchPage", "snapshot.restore pageNumber=", saved.pageNumber, "scrollY=", saved.scrollY, "inMemory=", !!saved.results);
+			if (saved.results) {
+				searchStore.restoreResults({ ...saved.results, pageNumber: saved.pageNumber });
+			} else if (saved.pageNumber > 1) {
+				if (!(await searchStore.restorePages(saved.pageNumber))) return;
+			}
+			await tick();
+			window.scrollTo({ top: saved.scrollY, behavior: "instant" });
+
+			// The view transition from the bean page is still running here. If
+			// it is aborted (it times out while a long list renders, or the
+			// viewport size changes), the browser resets the scroll position as
+			// it ends. Put it back then, unless the user has started scrolling.
+			let userScrolled = false;
+			const onInput = () => (userScrolled = true);
+			const inputEvents = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+			for (const type of inputEvents) window.addEventListener(type, onInput, { passive: true });
+			await viewTransitionSettled();
+			for (const type of inputEvents) window.removeEventListener(type, onInput);
+			if (!userScrolled && Math.round(window.scrollY) !== saved.scrollY) {
+				debugLog("SearchPage", "snapshot.restore: scroll was reset to", window.scrollY, "-> re-applying", saved.scrollY);
+				window.scrollTo({ top: saved.scrollY, behavior: "instant" });
+			}
+		},
+	};
 
 	// Initialize loader state for infinite scroll
 	const loaderState = new LoaderState();
@@ -330,6 +394,8 @@
 			roasterLocationOptions={data.roasterLocationOptions}
 			onSearch={searchStore.performNewSearch}
 			userDefaults={data.userDefaults}
+			introFrom={$searchStore.introFrom}
+			resultsNotesQuery={$searchStore.metadata?.tasting_notes_query}
 			isOffline={isOffline}
 		/>
 	</div>

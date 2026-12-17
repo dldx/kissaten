@@ -1,4 +1,5 @@
 <script lang="ts">
+    import BreakableText from "./BreakableText.svelte";
     import { Button } from "$lib/components/ui/button/index.js";
     import {
         Card,
@@ -80,9 +81,9 @@
 
         <div class="p-3 sm:p-4 text-center">
             <CardTitle
-                class="mb-0.5 font-semibold text-gray-900 dark:text-cyan-100 text-sm sm:text-base line-clamp-2"
+                class="mb-0.5 font-semibold text-gray-900 dark:text-cyan-100 text-sm sm:text-base line-clamp-2 [overflow-wrap:anywhere]"
             >
-                {result.name}
+                <BreakableText text={result.name} />
             </CardTitle>
             <p
                 class="text-[10px] text-gray-500 dark:text-cyan-400/60 sm:text-xs line-clamp-1"

@@ -17,6 +17,16 @@ let urlUpdateTimeout: ReturnType<typeof setTimeout> | null = null;
 let lastUrlUpdate = 0;
 const URL_UPDATE_DEBOUNCE = 100; // ms
 
+// The backend's per_page limit, used when re-fetching several pages at once.
+const MAX_PER_PAGE = 100;
+
+export interface SavedSearchResults {
+  allResults: CoffeeBean[];
+  metadata: Record<string, any>;
+  totalResults: number;
+  pageNumber: number;
+}
+
 function createSearchStore() {
   const { subscribe, set, update } = writable({
     allResults: [] as CoffeeBean[],
@@ -58,9 +68,19 @@ function createSearchStore() {
     smartSearchRateLimited: false,
     rateLimitResetAt: null as string | null,
     scrollToTop: false,
+    // Cards at this index or later play the intro animation when inserted.
+    // Cards that were already on the page (server render, restored list)
+    // sit below it so they don't animate.
+    introFrom: 0,
   });
 
   let state: any;
+
+  // Bumped whenever the result list is replaced (new search, restore) so a
+  // loadMore still in flight for the old list doesn't append to the new one.
+  let generation = 0;
+  // Set while restorePages() re-fetches a saved list; loadMore waits for it.
+  let restoring: Promise<boolean> | null = null;
   subscribe((value) => {
     state = value;
   });
@@ -179,7 +199,8 @@ function createSearchStore() {
   }
 
   async function performNewSearch() {
-    update((s) => ({ ...s, pageNumber: 1, error: "" }));
+    generation++;
+    update((s) => ({ ...s, pageNumber: 1, error: "", introFrom: 0 }));
     const params = buildSearchParams(1);
     try {
       const response = await api.search(params);
@@ -219,6 +240,11 @@ function createSearchStore() {
   }
 
   async function loadMore() {
+    if (restoring) {
+      // The restored list replaces whatever this call would load.
+      await restoring;
+      return;
+    }
     if (state.allResults.length >= state.totalResults) {
       debugLog(
         "SearchStore",
@@ -242,6 +268,7 @@ function createSearchStore() {
       }
       return;
     }
+    const gen = generation;
     update((s) => ({ ...s, pageNumber: s.pageNumber + 1 }));
     const params = buildSearchParams(state.pageNumber);
     debugLog(
@@ -255,6 +282,10 @@ function createSearchStore() {
     );
     try {
       const response = await api.search(params);
+      if (gen !== generation) {
+        debugLog("SearchStore", "loadMore: discarding page for a replaced result list");
+        return;
+      }
       if (response.success && response.data) {
         const incoming = response.data;
         debugLog(
@@ -533,6 +564,80 @@ function createSearchStore() {
     return smartSearchResult.queryHash ?? null;
   }
 
+  /**
+   * Put back a result list saved by the search page's snapshot, when going
+   * back or forward to it in the same tab session.
+   */
+  function restoreResults(saved: SavedSearchResults) {
+    generation++;
+    update((s) => ({
+      ...s,
+      ...saved,
+      error: "",
+      introFrom: saved.allResults.length,
+    }));
+  }
+
+  /**
+   * Re-fetch the first `pages` pages of the current search, in requests of up
+   * to MAX_PER_PAGE beans. Used after a reload, when the snapshot kept only
+   * the page count. Resolves to false if nothing was restored.
+   */
+  function restorePages(pages: number): Promise<boolean> {
+    const wanted = pages * state.perPage;
+    if (wanted <= state.allResults.length) return Promise.resolve(true);
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      return Promise.resolve(false);
+    }
+    const gen = ++generation;
+    const run = async () => {
+      const results: CoffeeBean[] = [];
+      const seen = new Set<string | number>();
+      let totalResults = state.totalResults;
+      let metadata = state.metadata;
+      for (let page = 1; results.length < wanted; page++) {
+        const response = await api.search({
+          ...buildSearchParams(page),
+          per_page: MAX_PER_PAGE,
+        });
+        if (gen !== generation || !response.success || !response.data) {
+          return false;
+        }
+        for (const bean of response.data) {
+          if (!seen.has(bean.id)) {
+            seen.add(bean.id);
+            results.push(bean);
+          }
+        }
+        totalResults = response.pagination?.total_items ?? totalResults;
+        metadata = response.metadata ?? metadata;
+        if (response.data.length < MAX_PER_PAGE) break;
+      }
+      if (gen !== generation) return false;
+      const allResults = results.slice(0, wanted);
+      update((s) => ({
+        ...s,
+        allResults,
+        metadata,
+        totalResults,
+        pageNumber: Math.ceil(allResults.length / s.perPage),
+        error: "",
+        introFrom: allResults.length,
+      }));
+      return true;
+    };
+    const promise = run()
+      .catch((error) => {
+        debugWarn("SearchStore", "restorePages failed:", error);
+        return false;
+      })
+      .finally(() => {
+        if (restoring === promise) restoring = null;
+      });
+    restoring = promise;
+    return promise;
+  }
+
   function clearFilters() {
     set({
       ...state,
@@ -576,6 +681,8 @@ function createSearchStore() {
     performSmartSearch,
     performImageSearch,
     clearFilters,
+    restoreResults,
+    restorePages,
   };
 }
 
