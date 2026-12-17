@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "herdr": {
+      "commit": "e8d7d9705a7a2c89cef4dd42079379f05685af87",
+      "computedHash": "344ecec0a92a8e56ae86c2bc4cd30d94478a4fb85790e0c8de35cb7cd7ef48a9",
+      "skillPath": "skills/herdr/SKILL.md",
+      "source": "herdrdev/herdr",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
