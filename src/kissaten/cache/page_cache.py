@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path, PurePosixPath
 from typing import Literal
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +36,10 @@ SESSION_DATE_RE = re.compile(r"^\d{8}$")
 
 #: Cache archives produced by :func:`page_cache_filename`.
 FILENAME_RE = re.compile(r"^[a-z0-9_.-]+\.tar\.gz$")
+
+#: Cafe24 product paths end in ``/display/<n>/``, which is the same for every
+#: product in a category, so the last segment can't identify the page.
+_CAFE24_PRODUCT_PATH_RE = re.compile(r"/product/([^/]+)/(\d+)/category/\d+/display/\d+/?$")
 
 _SAFE_ROASTER_DIR_RE = re.compile(r"^[^/\\\x00]+$")
 
@@ -70,8 +74,18 @@ def page_cache_filename(url: str) -> str:
     ``.html`` / ``.php``, lowercase, replace any character outside
     ``[a-z0-9_-]`` with ``_`` and append ``.tar.gz``.  URLs without a path fall
     back to the first 8 hex characters of the URL's md5 digest.
+
+    Cafe24 product URLs (``/product/<slug>/<id>/category/<n>/display/<n>/``) use
+    ``<slug>_<id>`` instead, because their last segment is shared by every product.
     """
     parsed = urlparse(url)
+
+    cafe24_match = _CAFE24_PRODUCT_PATH_RE.search(parsed.path)
+    if cafe24_match:
+        # Decode first so raw and percent-encoded slugs map to the same file.
+        slug = re.sub(r"[^a-z0-9_-]", "_", unquote(cafe24_match.group(1)).lower())
+        return f"{slug[:150]}_{cafe24_match.group(2)}.tar.gz"
+
     path_parts = [p for p in parsed.path.split("/") if p]
 
     if path_parts:

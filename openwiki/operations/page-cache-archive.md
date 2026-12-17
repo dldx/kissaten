@@ -59,6 +59,9 @@ name from the product URL:
 5. Append `.tar.gz`.
 
 URLs with no path fall back to the first 8 hex characters of `md5(url)`.
+Cafe24 product URLs (`/product/<slug>/<id>/category/<n>/display/<n>/`, used by
+Aery and Momos) become `<slug>_<id>.tar.gz`, since their last segment is shared
+by every product.
 
 Because the same URL always maps to the same key within a session date:
 

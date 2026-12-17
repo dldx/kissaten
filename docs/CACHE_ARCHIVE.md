@@ -31,7 +31,9 @@ scrape session gets a new date directory.
 
 The archive filename is derived from the last path segment of the product URL,
 lowercased, with `.html` / `.php` stripped and every character outside
-`[a-z0-9_-]` replaced by `_`, followed by `.tar.gz`. That means the same
+`[a-z0-9_-]` replaced by `_`, followed by `.tar.gz`. Cafe24 product URLs
+(`/product/<slug>/<id>/category/<n>/display/<n>/`) use `<slug>_<id>` instead,
+because their last segment is the same for every product. That means the same
 product URL always maps to the same key (within a session date), so:
 
 - Uploads are idempotent and can be retried safely.
