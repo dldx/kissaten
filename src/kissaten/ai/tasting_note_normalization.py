@@ -108,13 +108,26 @@ def tasting_note_key(note: str) -> str:
     (``Black-Raspberry``/``Black Raspberry``/``blackraspberry``,
     ``Grape Fruit``/``Grapefruit``, ``Baker's``/``Bakers``).
 
-    Returns ``""`` for falsy input.
+    Notes written entirely in a non-Latin script keep their own key: the ASCII
+    pattern strips them to ``""``, which would otherwise collapse every such
+    note into a single group and rewrite them all to whichever member won the
+    display tiebreak (observed: ``茉莉花`` jasmine, ``茶感尾韻`` tea finish,
+    ``酸度明亮`` bright acidity and ``口感輕盈細緻`` delicate mouthfeel all became
+    ``白桃`` white peach). Such notes fall back to their whitespace-normalised
+    text, so unrelated descriptors stay in separate groups.
+
+    Returns ``""`` for falsy or whitespace-only input.
     """
     if not note:
         return ""
     text = note.lower().replace("\u2019", "'").replace(".", "")
     tokens = [singularize_token(token) for token in text.split()]
-    return _NON_ALNUM.sub("", " ".join(tokens))
+    key = _NON_ALNUM.sub("", " ".join(tokens))
+    if key:
+        return key
+    # No ASCII alphanumerics survived: keep the note distinct instead of
+    # merging every non-Latin note onto the empty key.
+    return " ".join(text.split())
 
 
 def _clean_category(value: str | None) -> str | None:

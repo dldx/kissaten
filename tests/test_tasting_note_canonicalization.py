@@ -88,3 +88,47 @@ async def test_tasting_note_canonicalization_end_to_end(client):
             ["Raisin", "Raisins"],
         )
         conn.commit()
+
+
+# --- Grouping key: non-Latin notes must not collapse ----------------------- #
+
+_CJK_NOTES = ("口感輕盈細緻", "茉莉花", "茶感尾韻", "酸度明亮", "白桃")
+
+
+def test_non_latin_notes_keep_distinct_keys():
+    """The ASCII strip must not reduce every non-Latin note to the empty key."""
+    from kissaten.ai.tasting_note_normalization import tasting_note_key
+
+    keys = {note: tasting_note_key(note) for note in _CJK_NOTES}
+    assert all(key for key in keys.values()), keys
+    assert len(set(keys.values())) == len(_CJK_NOTES), keys
+
+
+def test_ascii_grouping_keys_are_unchanged():
+    """The non-Latin fallback must not disturb plural/hyphen/spacing merging."""
+    from kissaten.ai.tasting_note_normalization import tasting_note_key
+
+    assert tasting_note_key("Raisins") == tasting_note_key("Raisin") == "raisin"
+    assert tasting_note_key("Black-Raspberry") == tasting_note_key("Black Raspberry")
+    assert tasting_note_key("") == ""
+    assert tasting_note_key("   ") == ""
+
+
+def test_generated_aliases_do_not_rewrite_non_latin_notes():
+    """Regression: jasmine/tea-finish/bright-acidity were rewritten to 白桃."""
+    import json
+    from pathlib import Path
+
+    from kissaten.ai.tasting_note_normalization import build_tasting_note_aliases
+
+    repo_root = Path(__file__).resolve().parents[1]
+    csv_path = repo_root / "src/kissaten/database/tasting_notes_categorized.csv"
+    asset_path = repo_root / "src/kissaten/database/tasting_note_aliases.json"
+
+    built = build_tasting_note_aliases(csv_path)["aliases"]
+    for note in _CJK_NOTES:
+        assert note not in built, f"{note} is still rewritten to {built[note]}"
+
+    # The checked-in asset must match what the generator produces.
+    checked_in = json.loads(asset_path.read_text(encoding="utf-8"))["aliases"]
+    assert checked_in == built

@@ -1,0 +1,2982 @@
+{
+ "products": [
+  {
+   "id": 15418560479341,
+   "title": "Mexico Finca Pocitos Cup of Excellence #2  Washed Geisha",
+   "handle": "costa-rica-volcan-azul-geisha-red-honey",
+   "body_html": "",
+   "published_at": "2026-11-27T03:40:19-05:00",
+   "created_at": "2026-10-31T11:21:11-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 67917461356653,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "240.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 15418560479341,
+     "created_at": "2026-10-31T11:21:11-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67917461389421,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "480.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 5,
+     "product_id": 15418560479341,
+     "created_at": "2026-10-31T11:21:11-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67917461422189,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "0.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 6,
+     "product_id": 15418560479341,
+     "created_at": "2026-10-31T11:21:11-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 40695207755885,
+     "created_at": "2026-11-27T03:39:19-05:00",
+     "position": 1,
+     "updated_at": "2026-11-27T03:39:20-05:00",
+     "product_id": 15418560479341,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Mexico_Geisha_COE_2-01.jpg?v=1795768760",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 40695207624813,
+     "created_at": "2026-11-27T03:39:19-05:00",
+     "position": 2,
+     "updated_at": "2026-11-27T03:39:20-05:00",
+     "product_id": 15418560479341,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Mexico_Geisha_COE_2-02.jpg?v=1795768760",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15502529036397,
+   "title": "Ecuador  Zamora Chinchipe La Reserva Sidra Washed",
+   "handle": "ecuador-zamora-chinchipe-la-reserva-sidra-washed",
+   "body_html": "",
+   "published_at": "2026-11-20T07:49:53-05:00",
+   "created_at": "2026-11-20T07:49:53-05:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 68193868906605,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "160.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15502529036397,
+     "created_at": "2026-11-20T07:49:54-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 68193868939373,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "300.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15502529036397,
+     "created_at": "2026-11-20T07:49:54-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 68193868972141,
+     "title": "500g",
+     "option1": "500g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "360.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 15502529036397,
+     "created_at": "2026-11-20T07:49:54-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 40569373786221,
+     "created_at": "2026-11-20T07:48:32-05:00",
+     "position": 1,
+     "updated_at": "2026-11-20T07:48:33-05:00",
+     "product_id": 15502529036397,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/EcuadorLAreserve-01.jpg?v=1795178913",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 40569373818989,
+     "created_at": "2026-11-20T07:48:32-05:00",
+     "position": 2,
+     "updated_at": "2026-11-20T07:48:33-05:00",
+     "product_id": 15502529036397,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/EcuadorLAreserve-02.jpg?v=1795178913",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g",
+      "500g"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15502524907629,
+   "title": "Ecuador  Zamora Chinchipe La Reserva Geisha Washed",
+   "handle": "ecuador-zamora-chinchipe-la-reserva-geisha-washed",
+   "body_html": "",
+   "published_at": "2026-11-20T07:48:15-05:00",
+   "created_at": "2026-11-20T07:48:15-05:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 68193861369965,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "160.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15502524907629,
+     "created_at": "2026-11-20T07:48:15-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 68193861402733,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "300.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15502524907629,
+     "created_at": "2026-11-20T07:48:15-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 68193861435501,
+     "title": "500g",
+     "option1": "500g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "360.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 15502524907629,
+     "created_at": "2026-11-20T07:48:15-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 40569373786221,
+     "created_at": "2026-11-20T07:48:32-05:00",
+     "position": 1,
+     "updated_at": "2026-11-20T07:48:33-05:00",
+     "product_id": 15502524907629,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/EcuadorLAreserve-01.jpg?v=1795178913",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 40569373851757,
+     "created_at": "2026-11-20T07:48:32-05:00",
+     "position": 2,
+     "updated_at": "2026-11-20T07:48:33-05:00",
+     "product_id": 15502524907629,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/EcuadorLAreserve-03.jpg?v=1795178913",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g",
+      "500g"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8248744116333,
+   "title": "Ethiopia Guji Uraga TabeHaro Wachu 74110 74112 Dega Waliso Kurumi Washed",
+   "handle": "ethiopia-sidama-arbegona-74158-natural-副本",
+   "body_html": "",
+   "published_at": "2026-11-18T06:53:54-05:00",
+   "created_at": "2026-09-07T06:43:05-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 45793460191341,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "85.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8248744116333,
+     "created_at": "2026-09-07T06:43:05-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45793460224109,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "160.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8248744116333,
+     "created_at": "2026-09-07T06:43:05-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45793460256877,
+     "title": "500g",
+     "option1": "500g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "360.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8248744116333,
+     "created_at": "2026-09-07T06:43:05-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 40497991516269,
+     "created_at": "2026-11-18T06:53:39-05:00",
+     "position": 1,
+     "updated_at": "2026-11-18T06:53:40-05:00",
+     "product_id": 8248744116333,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Ethiopia_Tabe_haro_wachu_-01.jpg?v=1795002820",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 40497991483501,
+     "created_at": "2026-11-18T06:53:39-05:00",
+     "position": 2,
+     "updated_at": "2026-11-18T06:53:40-05:00",
+     "product_id": 8248744116333,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Ethiopia_Tabe_haro_wachu_-02.jpg?v=1795002820",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g",
+      "500g"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15455059083373,
+   "title": "Colombia Valle del Cauca Las Margaritas  Café Granja La Esperanza Sudan Rume Washed",
+   "handle": "colombia-valle-del-cauca-las-margaritas-cafe-granja-la-esperanza-sudan-rume-washed",
+   "body_html": "",
+   "published_at": "2026-11-16T08:57:58-05:00",
+   "created_at": "2026-11-16T08:56:55-05:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 68108419694701,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "210.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15455059083373,
+     "created_at": "2026-11-16T08:56:55-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 68108419727469,
+     "title": "200",
+     "option1": "200",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "180.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15455059083373,
+     "created_at": "2026-11-16T08:56:55-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 40451082453101,
+     "created_at": "2026-11-16T08:56:15-05:00",
+     "position": 1,
+     "updated_at": "2026-11-16T08:56:16-05:00",
+     "product_id": 15455059083373,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Caturra-06.jpg?v=1794837376",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 40451082354797,
+     "created_at": "2026-11-16T08:56:15-05:00",
+     "position": 2,
+     "updated_at": "2026-11-16T08:56:16-05:00",
+     "product_id": 15455059083373,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Caturra-04.jpg?v=1794837376",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15418559660141,
+   "title": "Costa Rica Volcán Azul SL28 Natural",
+   "handle": "costa-rica-volcan-azul-sl28-natural",
+   "body_html": "",
+   "published_at": "2026-10-31T11:20:50-04:00",
+   "created_at": "2026-10-31T11:20:07-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 67917459488877,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "105.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 15418559660141,
+     "created_at": "2026-10-31T11:20:07-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67917459521645,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "210.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 5,
+     "product_id": 15418559660141,
+     "created_at": "2026-10-31T11:20:07-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67917459554413,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "780.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 6,
+     "product_id": 15418559660141,
+     "created_at": "2026-10-31T11:20:07-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 40151069393005,
+     "created_at": "2026-10-31T11:20:26-04:00",
+     "position": 1,
+     "updated_at": "2026-10-31T11:20:27-04:00",
+     "product_id": 15418559660141,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Costa_Rica_-07.jpg?v=1793460027",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 40151069261933,
+     "created_at": "2026-10-31T11:20:25-04:00",
+     "position": 2,
+     "updated_at": "2026-10-31T11:20:27-04:00",
+     "product_id": 15418559660141,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Costa_Rica_558ac139-d234-4653-bfd7-a1a6fb4af1ca.jpg?v=1793460027",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15368011415661,
+   "title": "El Salvador Santa Ana Finca Los Belltos Bernardina Natural",
+   "handle": "el-salvador-santa-ana-finca-los-belltos-bernardina-natural",
+   "body_html": "",
+   "published_at": "2026-10-05T11:53:08-04:00",
+   "created_at": "2026-10-05T11:52:22-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 67633443700845,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "160.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15368011415661,
+     "created_at": "2026-10-05T11:52:22-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67633443733613,
+     "title": "200",
+     "option1": "200",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "280.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15368011415661,
+     "created_at": "2026-10-05T11:52:22-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39770508329069,
+     "created_at": "2026-10-05T11:52:34-04:00",
+     "position": 1,
+     "updated_at": "2026-10-05T11:52:36-04:00",
+     "product_id": 15368011415661,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/ElsalvadorFincalosbelltosbernadinanatural-01.jpg?v=1791215556",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39770508361837,
+     "created_at": "2026-10-05T11:52:34-04:00",
+     "position": 2,
+     "updated_at": "2026-10-05T11:52:36-04:00",
+     "product_id": 15368011415661,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/ElsalvadorFincalosbelltosbernadinanatural-02.jpg?v=1791215556",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15367985823853,
+   "title": "Yunnan Baoshan Zuo’s Manor Geisha  Anaerobic Washed +Dark Room Dry",
+   "handle": "yunnan-baoshan-zuo-s-manor-geisha-anaerobic-washed-dark-room-dry",
+   "body_html": "",
+   "published_at": "2026-10-05T11:18:34-04:00",
+   "created_at": "2026-10-05T11:17:53-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 67633268097133,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "180.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15367985823853,
+     "created_at": "2026-10-05T11:17:53-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67633268129901,
+     "title": "200",
+     "option1": "200",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "280.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15367985823853,
+     "created_at": "2026-10-05T11:17:53-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39770160824429,
+     "created_at": "2026-10-05T11:18:09-04:00",
+     "position": 1,
+     "updated_at": "2026-10-05T11:18:11-04:00",
+     "product_id": 15367985823853,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Yunnanzuo_sgeishadrdwashed-01.jpg?v=1791213491",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39786784030829,
+     "created_at": "2026-10-06T10:23:10-04:00",
+     "position": 2,
+     "updated_at": "2026-10-06T10:23:12-04:00",
+     "product_id": 15367985823853,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Yunnan_zuo_s_geisha_drd_washed_-02.jpg?v=1791296592",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15366444777581,
+   "title": "Honduras Danli, El Paraiso El Laurel Parainema Washed",
+   "handle": "honduras-danli-el-paraiso-el-laurel-parainema-washed",
+   "body_html": "",
+   "published_at": "2026-10-04T11:10:54-04:00",
+   "created_at": "2026-10-04T11:10:26-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 67628722454637,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "90.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15366444777581,
+     "created_at": "2026-10-04T11:10:27-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67628722487405,
+     "title": "200",
+     "option1": "200",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "180.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15366444777581,
+     "created_at": "2026-10-04T11:10:27-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39761266475117,
+     "created_at": "2026-10-04T11:10:36-04:00",
+     "position": 1,
+     "updated_at": "2026-10-04T11:10:38-04:00",
+     "product_id": 15366444777581,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasEllaurelparainemawashed-01_5b6e93c8-ece8-4260-bed0-53a0714c17db.jpg?v=1791126638",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39761266507885,
+     "created_at": "2026-10-04T11:10:36-04:00",
+     "position": 2,
+     "updated_at": "2026-10-04T11:10:38-04:00",
+     "product_id": 15366444777581,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasEllaurelparainemawashed-02_d4add681-b8dc-4bc9-970a-08a0e3344299.jpg?v=1791126638",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15366444646509,
+   "title": "Honduras AldeaPacheco,LaPaz La casa  Geisha Honey",
+   "handle": "honduras-aldeapacheco-lapaz-la-casa-geisha-honey",
+   "body_html": "",
+   "published_at": "2026-10-04T11:09:09-04:00",
+   "created_at": "2026-10-04T11:09:09-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 67628722192493,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "140.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15366444646509,
+     "created_at": "2026-10-04T11:09:09-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67628722225261,
+     "title": "200",
+     "option1": "200",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "280.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15366444646509,
+     "created_at": "2026-10-04T11:09:09-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39767742808173,
+     "created_at": "2026-10-05T04:35:15-04:00",
+     "position": 1,
+     "updated_at": "2026-10-05T04:35:17-04:00",
+     "product_id": 15366444646509,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasLacasageishahoney-01_28153c4c-a55d-470b-b209-3bc9f3bfa9b6.jpg?v=1791189317",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39767742840941,
+     "created_at": "2026-10-05T04:35:15-04:00",
+     "position": 2,
+     "updated_at": "2026-10-05T04:35:17-04:00",
+     "product_id": 15366444646509,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasLacasageishahoney-02_9c39aaa5-6c22-4ac0-a289-83cf1e8c2652.jpg?v=1791189317",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15366443860077,
+   "title": "Honduras Cantaranas, Fco Morazan La Pijuda Geisha Washed",
+   "handle": "honduras-cantaranas-fco-morazan-la-pijuda-geisha-washed",
+   "body_html": "",
+   "published_at": "2026-10-04T11:07:23-04:00",
+   "created_at": "2026-10-04T11:04:35-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 67628719964269,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "140.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15366443860077,
+     "created_at": "2026-10-04T11:04:35-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 67628720619629,
+     "title": "200",
+     "option1": "200",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "280.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15366443860077,
+     "created_at": "2026-10-04T11:06:46-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39761248911469,
+     "created_at": "2026-10-04T11:05:11-04:00",
+     "position": 1,
+     "updated_at": "2026-10-04T11:05:12-04:00",
+     "product_id": 15366443860077,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasLaPijudageishawashed-01.jpg?v=1791126312",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39761248944237,
+     "created_at": "2026-10-04T11:05:11-04:00",
+     "position": 2,
+     "updated_at": "2026-10-04T11:05:13-04:00",
+     "product_id": 15366443860077,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasLaPijudageishawashed-02.jpg?v=1791126313",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15363789291629,
+   "title": "Moon way cup (Pre-Order Mid October ready)",
+   "handle": "moon-way-cup-pre-order-mid-october-ready",
+   "body_html": "<p>IF COFFEE TASTE GOOD ,IT JUST  TASTES GOOD</p>\n<p><span>\"This is a glazed ceramic handcrafted item that requires time to produce; each piece may vary slightly in color.\"</span></p>",
+   "published_at": "2026-10-01T09:46:13-04:00",
+   "created_at": "2026-10-01T09:46:12-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 67612994273389,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "160.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15363789291629,
+     "created_at": "2026-10-01T09:46:12-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39735485366381,
+     "created_at": "2026-10-01T09:34:32-04:00",
+     "position": 1,
+     "updated_at": "2026-10-01T09:34:34-04:00",
+     "product_id": 15363789291629,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/IMG_9387.heic?v=1790861674",
+     "width": 3024,
+     "height": 4032
+    },
+    {
+     "id": 39735485399149,
+     "created_at": "2026-10-01T09:34:32-04:00",
+     "position": 2,
+     "updated_at": "2026-10-01T09:34:33-04:00",
+     "product_id": 15363789291629,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/IMG_9389.jpg?v=1790861673",
+     "width": 1080,
+     "height": 1920
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15363783884909,
+   "title": "Moon way 2 tone bag",
+   "handle": "moon-way-2-tone-bag",
+   "body_html": "<p><span>Water-resistant material</span></p>\n<p><span>Two-tone</span></p>\n<p>My color</p>",
+   "published_at": "2026-10-01T09:32:37-04:00",
+   "created_at": "2026-10-01T09:32:35-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 67612955574381,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "128.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15363783884909,
+     "created_at": "2026-10-01T09:32:36-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39735472881773,
+     "created_at": "2026-10-01T09:30:16-04:00",
+     "position": 1,
+     "updated_at": "2026-10-01T09:30:18-04:00",
+     "product_id": 15363783884909,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/1789977014000_R0000085.jpg?v=1790861418",
+     "width": 3055,
+     "height": 4583
+    },
+    {
+     "id": 39735472914541,
+     "created_at": "2026-10-01T09:30:16-04:00",
+     "position": 2,
+     "updated_at": "2026-10-01T09:30:18-04:00",
+     "product_id": 15363783884909,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/1789977150000_R0000095.jpg?v=1790861418",
+     "width": 3020,
+     "height": 4530
+    },
+    {
+     "id": 39735472947309,
+     "created_at": "2026-10-01T09:30:16-04:00",
+     "position": 3,
+     "updated_at": "2026-10-01T09:30:18-04:00",
+     "product_id": 15363783884909,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/1789977175000_R0000097.jpg?v=1790861418",
+     "width": 2920,
+     "height": 4546
+    },
+    {
+     "id": 39735472980077,
+     "created_at": "2026-10-01T09:30:16-04:00",
+     "position": 4,
+     "updated_at": "2026-10-01T09:30:18-04:00",
+     "product_id": 15363783884909,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/1789977482000_R0000114.jpg?v=1790861418",
+     "width": 3296,
+     "height": 4944
+    },
+    {
+     "id": 39735473012845,
+     "created_at": "2026-10-01T09:30:16-04:00",
+     "position": 5,
+     "updated_at": "2026-10-01T09:30:18-04:00",
+     "product_id": 15363783884909,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/1789977632000_R0000126.jpg?v=1790861418",
+     "width": 4944,
+     "height": 3296
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10307581804653,
+   "title": "El Savador Santa Ana Finca La Providencia Sudan Rume Washed",
+   "handle": "el-savador-santa-ana-finca-la-providencia-sudan-rume-washed",
+   "body_html": "<p><img><img></p>",
+   "published_at": "2026-09-24T12:26:21-04:00",
+   "created_at": "2026-09-24T12:24:21-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 50507186929773,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "110.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 10307581804653,
+     "created_at": "2026-09-24T12:24:22-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 50507186962541,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "220.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 10307581804653,
+     "created_at": "2026-09-24T12:24:22-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 50507186995309,
+     "title": "500g",
+     "option1": "500g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "440.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 10307581804653,
+     "created_at": "2026-09-24T12:24:22-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 50507187028077,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "750.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 10307581804653,
+     "created_at": "2026-09-24T12:24:22-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39649841086573,
+     "created_at": "2026-09-24T12:24:44-04:00",
+     "position": 1,
+     "updated_at": "2026-09-24T12:24:46-04:00",
+     "product_id": 10307581804653,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/ElsavadorSudanRumeWashed-01.jpg?v=1790267086",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39649841119341,
+     "created_at": "2026-09-24T12:24:44-04:00",
+     "position": 2,
+     "updated_at": "2026-09-24T12:24:46-04:00",
+     "product_id": 10307581804653,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/ElsavadorSudanRumeWashed-02.jpg?v=1790267086",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g",
+      "500g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8277695463533,
+   "title": "Moonlight  Orchard",
+   "handle": "moonlight-orchard",
+   "body_html": "<p><meta charset=\"UTF-8\"><span>I think is complex..</span><br><span>屎忽鬼話做就做行動力滿分作品- Moonlit Orchard</span><br><span>Kenya親善大使通常鍾意kenya非常吸引的酸度，但係唔係下下都可以有好結果，所以。。我搵左bottle好朋友 epoch～一個鍾意用咖啡作為一個素材去組合唔同酒作品的好朋友，用我嘅idea同咖啡去組合呢個我想要嘅酒</span><br><br><span>1）我想保留到kenya本身存在的加侖子同黑莓類型的特色，所以我做左冷泡咖啡，保持住濃度。</span><b",
+   "published_at": "2026-09-20T10:59:21-04:00",
+   "created_at": "2026-09-20T10:59:20-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 45904285040749,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "95.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8277695463533,
+     "created_at": "2026-09-20T10:59:20-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39602593988717,
+     "created_at": "2026-09-20T10:58:13-04:00",
+     "position": 1,
+     "updated_at": "2026-09-20T10:58:14-04:00",
+     "product_id": 8277695463533,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/R0002150.jpg?v=1789916294",
+     "width": 1600,
+     "height": 1067
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8277691400301,
+   "title": "Yunnan Menglian Kagu Station Catimor Washed",
+   "handle": "ethiopia-yirgachefffe-gotiti-74110-washed-副本-1",
+   "body_html": "<p><img><img></p>",
+   "published_at": "2026-09-20T10:56:08-04:00",
+   "created_at": "2026-09-20T10:53:36-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 45904191193197,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "85.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8277691400301,
+     "created_at": "2026-09-20T10:53:36-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45904191225965,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "165.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8277691400301,
+     "created_at": "2026-09-20T10:53:36-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45904191258733,
+     "title": "500g",
+     "option1": "500g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "320.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8277691400301,
+     "created_at": "2026-09-20T10:53:36-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45904234840173,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "450.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 8277691400301,
+     "created_at": "2026-09-20T10:56:00-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39602567741549,
+     "created_at": "2026-09-20T10:54:58-04:00",
+     "position": 1,
+     "updated_at": "2026-09-20T10:54:59-04:00",
+     "product_id": 8277691400301,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Yunnan_catimor_washed_-01.jpg?v=1789916099",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39602567774317,
+     "created_at": "2026-09-20T10:54:58-04:00",
+     "position": 2,
+     "updated_at": "2026-09-20T10:54:59-04:00",
+     "product_id": 8277691400301,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Yunnan_catimor_washed_-02.jpg?v=1789916099",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g",
+      "500g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8263244120173,
+   "title": "Honduras Intibucá  El pimporro 2026 COE #1  Geisha Washed",
+   "handle": "ethiopia-yirgachefffe-gotiti-74110-washed-副本",
+   "body_html": "",
+   "published_at": "2026-09-15T00:47:16-04:00",
+   "created_at": "2026-09-14T00:48:47-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 45840675537005,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "420.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8263244120173,
+     "created_at": "2026-09-14T00:48:47-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39502502264941,
+     "created_at": "2026-09-14T01:15:07-04:00",
+     "position": 1,
+     "updated_at": "2026-09-14T01:15:10-04:00",
+     "product_id": 8263244120173,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasCOE1GEISHAWASEHD-01.jpg?v=1789362910",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39502502297709,
+     "created_at": "2026-09-14T01:15:07-04:00",
+     "position": 2,
+     "updated_at": "2026-09-14T01:15:10-04:00",
+     "product_id": 8263244120173,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/HondurasCOE1GEISHAWASEHD-02.jpg?v=1789362910",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8204876054637,
+   "title": "COE1 Nicaragua El Cambalache Geisha washed",
+   "handle": "ecuador-zamora-chinchipe-la-reserve-sidra-natural",
+   "body_html": "",
+   "published_at": "2026-09-13T02:50:00-04:00",
+   "created_at": "2026-08-12T09:27:09-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 45610633461869,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "300.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8204876054637,
+     "created_at": "2026-08-12T09:27:09-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45610633494637,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "600.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8204876054637,
+     "created_at": "2026-08-12T09:27:09-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39488759005293,
+     "created_at": "2026-09-12T09:19:11-04:00",
+     "position": 1,
+     "updated_at": "2026-09-12T09:19:13-04:00",
+     "product_id": 8204876054637,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/DE58D9E7-E873-4DDF-A2B0-990AB6008907.jpg?v=1789219153",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39488758972525,
+     "created_at": "2026-09-12T09:19:11-04:00",
+     "position": 2,
+     "updated_at": "2026-09-12T09:19:13-04:00",
+     "product_id": 8204876054637,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/6AC78D57-3648-4290-A224-808B6CB243F0.jpg?v=1789219153",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "重量",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7785602613357,
+   "title": "Guatemala Huehuetenango El Injerto Auction #12 Yellow Pacamara Washed",
+   "handle": "guatemala-huehuetenango-el-injerto-auction-12-yellow-pacamara-washed",
+   "body_html": "<p>非常搶口，大家讀一次：來自Guatemala的Pacamara (yellow)</p>\n<p>直上最好批次，來自大家都知道的El injerto Acution，如果講Guatemala有咩甘特別，8年前會話有帶有大地味道的風土，3年前知道原來有anacafe 14,El injerto auction，今年就知道了，有Yellow pacamara，簡單d其實就係講緊熟果顏色係黃色，就係由Pacas同Maragogipe合成，Pacas就係El savador pacas family發現，而Maragogipe就係Typica變種，1870年在巴西巴伊亞州Maragogipe鎮發現",
+   "published_at": "2026-09-09T10:00:25-04:00",
+   "created_at": "2025-08-24T11:36:30-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 43209371025517,
+     "title": "200g whole bean",
+     "option1": "200g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": false,
+     "price": "420.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7785602613357,
+     "created_at": "2025-08-24T11:36:30-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 43209371058285,
+     "title": "100g whole bean",
+     "option1": "100g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": false,
+     "price": "220.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 7785602613357,
+     "created_at": "2025-08-24T11:36:30-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 43209371091053,
+     "title": "10 pack drip bag (10g each)",
+     "option1": "10 pack drip bag (10g each)",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": false,
+     "price": "240.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 7785602613357,
+     "created_at": "2025-08-24T11:36:30-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 43209371123821,
+     "title": "1kg whole bean",
+     "option1": "1kg whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": false,
+     "price": "1600.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 7785602613357,
+     "created_at": "2025-08-24T11:36:30-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39449836355693,
+     "created_at": "2026-09-09T09:59:03-04:00",
+     "position": 1,
+     "updated_at": "2026-09-09T09:59:05-04:00",
+     "product_id": 7785602613357,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Guatamala_El_injerto_Pacamara_-01.jpg?v=1788962345",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39449836388461,
+     "created_at": "2026-09-09T09:59:03-04:00",
+     "position": 2,
+     "updated_at": "2026-09-09T09:59:05-04:00",
+     "product_id": 7785602613357,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Guatamala_El_injerto_Pacamara_-02.jpg?v=1788962345",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g whole bean",
+      "100g whole bean",
+      "10 pack drip bag (10g each)",
+      "1kg whole bean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7964728918125,
+   "title": "Ethiopia Sidama Alo Village Pearl Washed 74158",
+   "handle": "peru-amazon-deaprtment-miraflores-cold-washed-geisha",
+   "body_html": "",
+   "published_at": "2026-09-07T06:39:36-04:00",
+   "created_at": "2026-02-01T08:37:33-05:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Colombia"
+   ],
+   "variants": [
+    {
+     "id": 43942455672941,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "200.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7964728918125,
+     "created_at": "2026-02-01T08:37:33-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45594892009581,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "400.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 7964728918125,
+     "created_at": "2026-08-10T08:53:35-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39394815082605,
+     "created_at": "2026-09-07T06:38:20-04:00",
+     "position": 1,
+     "updated_at": "2026-09-07T06:38:22-04:00",
+     "product_id": 7964728918125,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Ethiopia_Alo_pearl_washed_and_gotiti_-01_c3de7d4b-1893-4b7d-b02f-e8ba7e262bcc.jpg?v=1788777502",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39394815115373,
+     "created_at": "2026-09-07T06:38:20-04:00",
+     "position": 2,
+     "updated_at": "2026-09-07T06:38:22-04:00",
+     "product_id": 7964728918125,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Ethiopia_Alo_pearl_washed_and_gotiti_-02_68f3531c-801a-4c73-a230-25ad2f35b324.jpg?v=1788777502",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "100g",
+      "200g"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8240813768813,
+   "title": "Uganda Bulambuli District,  Mount Elgon-Mugisi Factory SL14 SL28 Anaerobic Natural",
+   "handle": "uganda-bulambuli-district-mount-elgon-mugisi-factory-sl14-sl28-anaerobic-natural",
+   "body_html": "",
+   "published_at": "2026-09-03T12:07:59-04:00",
+   "created_at": "2026-09-01T05:30:31-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Colombia"
+   ],
+   "variants": [
+    {
+     "id": 45755168161901,
+     "title": "200g whole bean",
+     "option1": "200g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "160.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8240813768813,
+     "created_at": "2026-09-01T05:30:31-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45755168194669,
+     "title": "100g whole bean",
+     "option1": "100g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "85.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8240813768813,
+     "created_at": "2026-09-01T05:30:31-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45755168227437,
+     "title": "10 pack drip bag (10g each)",
+     "option1": "10 pack drip bag (10g each)",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "160.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8240813768813,
+     "created_at": "2026-09-01T05:30:31-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45755168260205,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "650.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 8240813768813,
+     "created_at": "2026-09-01T05:30:31-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39317613052013,
+     "created_at": "2026-09-01T05:32:27-04:00",
+     "position": 1,
+     "updated_at": "2026-09-01T05:32:29-04:00",
+     "product_id": 8240813768813,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Uganda_SL14_SL28-01.png?v=1788255149",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39317613019245,
+     "created_at": "2026-09-01T05:32:27-04:00",
+     "position": 2,
+     "updated_at": "2026-09-01T05:32:29-04:00",
+     "product_id": 8240813768813,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Uganda_SL14_SL28-02.png?v=1788255149",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g whole bean",
+      "100g whole bean",
+      "10 pack drip bag (10g each)",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8233589801069,
+   "title": "Brazil Minas Cerrado San Coffee Blend Natural (Filter and Espresso)",
+   "handle": "brazil-minas-cerrado-san-coffee-blend-natural-filter-and-espresso",
+   "body_html": "",
+   "published_at": "2026-08-26T11:30:48-04:00",
+   "created_at": "2026-08-26T11:21:10-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Brazil"
+   ],
+   "variants": [
+    {
+     "id": 45704579842157,
+     "title": "500g  Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate)",
+     "option1": "500g  Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate)",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "240.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:21:10-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704579874925,
+     "title": "1kg  Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate))",
+     "option1": "1kg  Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate))",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "380.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:21:10-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704579907693,
+     "title": "1kg Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+     "option1": "1kg Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "380.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:21:10-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704579940461,
+     "title": "500g Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+     "option1": "500g Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "240.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:21:10-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704579973229,
+     "title": "200g Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+     "option1": "200g Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "150.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 5,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:21:10-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704580005997,
+     "title": "200g Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate)",
+     "option1": "200g Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate)",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": false,
+     "price": "150.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 6,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:21:10-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704591114349,
+     "title": "1kg Medium light roast(Hazelnut ,Chocolate,Brown Sugar,Smooth body)",
+     "option1": "1kg Medium light roast(Hazelnut ,Chocolate,Brown Sugar,Smooth body)",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "380.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 7,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:26:24-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704599273581,
+     "title": "500g Medium light roast(Hazelnut,Choaolate ,Brown  Sugar,Smooth body）",
+     "option1": "500g Medium light roast(Hazelnut,Choaolate ,Brown  Sugar,Smooth body）",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "240.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 8,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:27:50-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45704599666797,
+     "title": "200g Medium light roast(Hazelnut,Choaolate ,Brown  Sugar,Smooth body）",
+     "option1": "200g Medium light roast(Hazelnut,Choaolate ,Brown  Sugar,Smooth body）",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": false,
+     "price": "150.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 9,
+     "product_id": 8233589801069,
+     "created_at": "2026-08-26T11:28:08-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39260828434541,
+     "created_at": "2026-08-26T11:21:34-04:00",
+     "position": 1,
+     "updated_at": "2026-08-26T11:21:36-04:00",
+     "product_id": 8233589801069,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Moonway-info_card_Brazil_san_natural-01.png?v=1787757696",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39260828500077,
+     "created_at": "2026-08-26T11:21:34-04:00",
+     "position": 2,
+     "updated_at": "2026-08-26T11:21:36-04:00",
+     "product_id": 8233589801069,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Moonway-info_card_Brazil_san_natural-02.png?v=1787757696",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "500g  Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate)",
+      "1kg  Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate))",
+      "1kg Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+      "500g Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+      "200g Medium roast(Brown Sugar,Cacao,Dark Chocolate）",
+      "200g Light Roast (Yellow Fruits,Hazelnut,Milk Chocolate)",
+      "1kg Medium light roast(Hazelnut ,Chocolate,Brown Sugar,Smooth body)",
+      "500g Medium light roast(Hazelnut,Choaolate ,Brown  Sugar,Smooth body）",
+      "200g Medium light roast(Hazelnut,Choaolate ,Brown  Sugar,Smooth body）"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8204887654509,
+   "title": "Ecuador  Zamora Chinchipe La Reserve Sidra Natural",
+   "handle": "ecuador-zamora-chinchipe-la-reserve-sidra-natural-1",
+   "body_html": "",
+   "published_at": "2026-08-12T09:29:33-04:00",
+   "created_at": "2026-08-12T09:29:32-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 45610665050221,
+     "title": "100",
+     "option1": "100",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "130.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8204887654509,
+     "created_at": "2026-08-12T09:29:32-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45610665082989,
+     "title": "200",
+     "option1": "200",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "260.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8204887654509,
+     "created_at": "2026-08-12T09:29:32-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 39079516733549,
+     "created_at": "2026-08-12T12:04:18-04:00",
+     "position": 1,
+     "updated_at": "2026-08-12T12:04:19-04:00",
+     "product_id": 8204887654509,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Ecuador_LA_reserve-01.png?v=1786550659",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 39079516700781,
+     "created_at": "2026-08-12T12:04:17-04:00",
+     "position": 2,
+     "updated_at": "2026-08-12T12:04:19-04:00",
+     "product_id": 8204887654509,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Ecuador_LA_reserve-02.png?v=1786550659",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "重量",
+     "position": 1,
+     "values": [
+      "100",
+      "200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8087386685549,
+   "title": "Panama chiriqui Mi finquita Geisha Natural",
+   "handle": "panama-chiriqui-mi-finquita-geisha-natural-副本",
+   "body_html": "",
+   "published_at": "2026-05-17T11:49:03-04:00",
+   "created_at": "2026-05-17T11:49:03-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Colombia"
+   ],
+   "variants": [
+    {
+     "id": 45211331395693,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "660.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8087386685549,
+     "created_at": "2026-05-17T11:49:03-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45211331428461,
+     "title": "100g",
+     "option1": "100g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "350.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8087386685549,
+     "created_at": "2026-05-17T11:49:03-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45211331461229,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "2500.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8087386685549,
+     "created_at": "2026-05-17T11:49:03-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 45214012145773,
+     "title": "50g",
+     "option1": "50g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": false,
+     "price": "175.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 8087386685549,
+     "created_at": "2026-05-18T22:06:31-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 38270970069101,
+     "created_at": "2026-05-17T11:49:25-04:00",
+     "position": 1,
+     "updated_at": "2026-05-17T11:49:27-04:00",
+     "product_id": 8087386685549,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/BA1812CD-1145-40CF-85DA-580C856CB16B.jpg?v=1779032967",
+     "width": 1280,
+     "height": 1600
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g",
+      "100g",
+      "1kg",
+      "50g"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8064299696237,
+   "title": "1 on 1/ multiplayer  service - Brewing/Cupping （DM For detail)",
+   "handle": "1-on-1-2-service-brewing-cupping",
+   "body_html": "<div><span>Things I wish I knew before drinking coffee</span></div>\n<div><span>The “1-on-1 / multiplayer battle” service is designed for home brewers.</span></div>\n<div><span>If you're a beginner, 2 hours per session to help clarify:</span></div>\n<div><span><br></span></div>\n<div><span>· Questions y",
+   "published_at": "2026-04-23T06:21:35-04:00",
+   "created_at": "2026-04-23T06:18:56-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Colombia"
+   ],
+   "variants": [
+    {
+     "id": 45135245017197,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "0.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8064299696237,
+     "created_at": "2026-04-23T06:18:56-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 38064036020333,
+     "created_at": "2026-04-23T06:11:48-04:00",
+     "position": 1,
+     "updated_at": "2026-04-23T06:11:49-04:00",
+     "product_id": 8064299696237,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/dripping.jpg?v=1776939109",
+     "width": 1200,
+     "height": 1600
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7945022603373,
+   "title": "Drip bag customization(DM for detail)",
+   "handle": "kenya-nyrie-gaikundo-sl28-sl34-ruiru-11-natural",
+   "body_html": "<p>Drip bag customization<br>Big days are happy days — worth celebrating. With coffee and joy, that’s when it’s complete (˶‾᷄ ⁻̫ ‾᷅˵)<br>You can give it to someone, or just give it anyway.</p>\n<p>drip bag 客制：大日子是開心事黎，係值得慶祝嘅事，有咖啡，有埋歡樂，呢件事先係完整(˶‾᷄ ⁻̫ ‾᷅˵)你想送人定係送人都得<br></p>\n<p>MOQ 100~</p>",
+   "published_at": "2026-04-23T06:18:10-04:00",
+   "created_at": "2026-01-05T09:58:15-05:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Colombia"
+   ],
+   "variants": [
+    {
+     "id": 43855173156973,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "0.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7945022603373,
+     "created_at": "2026-01-05T09:58:15-05:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 38064036053101,
+     "created_at": "2026-04-23T06:11:49-04:00",
+     "position": 1,
+     "updated_at": "2026-04-23T06:11:50-04:00",
+     "product_id": 7945022603373,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Drip_bag.jpg?v=1776939110",
+     "width": 1200,
+     "height": 1600
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7653372330093,
+   "title": "Colombia Risaralda Finca Milan",
+   "handle": "colombia-risaralda-finca-milan",
+   "body_html": "<div role=\"button\" class=\"x1qjc9v5 x972fbf x10w94by x1qhh985 x14e42zd x9f619 x78zum5 xdt5ytf x2lah0s xk390pu xdj266r x14z9mp xat24cr x1lziwak xexx8yu xyri2b x18d9i69 x1c1uobl x1n2onr6 xggy1nq x11njtxf\" tabindex=\"0\">\n<div class=\"_a9zm\">\n<div class=\"_a9zn _a9zo\">\n<div class=\"_a9zr\">\n<div class=\"xt0psk",
+   "published_at": "2025-11-20T10:31:37-05:00",
+   "created_at": "2025-05-15T03:10:08-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Colombia"
+   ],
+   "variants": [
+    {
+     "id": 42396137324653,
+     "title": "200g whole bean",
+     "option1": "200g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "150.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7653372330093,
+     "created_at": "2025-05-15T03:10:09-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42396137357421,
+     "title": "100g whole bean",
+     "option1": "100g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "75.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 7653372330093,
+     "created_at": "2025-05-15T03:10:09-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42396137390189,
+     "title": "10 pack drip bag (10g each)",
+     "option1": "10 pack drip bag (10g each)",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "155.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 7653372330093,
+     "created_at": "2025-05-15T03:10:09-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42715520434285,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "700.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 7653372330093,
+     "created_at": "2025-07-29T10:59:05-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 34469265932397,
+     "created_at": "2025-06-06T01:51:29-04:00",
+     "position": 1,
+     "updated_at": "2025-06-06T01:52:07-04:00",
+     "product_id": 7653372330093,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Colombia_Finca_milan__1.jpg?v=1749189127",
+     "width": 4500,
+     "height": 4500
+    },
+    {
+     "id": 34469265965165,
+     "created_at": "2025-06-06T01:51:29-04:00",
+     "position": 2,
+     "updated_at": "2025-06-06T01:52:07-04:00",
+     "product_id": 7653372330093,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Colombia_Finca_milan-02.jpg?v=1749189127",
+     "width": 4500,
+     "height": 4500
+    },
+    {
+     "id": 34864775692397,
+     "created_at": "2025-07-29T11:00:19-04:00",
+     "position": 3,
+     "updated_at": "2025-07-29T11:27:20-04:00",
+     "product_id": 7653372330093,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Colombia_Finca_milan-04.jpg?v=1753802840",
+     "width": 4500,
+     "height": 4500
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g whole bean",
+      "100g whole bean",
+      "10 pack drip bag (10g each)",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7653373280365,
+   "title": "Ethiopia Sidama Alo Bona Natural Espresso",
+   "handle": "ethiopia-sidama-alo-mewa-natural-espresso",
+   "body_html": "<div class=\"Message_messageTextContainer__w64Sc\">\n<div class=\"Message_selectableText__SQ8WH\">\n<div class=\"Markdown_markdownContainer__Tz3HQ\">\n<div class=\"Prose_prose__7AjXb Prose_presets_prose__H9VRM Prose_presets_theme-hi-contrast__LQyM9\">\n<p>The new season's Ethiopian green beans have finally arri",
+   "published_at": "2025-11-17T10:36:15-05:00",
+   "created_at": "2025-05-15T03:19:13-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 42396143648877,
+     "title": "200g whole bean",
+     "option1": "200g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "150.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7653373280365,
+     "created_at": "2025-05-15T03:19:14-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42396143681645,
+     "title": "100g whole bean",
+     "option1": "100g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "75.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 7653373280365,
+     "created_at": "2025-05-15T03:19:14-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42396143714413,
+     "title": "10 pack drip bag (10g each)",
+     "option1": "10 pack drip bag (10g each)",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "150.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 7653373280365,
+     "created_at": "2025-05-15T03:19:14-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42589398040685,
+     "title": "1kg whole bean",
+     "option1": "1kg whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": false,
+     "featured_image": null,
+     "available": true,
+     "price": "420.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 7653373280365,
+     "created_at": "2025-06-10T01:23:13-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 36909921566829,
+     "created_at": "2025-12-18T04:54:20-05:00",
+     "position": 1,
+     "updated_at": "2025-12-18T04:54:22-05:00",
+     "product_id": 7653373280365,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Moonway-_Ethiopia_bona_natural-01.jpg?v=1766051662",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 36909921534061,
+     "created_at": "2025-12-18T04:54:20-05:00",
+     "position": 2,
+     "updated_at": "2025-12-18T04:54:21-05:00",
+     "product_id": 7653373280365,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Moonway-_Ethiopia_bona_natural-02.jpg?v=1766051661",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g whole bean",
+      "100g whole bean",
+      "10 pack drip bag (10g each)",
+      "1kg whole bean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7696733765741,
+   "title": "Kenya - Ndaroini Factory AB",
+   "handle": "kenya-kiambu-gititu-factory-aa",
+   "body_html": "<p><span>Nyrie嗰種最代表Kenya口感好，黑加侖子風味嘅，或者Kirinyaga 最有花香代表嘅地區，我地賣過Muranga，Kirinyaga,Nyrie,Embu,Kiambu</span><br><br><span>對比以上咁多個地區，我諗：</span><br><span>都因為有低比例Ruiru 11係入邊(Catimor*K7*S28*SL34雜交，頭兩個抗病性比較高，混合比例都比較多)所以有令到酸度稍微降低，風味強度無SL28&amp;SL34咁強，但同時間層次感有稍微增強，因為初次炒容易令到有多數抗病品種我唔鍾意嘅木味，(Catimor係Catirra*Timor",
+   "published_at": "2025-08-24T10:26:10-04:00",
+   "created_at": "2025-07-29T11:11:46-04:00",
+   "updated_at": "2026-12-09T14:42:29-05:00",
+   "vendor": "Moonway Coffee",
+   "product_type": "",
+   "tags": [
+    "Ethiopia"
+   ],
+   "variants": [
+    {
+     "id": 42715588657261,
+     "title": "200g whole bean",
+     "option1": "200g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "145.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 7696733765741,
+     "created_at": "2025-07-29T11:11:46-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42715588690029,
+     "title": "100g whole bean",
+     "option1": "100g whole bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "75.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 7696733765741,
+     "created_at": "2025-07-29T11:11:46-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42715588722797,
+     "title": "10 pack drip bag (10g each)",
+     "option1": "10 pack drip bag (10g each)",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "145.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 7696733765741,
+     "created_at": "2025-07-29T11:11:46-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    },
+    {
+     "id": 42715588755565,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "510.00",
+     "grams": 0,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 7696733765741,
+     "created_at": "2025-07-29T11:11:46-04:00",
+     "updated_at": "2026-12-09T14:42:29-05:00"
+    }
+   ],
+   "images": [
+    {
+     "id": 36658661851245,
+     "created_at": "2025-11-20T01:54:29-05:00",
+     "position": 1,
+     "updated_at": "2025-11-20T01:54:31-05:00",
+     "product_id": 7696733765741,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Moonway-info_card_Kenya_Ndaroini_Factory-01.jpg?v=1763621671",
+     "width": 945,
+     "height": 1311
+    },
+    {
+     "id": 36658661884013,
+     "created_at": "2025-11-20T01:54:30-05:00",
+     "position": 2,
+     "updated_at": "2025-11-20T01:54:31-05:00",
+     "product_id": 7696733765741,
+     "variant_ids": [],
+     "src": "https://cdn.shopify.com/s/files/1/0630/1705/8413/files/Moonway-info_card_Kenya_Ndaroini_Factory-02.jpg?v=1763621671",
+     "width": 945,
+     "height": 1311
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g whole bean",
+      "100g whole bean",
+      "10 pack drip bag (10g each)",
+      "1kg"
+     ]
+    }
+   ]
+  }
+ ]
+}

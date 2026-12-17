@@ -16,6 +16,18 @@ def _products():
     return json.loads((FIXTURES / "gwo_coffee_products.json").read_text())["products"]
 
 
+def _placeholder_product():
+    """The 0.00 EUR L100 -> P3000 announcement product seen during store closure."""
+    return {
+        "title": "Big roaster drops loading...",
+        "handle": "p3000-drops-loading",
+        "tags": [],
+        "product_type": "",
+        "body_html": "<p>Announcement page</p>",
+        "variants": [{"available": True, "price": "0.00"}],
+    }
+
+
 def _make_scraper() -> GwoCoffeeScraper:
     # api_key is only stored on the extractor; no network is touched here.
     return GwoCoffeeScraper(api_key="test-api-key")
@@ -58,11 +70,16 @@ async def test_extracts_coffee_products_with_canonical_urls(monkeypatch):
 
 async def test_transition_placeholder_is_excluded(monkeypatch):
     scraper = _make_scraper()
-    _patch_fetch(monkeypatch, scraper)
+
+    async def fetch_with_placeholder(products_json_url):
+        return _products() + [_placeholder_product()]
+
+    monkeypatch.setattr(scraper, "_fetch_all_shopify_products", fetch_with_placeholder)
     urls = await scraper._extract_product_urls_from_store(STORE_URL)
 
     # The 0.00 EUR L100 -> P3000 announcement is not a bean and must never
-    # become a product URL.
+    # become a product URL. It is gone from the live catalogue but the
+    # exclusion stays as a guard against future announcement products.
     assert not any("p3000-drops-loading" in u for u in urls)
     assert not any("p3000" in u for u in urls)
 
@@ -76,6 +93,28 @@ async def test_tasting_sets_are_not_excluded(monkeypatch):
     # requires_review flagging instead of being silently dropped.
     assert "https://gwo.coffee/products/gv-oma-tasting-set" in urls
     assert "https://gwo.coffee/products/that-v3" in urls
+    assert "https://gwo.coffee/products/gv-26-133-copy" in urls
+
+
+async def test_live_catalogue_fully_covered(monkeypatch):
+    scraper = _make_scraper()
+    _patch_fetch(monkeypatch, scraper)
+    urls = await scraper._extract_product_urls_from_store(STORE_URL)
+
+    # The live catalogue (27 products, current-collection + past-releases)
+    # is all coffee; every handle must survive the URL/name heuristics.
+    assert len(urls) == len(_products())
+
+
+async def test_test_roasts_product_is_included(monkeypatch):
+    scraper = _make_scraper()
+    _patch_fetch(monkeypatch, scraper)
+    urls = await scraper._extract_product_urls_from_store(STORE_URL)
+
+    # "Test Roasts" is real discounted coffee for sale, but the handle trips
+    # the base class' global "test-roast" URL pattern — it must be
+    # allowlisted so it is not silently dropped.
+    assert "https://gwo.coffee/products/test-roasts" in urls
 
 
 def test_stock_status_keyed_by_canonical_url(monkeypatch):
@@ -84,14 +123,14 @@ def test_stock_status_keyed_by_canonical_url(monkeypatch):
 
     asyncio.run(scraper._extract_product_urls_from_store(STORE_URL))
 
-    # Every real coffee is currently sold out (store closed for the roaster
-    # transition), so the captured fixture reports available=False throughout;
-    # the placeholder is never keyed at all.
+    # Current-collection drops are in stock; past releases are sold out.
+    for handle in ("test-roasts", "altieri-alessa", "banko-gotiti-1", "niguse-jilo", "inoi-kianderi-043"):
+        url = f"https://gwo.coffee/products/{handle}"
+        assert scraper._shopify_stock_status[url] is True, handle
     for handle in ("gikirima", "kii-aa", "keramo-washed", "gv-oma-tasting-set", "that-v3"):
         url = f"https://gwo.coffee/products/{handle}"
         assert url in scraper._shopify_stock_status
-        assert scraper._shopify_stock_status[url] is False
-    assert "https://gwo.coffee/products/p3000-drops-loading" not in scraper._shopify_stock_status
+        assert scraper._shopify_stock_status[url] is False, handle
 
 
 def test_currency_pinned_to_home_market():

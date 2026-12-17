@@ -1,0 +1,1538 @@
+{
+ "products": [
+  {
+   "id": 8850478727331,
+   "title": "*west Subscription",
+   "handle": "west-subscription",
+   "body_html": "Bundle, subscribe and save! Subscribe to two bags of your favourite *west coffee and save big time! West coast coffee stands for solidarity with the producers we work with, and our customers. In creating a product like our House Espresso, we're able to reach consumers who are sustainability conscious, but don't want a coffee that is too much outside their comfort zone. We've met them halfway with a more developed roast profile, in a balanced blend of coffees which are fully traceable. A high volume product like this opens up avenues for us to purchase larger volumes of coffee from the producer",
+   "published_at": "2025-09-04T13:34:18+02:00",
+   "created_at": "2025-09-04T13:34:15+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [],
+   "variants": [
+    {
+     "id": 46201025331363,
+     "title": "01*west",
+     "option1": "01*west",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/01westsubscription.png?v=1756984158"
+     },
+     "available": false,
+     "price": "485.00",
+     "grams": 0,
+     "compare_at_price": "543.00",
+     "position": 1,
+     "product_id": 8850478727331,
+     "created_at": "2025-09-04T13:34:15+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 46201025364131,
+     "title": "02*west",
+     "option1": "02*west",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/02_subscription.png?v=1756985230"
+     },
+     "available": false,
+     "price": "485.00",
+     "grams": 0,
+     "compare_at_price": "543.00",
+     "position": 2,
+     "product_id": 8850478727331,
+     "created_at": "2025-09-04T13:34:15+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 46201025396899,
+     "title": "01*west & 02*west",
+     "option1": "01*west & 02*west",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/01_02_subscription_d90a1757-b1af-43fd-837d-754c80d3809e.png?v=1756985288"
+     },
+     "available": false,
+     "price": "485.00",
+     "grams": 0,
+     "compare_at_price": "543.00",
+     "position": 3,
+     "product_id": 8850478727331,
+     "created_at": "2025-09-04T13:34:15+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/01westsubscription.png?v=1756984158",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/02_subscription.png?v=1756985230",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Version",
+     "position": 1,
+     "values": [
+      "01*west",
+      "02*west",
+      "01*west & 02*west"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8792536187043,
+   "title": "01*West House Coffee",
+   "handle": "tabe-burka-copy",
+   "body_html": "01* House Coffee (Dark) This is a full bodied blend, with a classic, balanced expression of creamy dark chocolate. Ideal as a classic espresso, or a very developed brew. West coast coffee stands for solidarity with the producers we work with, and our customers. In creating a product like our House Espresso, we're able to reach consumers who are sustainability conscious, but don't want a coffee that is too much outside their comfort zone. We've met them halfway with a more developed roast profile, in a balanced blend of coffees which are fully traceable. A high volume product like this opens up",
+   "published_at": "2025-06-17T16:49:52+02:00",
+   "created_at": "2025-06-17T11:54:40+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [],
+   "variants": [
+    {
+     "id": 45948477505699,
+     "title": "200g Whole Bean",
+     "option1": "200g Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_01_200g.png?v=1791533854"
+     },
+     "available": true,
+     "price": "119.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8792536187043,
+     "created_at": "2025-06-17T11:54:40+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 46216946679971,
+     "title": "200g Ground for Electric Brewer",
+     "option1": "200g Ground for Electric Brewer",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_01_200g.png?v=1791533854"
+     },
+     "available": true,
+     "price": "119.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8792536187043,
+     "created_at": "2025-09-10T19:09:11+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67645734879395,
+     "title": "1kg Whole Bean",
+     "option1": "1kg Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_01_1kg.png?v=1791533854"
+     },
+     "available": true,
+     "price": "499.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8792536187043,
+     "created_at": "2026-10-09T10:21:16+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67645734912163,
+     "title": "1kg Ground for Electric Brewer",
+     "option1": "1kg Ground for Electric Brewer",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_01_1kg.png?v=1791533854"
+     },
+     "available": true,
+     "price": "499.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 8792536187043,
+     "created_at": "2026-10-09T10:21:16+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_01_200g.png?v=1791533854",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_01_1kg.png?v=1791533854",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g Whole Bean",
+      "200g Ground for Electric Brewer",
+      "1kg Whole Bean",
+      "1kg Ground for Electric Brewer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8792550146211,
+   "title": "02*West House Coffee",
+   "handle": "02-west-house-brew",
+   "body_html": "02*House Coffee (Medium) This is a classic and balanced blend of coffees with a round and sweet mouthfeel. Ideal as a balanced filter, or espresso. West coast coffee stands for solidarity with the producers we work with, and our customers. In creating a product like our House Espresso, we're able to reach consumers who are sustainability conscious, but don't want a coffee that is too much outside their comfort zone. We've met them halfway with a more developed roast profile, in a balanced blend of coffees which are fully traceable. A high volume product like this opens up avenues for us to pur",
+   "published_at": "2025-06-17T16:50:29+02:00",
+   "created_at": "2025-06-17T12:27:46+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [],
+   "variants": [
+    {
+     "id": 45948515352739,
+     "title": "200g Whole Bean",
+     "option1": "200g Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/02_west_200g.png?v=1791534451"
+     },
+     "available": true,
+     "price": "129.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8792550146211,
+     "created_at": "2025-06-17T12:27:46+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 45948518989987,
+     "title": "200g Ground for electric brewer",
+     "option1": "200g Ground for electric brewer",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/02_west_200g.png?v=1791534451"
+     },
+     "available": true,
+     "price": "129.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8792550146211,
+     "created_at": "2025-06-17T12:29:49+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67645754409123,
+     "title": "1kg Whole Bean",
+     "option1": "1kg Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_02_1kg.png?v=1791534451"
+     },
+     "available": true,
+     "price": "519.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8792550146211,
+     "created_at": "2026-10-09T10:29:23+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67645754441891,
+     "title": "1kg Ground for Electric Brewer",
+     "option1": "1kg Ground for Electric Brewer",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_02_1kg.png?v=1791534451"
+     },
+     "available": true,
+     "price": "519.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 8792550146211,
+     "created_at": "2026-10-09T10:29:23+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/02_west_200g.png?v=1791534451",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/west_02_1kg.png?v=1791534451",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g Whole Bean",
+      "200g Ground for electric brewer",
+      "1kg Whole Bean",
+      "1kg Ground for Electric Brewer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8849808359587,
+   "title": "03*West House Coffee",
+   "handle": "03-west-house-coffee",
+   "body_html": "03*west House Coffee (Medium Light) This is a bright and juicy blend of coffees with a sweet mouthfeel. Ideal as a sweet, juicy filter coffee, or a bright, sweet espresso. West coast coffee stands for solidarity with the producers we work with, and our customers. In creating products like our House Coffees, we're able to reach consumers who are sustainability conscious, but don't want a coffee that is too much outside their comfort zone. We've met them halfway with a more developed roast profile, in a balanced blend of coffees which are fully traceable. A high volume product like this opens up",
+   "published_at": "2026-09-01T08:36:11+02:00",
+   "created_at": "2025-09-02T21:05:12+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [],
+   "variants": [
+    {
+     "id": 46197578858659,
+     "title": "200g Whole Bean",
+     "option1": "200g Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/03_west_200g.png?v=1791534761"
+     },
+     "available": true,
+     "price": "139.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8849808359587,
+     "created_at": "2025-09-02T21:05:12+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 46197578891427,
+     "title": "200g Ground for electric brewer",
+     "option1": "200g Ground for electric brewer",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/03_west_200g.png?v=1791534761"
+     },
+     "available": true,
+     "price": "139.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8849808359587,
+     "created_at": "2025-09-02T21:05:12+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67645770629283,
+     "title": "1kg Whole Bean",
+     "option1": "1kg Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/03_west_1kg.png?v=1791534760"
+     },
+     "available": true,
+     "price": "539.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 8849808359587,
+     "created_at": "2026-10-09T10:35:32+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67645770662051,
+     "title": "1kg Ground for Electric Brewer",
+     "option1": "1kg Ground for Electric Brewer",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/03_west_1kg.png?v=1791534760"
+     },
+     "available": true,
+     "price": "539.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 8849808359587,
+     "created_at": "2026-10-09T10:35:32+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/03_west_200g.png?v=1791534761",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/03_west_1kg.png?v=1791534760",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g Whole Bean",
+      "200g Ground for electric brewer",
+      "1kg Whole Bean",
+      "1kg Ground for Electric Brewer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8654092959907,
+   "title": "Aeropress Classic Filters",
+   "handle": "aeropress-classic-filters-350",
+   "body_html": "350 classic bleached Aeropress Micro-Filters",
+   "published_at": "2026-11-05T08:49:17+01:00",
+   "created_at": "2024-12-09T22:09:43+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Filters",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 45449062776995,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "100.00",
+     "grams": 60,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8654092959907,
+     "created_at": "2024-12-09T22:09:43+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/AeropressFiltersProductImage.png?v=1733778723",
+     "position": 1
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8649051570339,
+   "title": "Aeropress Clear",
+   "handle": "aeropress-clear",
+   "body_html": "Aeropress Clear, made of Tritan ™",
+   "published_at": "2026-11-05T08:53:25+01:00",
+   "created_at": "2024-11-30T21:33:18+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Brewers",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 45429898805411,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "659.00",
+     "grams": 600,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8649051570339,
+     "created_at": "2024-11-30T21:33:20+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Aeropress_Product_image.png?v=1733777431",
+     "position": 1
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8924361425059,
+   "title": "Alaka Korchema",
+   "handle": "alaka-espresso",
+   "body_html": "This is the second year we've worked with Aman, and we're proud to feature this Natural processed compilation of native heirloom and JARC varietals. Aman Adinew founded Metad in 2010, and coffee production began three years later. His brother, Tariku Adinew, joined the company shortly afterward. In Hambela, Metad owns a 200-hectare farm located in the Hambela Wamena woreda, specifically in the Alaka and Bishan Fugu kebeles. The farming system used on these plots follows Ethiopia’s well-known semi-forest model. The landscape is rich in natural forest, with native climax tree species still prese",
+   "published_at": "2026-09-17T10:37:46+02:00",
+   "created_at": "2025-11-10T08:54:02+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [
+    "Fresh Harvest"
+   ],
+   "variants": [
+    {
+     "id": 46500593303715,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Alaka_mockups_2026-64.png?v=1789634066"
+     },
+     "available": true,
+     "price": "189.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8924361425059,
+     "created_at": "2025-11-10T08:54:02+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 46500593369251,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Alaka_mockups_2026-31.png?v=1789634066"
+     },
+     "available": true,
+     "price": "749.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8924361425059,
+     "created_at": "2025-11-10T08:54:02+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Alaka_mockups_2026-64.png?v=1789634066",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Alaka_mockups_2026-31.png?v=1789634066",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8741916770467,
+   "title": "Chelbesa",
+   "handle": "tabe-burka",
+   "body_html": "Our fourth Happy Holidays edition coffee, and Bronze winner of the Global Coffee Awards Europe 2026 in the category Washed Filter. The wetmill is located in the village of Chelbesa, precisely in the locality of Danche, in the Gedeo Zone, Gedeb woreda, at the heart of the Yirgacheffe appellation. It is situated at an elevation of over 2000 meters above sea level. The coffees processed by the wetmill come from hundreds of producers in the region, who cultivate their plots in the vicinity of Chelbesa. Coffee here grows in a semi-forest environment, under shade trees and near food crops like banan",
+   "published_at": "2026-07-01T20:31:23+02:00",
+   "created_at": "2025-04-10T13:17:14+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [],
+   "variants": [
+    {
+     "id": 45762322137251,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Chel_HH_200g.png?v=1796808818"
+     },
+     "available": true,
+     "price": "189.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8741916770467,
+     "created_at": "2025-04-10T13:17:14+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 46219803852963,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Chel_HH_1kg.png?v=1796808817"
+     },
+     "available": true,
+     "price": "749.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8741916770467,
+     "created_at": "2025-09-11T19:31:38+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Chel_HH_200g.png?v=1796808818",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Chel_HH_1kg.png?v=1796808817",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15495974650019,
+   "title": "Fellow Opus Electric Grinder Gen 2",
+   "handle": "fellow-opus-electric-grinder-gen-2",
+   "body_html": "The Fellow Opus 2 is a precision electric coffee grinder designed for just about every way you like to brew — from espresso and AeroPress to pour-over, filter coffee, French press and cold brew. With large 48 mm stainless steel conical burrs, a stepless grind adjustment dial, near-zero retention and anti-static technology, Opus 2 makes it easy to move between brew methods while delivering consistently ground coffee. Espresso before work. Pour-over when you have time. Cold brew because apparently it's summer now. Opus 2 is ready for all of it. A coffee grinder for every brew method Not everyone",
+   "published_at": "2026-11-06T15:55:33+01:00",
+   "created_at": "2026-11-06T15:51:46+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Brewers",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 67885069467811,
+     "title": "Black",
+     "option1": "Black",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-41.png?v=1793976856"
+     },
+     "available": true,
+     "price": "2995.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15495974650019,
+     "created_at": "2026-11-06T15:51:47+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-41.png?v=1793976856",
+     "position": 1
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "Black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15561646244003,
+   "title": "Genesis Typica",
+   "handle": "genesis-typica",
+   "body_html": "We're celebrating 2 years of operations, and are launching this coffee in celebration! A beautifully smooth and sweet coffee which is the type of coffee we love to drink on a day-to-day basis. Anibal Molina grows coffee at Genesis in Intibuca, Honduras. He started at 16, inspired by his father, on a half-manzana plot given to him on the family farm, and belongs to the third generation of his family in coffee. Today he farms five manzanas of Bourbon, Typica, Parainema and Caturra. His wife, Olga Alvarado, is also a coffee producer, and adapting to climate change, with the pests and diseases it ",
+   "published_at": "2026-12-02T12:42:39+01:00",
+   "created_at": "2026-11-30T20:07:08+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [
+    "New"
+   ],
+   "variants": [
+    {
+     "id": 68116068368547,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/2nd_anniversary_anibal_200g.png?v=1796065646"
+     },
+     "available": true,
+     "price": "189.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15561646244003,
+     "created_at": "2026-11-30T20:07:08+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 68116068401315,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/2nd_anniversary_anibal_1kg.png?v=1796065645"
+     },
+     "available": true,
+     "price": "749.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15561646244003,
+     "created_at": "2026-11-30T20:07:08+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/2nd_anniversary_anibal_200g.png?v=1796065646",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/2nd_anniversary_anibal_1kg.png?v=1796065645",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15417842991267,
+   "title": "Githiga AA",
+   "handle": "githiga-aa",
+   "body_html": "Githiga Factory is located in Githunguri, Kiambu, and processes through a local farmers cooperative society. The area sits just north of Nairobi and is part of Kenya’s central highlands coffee belt, with a long history of organised smallholder production. Kiambu is one of Kenya’s more accessible coffee regions, with well-established infrastructure and proximity to Nairobi. The area has a strong cooperative presence, with multiple factories operating within short distances of each other. The cooperative structure in Kiambu provides smallholder farmers with access to shared processing facilities",
+   "published_at": "2026-10-08T15:36:31+02:00",
+   "created_at": "2026-10-07T12:52:34+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [],
+   "variants": [
+    {
+     "id": 67630594097315,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Githiga_200g.png?v=1791466214"
+     },
+     "available": true,
+     "price": "189.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15417842991267,
+     "created_at": "2026-10-07T12:52:34+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67630594130083,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Githiga_1kg.png?v=1791466213"
+     },
+     "available": true,
+     "price": "749.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15417842991267,
+     "created_at": "2026-10-07T12:52:34+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Githiga_200g.png?v=1791466214",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Githiga_1kg.png?v=1791466213",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15491869245603,
+   "title": "Hario V60 Filters",
+   "handle": "hario-v60-filters-01",
+   "body_html": "",
+   "published_at": "2026-11-05T09:05:03+01:00",
+   "created_at": "2026-11-05T09:02:33+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Filters",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 67885062914211,
+     "title": "01",
+     "option1": "01",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-25.png?v=1793865776"
+     },
+     "available": true,
+     "price": "100.00",
+     "grams": 60,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15491869245603,
+     "created_at": "2026-11-06T15:48:27+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67885062946979,
+     "title": "02",
+     "option1": "02",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-23.png?v=1793976563"
+     },
+     "available": true,
+     "price": "100.00",
+     "grams": 60,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15491869245603,
+     "created_at": "2026-11-06T15:48:27+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-25.png?v=1793865776",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-23.png?v=1793976563",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "01",
+      "02"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15470075347107,
+   "title": "jul*",
+   "handle": "jul-west",
+   "body_html": "jul* (Medium) This is a full bodied blend, with a classic, balanced expression of creamy milk chocolate. Ideal as a balanced espresso, or a sweet and slightly more developed brew. West coast coffee stands for solidarity with the producers we work with, and our customers. In creating a product like our jul* blend, we're able to reach consumers who are sustainability conscious, but don't want a coffee that is too much outside their comfort zone. We've met them halfway with a more developed roast profile, in a balanced blend of coffees which are fully traceable. A high volume product like this op",
+   "published_at": "2026-10-28T14:50:22+01:00",
+   "created_at": "2026-10-28T14:31:04+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [
+    "New"
+   ],
+   "variants": [
+    {
+     "id": 67799899504803,
+     "title": "200g Whole Bean",
+     "option1": "200g Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/JUL_blandning_200g_Mockup.png?v=1793194333"
+     },
+     "available": true,
+     "price": "119.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15470075347107,
+     "created_at": "2026-10-28T14:31:04+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67799899537571,
+     "title": "200g Ground for Electric Brewer",
+     "option1": "200g Ground for Electric Brewer",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/JUL_blandning_200g_Mockup.png?v=1793194333"
+     },
+     "available": true,
+     "price": "119.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15470075347107,
+     "created_at": "2026-10-28T14:31:04+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67799899570339,
+     "title": "1kg Whole Bean",
+     "option1": "1kg Whole Bean",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/JUL_1kg_Mockup.png?v=1793194333"
+     },
+     "available": true,
+     "price": "499.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 3,
+     "product_id": 15470075347107,
+     "created_at": "2026-10-28T14:31:04+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67799899603107,
+     "title": "1kg Ground for Electric Brewer",
+     "option1": "1kg Ground for Electric Brewer",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/JUL_1kg_Mockup.png?v=1793194333"
+     },
+     "available": true,
+     "price": "499.00",
+     "grams": 1000,
+     "compare_at_price": null,
+     "position": 4,
+     "product_id": 15470075347107,
+     "created_at": "2026-10-28T14:31:04+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/JUL_blandning_200g_Mockup.png?v=1793194333",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/JUL_1kg_Mockup.png?v=1793194333",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g Whole Bean",
+      "200g Ground for Electric Brewer",
+      "1kg Whole Bean",
+      "1kg Ground for Electric Brewer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15461299224739,
+   "title": "Monkaaba Decaf",
+   "handle": "monkaaba-decaf",
+   "body_html": "Washed Field Blend E.A. (Sugarcane) Decaf The farmers contributed parchment from 25 different farms located in the municipalities of San Agustin and Ricabrisa, at altitudes ranging from 1,650 to 2,000 masl. Each producer delivers their parchment to the Monkaaba bodega. Coffee are selected and then the dry mill where it is milled and is sent to Descafecol where it undergoes decaffeination. The seeds are steamed to remove silver skin before being moistened to open the pores of the seeds. The seeds are then submerged in a sugarcane derived ethyl acetate solution which strips the caffeine into the",
+   "published_at": "2026-10-24T13:31:38+02:00",
+   "created_at": "2026-10-24T12:51:34+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Coffee",
+   "tags": [
+    "New"
+   ],
+   "variants": [
+    {
+     "id": 67770150879395,
+     "title": "200g",
+     "option1": "200g",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Monkaaba_Decaf_200g.png?v=1792841289"
+     },
+     "available": true,
+     "price": "189.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15461299224739,
+     "created_at": "2026-10-24T12:51:35+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67770150912163,
+     "title": "1kg",
+     "option1": "1kg",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Monkaaba_decaf_1kg.png?v=1792841338"
+     },
+     "available": true,
+     "price": "749.00",
+     "grams": 200,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15461299224739,
+     "created_at": "2026-10-24T12:51:35+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Monkaaba_Decaf_200g.png?v=1792841289",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Monkaaba_decaf_1kg.png?v=1792841338",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Size",
+     "position": 1,
+     "values": [
+      "200g",
+      "1kg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8671664504995,
+   "title": "Quo Cup by E.B. Keramik",
+   "handle": "quo-cup",
+   "body_html": "*New 2026 RED edition cup* Unique coffee cup by E.B. Keramik for Quo. These cups are our go-to for filter coffees and flat whites. All of these cups are hand made in small batches, and are all uniquely different. Due to the handmade nature of these cups, differentiations in glaze and finish may arise, and volume can vary between 160–200ml. Made by hand in Skärhamn.",
+   "published_at": "2025-01-08T16:03:09+01:00",
+   "created_at": "2025-01-08T16:03:09+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Merch",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 45512529576099,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "240.00",
+     "grams": 100,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8671664504995,
+     "created_at": "2025-01-08T16:03:11+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/new_red_cup.png?v=1791806778",
+     "position": 1
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8770774728867,
+   "title": "SIBARIST Fast Wave S/M Filters (x25)",
+   "handle": "sibarist-fast-wave-s-m-filters-x25",
+   "body_html": "25x Precision fast-flow filters suitable for flat bottom wave brewers such as the Kalita Wave 155/185, April brewer, or Orea.",
+   "published_at": "2026-11-05T08:48:26+01:00",
+   "created_at": "2025-05-22T14:49:52+02:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Filters",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 45870376059043,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": null,
+     "available": true,
+     "price": "190.00",
+     "grams": 60,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 8770774728867,
+     "created_at": "2025-05-22T14:49:52+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/SibaristWebMockup.png?v=1747917715",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/2-sw-scaled.webp?v=1747918331",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Title",
+     "position": 1,
+     "values": [
+      "Default Title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15491867639971,
+   "title": "Timemore Bricks Electric Grinder 01s Black",
+   "handle": "timemore-bricks-electric-grinder-01s-black",
+   "body_html": "Now you can experience the Timemore Bricks 01S Electric Coffee Grinder, the newest espresso-ready version perfected for the European market, launched 2026. Compact, elegant, and incredibly precise, it’s built for anyone who wants café-quality espresso and filter coffee at home without taking up much counter space. Despite its size, the Bricks 01S is powerful enough for competition-level espresso. With 150 grind settings adjustable to 0.1 mm, you can fine-tune your grind for espresso, moka pot, or pour-over brewing. No fuss, no compromise—just consistent, barista-quality results. At its core ar",
+   "published_at": "2026-11-05T09:01:44+01:00",
+   "created_at": "2026-11-05T08:57:27+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Brewers",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 67885047644323,
+     "title": "Black",
+     "option1": "Black",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-24.png?v=1793865497"
+     },
+     "available": true,
+     "price": "2995.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15491867639971,
+     "created_at": "2026-11-06T15:43:12+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-24.png?v=1793865497",
+     "position": 1
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "Black"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15491839918243,
+   "title": "Timemore Chestnut S3 Green",
+   "handle": "timemore-chestnut-s3-green",
+   "body_html": "Timemore Chestnut S3 Manual Coffee Grinder – Flagship Precision Hand Grinder for Espresso &amp; Filter The Timemore Chestnut S3 is a flagship manual coffee grinder engineered for specialty coffee lovers who demand exceptional grind consistency, ultra-fine adjustment, and premium build quality. Featuring a full-metal unibody design, patented S2C890 steel burrs , and a precision 0.015mm external adjustment dial , the S3 delivers café-level performance for espresso and filter brewing. Designed for both home baristas and travelling brewers, the Timemore Chestnut S3 combines cutting-edge engineerin",
+   "published_at": "2026-11-05T08:48:45+01:00",
+   "created_at": "2026-11-05T08:32:08+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Brewers",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 68044997984419,
+     "title": "Green",
+     "option1": "Green",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-19.png?v=1793863949"
+     },
+     "available": true,
+     "price": "1249.00",
+     "grams": 600,
+     "compare_at_price": "1800.00",
+     "position": 1,
+     "product_id": 15491839918243,
+     "created_at": "2026-11-23T10:55:35+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-19.png?v=1793863949",
+     "position": 1
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "Green"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8658162974883,
+   "title": "Tjörn Coffee Club Tote",
+   "handle": "quo-canvas-tote",
+   "body_html": "A medium sized, box bottom canvas tote or beach bag which can fit everything you need to bring with you on outings, plus more! Made from organic cotton. Tjörn Coffee Club print on one side.",
+   "published_at": "2024-12-15T12:13:30+01:00",
+   "created_at": "2024-12-15T12:13:30+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Merch",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 45839807316131,
+     "title": "Blue",
+     "option1": "Blue",
+     "option2": null,
+     "option3": null,
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Tote_2026.png?v=1782933883"
+     },
+     "available": false,
+     "price": "179.00",
+     "grams": 300,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 8658162974883,
+     "created_at": "2025-05-13T11:18:32+02:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/Tote_2026.png?v=1782933883",
+     "position": 1
+    }
+   ],
+   "options": [
+    {
+     "name": "Design",
+     "position": 1,
+     "values": [
+      "Blue"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15495975698595,
+   "title": "Xbloom Studio",
+   "handle": "xbloom-studio",
+   "body_html": "The xBloom Studio is an all-in-one grinder + brewer + scale with app control. Brew with your own beans, or use cruated xPods dialed in by roasters from all around the world. xBloom Studio All-in-one Smart Coffee Machine - Grinder, Brewer, Scale Key Features ✔️ All-in-one design: Built-in grinder, brewer, and precision scale ✔️ Three brewing modes: Autopilot, Co-Pilot, Freesolo ✔️ 48mm conical burr grinder with 80 precision settings ✔️ 0.1g accurate scale for precision measurements ✔️ Smart App connectivity via Bluetooth 5.0 ✔️ Compatible with xPods or your own coffee beans Learn more here",
+   "published_at": "2026-11-06T16:13:43+01:00",
+   "created_at": "2026-11-06T15:56:34+01:00",
+   "updated_at": "2026-12-10T01:44:17+01:00",
+   "vendor": "QuoCoffee",
+   "product_type": "Brewers",
+   "tags": [
+    "Object"
+   ],
+   "variants": [
+    {
+     "id": 67885075398819,
+     "title": "Black",
+     "option1": "Black",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-42.png?v=1793977030"
+     },
+     "available": true,
+     "price": "8495.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 1,
+     "product_id": 15495975698595,
+     "created_at": "2026-11-06T15:56:35+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    },
+    {
+     "id": 67885103087779,
+     "title": "Green",
+     "option1": "Green",
+     "option2": null,
+     "option3": null,
+     "sku": null,
+     "requires_shipping": true,
+     "taxable": true,
+     "featured_image": {
+      "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/xbloom_green.png?v=1793977748"
+     },
+     "available": true,
+     "price": "8495.00",
+     "grams": 2000,
+     "compare_at_price": null,
+     "position": 2,
+     "product_id": 15495975698595,
+     "created_at": "2026-11-06T16:10:16+01:00",
+     "updated_at": "2026-12-10T01:44:17+01:00"
+    }
+   ],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/New_1-42.png?v=1793977030",
+     "position": 1
+    },
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0675/2013/5331/files/xbloom_green.png?v=1793977748",
+     "position": 2
+    }
+   ],
+   "options": [
+    {
+     "name": "Color",
+     "position": 1,
+     "values": [
+      "Black",
+      "Green"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -6,15 +6,14 @@ shelf. The store is plain Shopify, so everything is read from ``products.json``.
 
 Two things make this store unusual and shape the scraper:
 
-* **The store is currently empty on purpose.** The roaster is retiring a Roest
-  L100 and moving onto a Roest P3000, so the shop is closed until the machine
-  is installed and the crowdfunding rewards are shipped out; the first P3000
-  drop is scheduled for 25 October 2026. In the meantime ``products.json``
-  holds exactly one non-coffee placeholder product (``p3000-drops-loading``,
-  a 0.00 EUR announcement page) and all 14 real coffees sit in Past Releases,
-  sold out. The scraper is written to survive the store repopulating without
-  any code change: the only slug-level exclusion is the placeholder, and
-  out-of-stock diffjson updates are left to the base class so a failed listing
+* **Drops, not a standing shelf.** The roaster releases light-roast single
+  origins as periodic themed drops (formerly on a Roest L100, now on a P3000),
+  so most of the catalogue sits in Past Releases, sold out. During the store
+  closure ``products.json`` held a single 0.00 EUR placeholder
+  (``p3000-drops-loading``); the store has since repopulated (27 products,
+  ``current-collection`` + ``past-releases``), but the placeholder exclusion
+  stays in place as a guard against any future announcement-only product.
+  Out-of-stock diffjson updates are left to the base class so a failed listing
   fetch is never mistaken for a delisted catalogue.
 * **``product_type`` is empty on every product**, so product_type filtering is
   impossible. Beans are instead selected by handle/title through the base-class
@@ -25,6 +24,10 @@ Tasting sets (``gv-oma-tasting-set``, ``that-v3``) are deliberately *not*
 excluded: they are coffee for sale and are meant to flow through so
 ``_apply_product_flags`` can mark them ``is_tasting_kit`` / ``requires_review``
 and land them in the admin review queue instead of being silently dropped.
+The same applies to the ``test-roasts`` handle: the base class' global URL
+heuristics exclude the ``test-roast`` pattern (other roasters use it for
+test/sample pages), but GWO's "Test Roasts" product is real discounted
+coffee for sale, so it is allowlisted explicitly here.
 """
 
 import logging
@@ -81,8 +84,8 @@ class GwoCoffeeScraper(ShopifyJsonScraper):
         self.exclude_slugs = [
             # Store-closure announcement for the L100 -> P3000 roaster swap:
             # a 0.00 EUR "big roaster drops loading..." page, not a bean. It is
-            # the only product in the catalogue right now and disappears as soon
-            # as the P3000 drops open for sale.
+            # gone from the live catalogue now, but the exclusion stays as a
+            # guard against any future announcement-only product.
             "p3000-drops-loading",
             # NOTE: tasting sets (gv-oma-tasting-set, that-v3) are deliberately
             # NOT excluded — they are coffee for sale and get
@@ -134,8 +137,11 @@ class GwoCoffeeScraper(ShopifyJsonScraper):
             is_available = any(v.get("available", False) for v in product.get("variants", []))
             self._shopify_stock_status[url] = is_available
 
-            # Filter out non-coffee products using base class logic.
-            if self.is_coffee_product_url(url) and self.is_coffee_product_name(product.get("title", "")):
+            # Filter out non-coffee products using base class logic, except
+            # for explicitly allowlisted coffee handles that trip the global
+            # base-class URL patterns ("test-roasts" matches "test-roast").
+            url_is_coffee = self.is_coffee_product_url(url) or handle == "test-roasts"
+            if url_is_coffee and self.is_coffee_product_name(product.get("title", "")):
                 found_urls.append(url)
 
         return found_urls

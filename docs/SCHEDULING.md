@@ -84,6 +84,35 @@ The second line covers refresh ticks every 3 hours from 7 to 19 inclusive.
 Both forms behave identically. The per-line form is easier to comment/disable
 individual slots; the compact form is shorter and harder to typo.
 
+### Post-scrape page-cache sync (19:00)
+
+On this deployment the 19:00 tick is split onto its own line so the page-cache
+mirror to Cloudflare R2 runs right after the last scrape batch of the day
+(see [Page cache archive](../openwiki/operations/page-cache-archive.md) and
+[`docs/CACHE_ARCHIVE.md`](CACHE_ARCHIVE.md)):
+
+```cron
+PATH=/usr/local/bin:/usr/bin:/bin:/snap/bin
+0 19 * * * cd /srv/kissaten && /usr/local/bin/uv run kissaten run-all-scrapers --num-batches 16 --batch-index 15 >> /var/log/kissaten/scrape.log 2>&1; cd /srv/kissaten && /usr/local/bin/uv run kissaten cache-sync --verify >> /var/log/kissaten/cache-sync.log 2>&1
+```
+
+Details:
+
+- The two commands are chained with `;`, not `&&` — a partial scraper failure
+  (some roasters error every day) must not stop the archive mirror from
+  syncing the pages that *were* fetched.
+- The `PATH` line is required because `kissaten cache-sync` resolves `rclone`
+  with `shutil.which`, and cron's default `PATH` (`/usr/bin:/bin`) does not
+  include `/snap/bin` (snap-installed rclone).
+- `--verify` runs a one-way `rclone check --size-only` after the copy and exits
+  non-zero if any local archive is missing from R2; check
+  `cache-sync.log` for failures.
+- `cache-sync` loads the repo `.env` itself (`R2` credentials via
+  `KISSATEN_R2_*`), so the cron line needs no exported secrets.
+- A once-daily sync (instead of per-tick) keeps the multi-gigabyte local tree
+  walk to once a day; the archive is append-only, so nothing is lost by
+  delaying the upload until end of day.
+
 ## What each tick does
 
 1. Filter scrapers by `--status` (default `available`).

@@ -216,6 +216,7 @@ from .fourtyfour_north_coffee import FourtyFourNorthCoffeeScraper
 from .frazers import FrazersScraper
 from .freda import FredaScraper
 from .friedhats import FriedhatsScraper
+from .frinj import FrinjScraper
 from .frukt import FruktCoffeeScraper
 from .fuego import FuegoScraper
 from .fuglen_coffee import FuglenCoffeeScraper
@@ -223,6 +224,7 @@ from .full_court_press import FullCourtPressScraper
 from .funk_coffee import FunkCoffeeScraper
 from .garage_roasters import GarageRoastersScraper
 from .gardelli_coffee import GardelliCoffeeScraper
+from .gearbox import GearboxScraper
 from .geva_coffee import GevaCoffeeScraper
 from .girls_who_grind import GirlsWhoGrindScraper
 from .glass_coffee import GlassCoffeeScraper
@@ -309,6 +311,7 @@ from .libs_market import LibsMarketScraper
 from .lilo_coffee_roasters import LiloCoffeeRoastersScraper
 from .little_fin import LittleFinScraper
 from .lohner_coffee import LohnerCoffeeScraper
+from .loquat import LoquatScraper
 from .los_amigos_coffee import LosAmigosCoffeeScraper
 from .lot_zero import LotZeroScraper
 from .loumi_coffee import LoumiCoffeeScraper
@@ -342,6 +345,7 @@ from .monogram import MonogramScraper
 from .monsoon_estates import MonsoonEstatesScraper
 from .moongoat import MoongoatScraper
 from .moonwake_coffee import MoonwakeCoffeeScraper
+from .moonway_coffee_roaster import MoonwayCoffeeRoasterScraper
 from .morgon import MorgonScraper
 from .movement_coffee import MovementCoffeeScraper
 from .mr_eion import MrEionScraper
@@ -428,6 +432,7 @@ from .qima_coffee import QimaCoffeeScraper
 from .quaffee import QuaffeeScraper
 from .quarter_horse import QuarterHorseScraper
 from .quills_coffee import QuillsCoffeeScraper
+from .quo_coffee import QuoCoffeeScraper
 from .radical_roasters import RadicalRoastersScraper
 from .rafiki_coffee import RafikiCoffeeScraper
 from .rascal_coffee import RascalCoffeeScraper
@@ -473,6 +478,7 @@ from .santu_coffee import SantuCoffeeScraper
 from .savage_roasters import SavageRoastersScraper
 from .scenery_coffee import SceneryCoffeeScraper
 from .second_spin_roasting import SecondSpinRoastingScraper
+from .sensei_coffee import SenseiCoffeeScraper
 from .september_coffee import SeptemberCoffeeScraper
 from .seven_seeds import SevenSeedsScraper
 from .sey_coffee import SeyCoffeeScraper
@@ -556,6 +562,7 @@ from .three_marks_coffee import ThreeMarksCoffeeScraper
 from .tilted import TiltedScraper
 from .tim_wendelboe import TimWendelboeScraper
 from .tinker_coffee import TinkerCoffeeScraper
+from .tucancitos import TucancitosScraper
 from .twenty_grams import TwentyGramsCoffeeScraper
 from .two_chimps import TwoChimpsScraper
 from .twoday import TwoDayScraper
@@ -805,11 +812,13 @@ __all__ = [
     "FunkCoffeeScraper",
     "GarageRoastersScraper",
     "GardelliCoffeeScraper",
+    "GearboxScraper",
     "GevaCoffeeScraper",
     "GirlsWhoGrindScraper",
     "GlassCoffeeScraper",
     "GlenLyonScraper",
     "GlitchCoffeeScraper",
+    "FrinjScraper",
     "GoldBoxScraper",
     "GoodCupScraper",
     "GostCoffeeScraper",
@@ -891,6 +900,7 @@ __all__ = [
     "LiloCoffeeRoastersScraper",
     "LittleFinScraper",
     "LohnerCoffeeScraper",
+    "LoquatScraper",
     "LosAmigosCoffeeScraper",
     "LotZeroScraper",
     "LoumiCoffeeScraper",
@@ -924,6 +934,7 @@ __all__ = [
     "MonsoonEstatesScraper",
     "MoongoatScraper",
     "MoonwakeCoffeeScraper",
+    "MoonwayCoffeeRoasterScraper",
     "MorgonScraper",
     "MovementCoffeeScraper",
     "MrEionScraper",
@@ -1010,6 +1021,7 @@ __all__ = [
     "QuaffeeScraper",
     "QuarterHorseScraper",
     "QuillsCoffeeScraper",
+    "QuoCoffeeScraper",
     "RadicalRoastersScraper",
     "RafikiCoffeeScraper",
     "RascalCoffeeScraper",
@@ -1046,6 +1058,7 @@ __all__ = [
     "SacredMillScraper",
     "SaintEspressoScraper",
     "SaintsOfMokhaScraper",
+    "SenseiCoffeeScraper",
     "SalfordRoastersScraper",
     "SaltWindsCoffeeScraper",
     "SanAgustinScraper",
@@ -1115,6 +1128,7 @@ __all__ = [
     "TandemScraper",
     "TerarosaCoffeeScraper",
     "TerraformCoffeeScraper",
+    "TucancitosScraper",
     "TerraniCoffeeScraper",
     "TerroirLaboratoryScraper",
     "TerresDeCafeScraper",

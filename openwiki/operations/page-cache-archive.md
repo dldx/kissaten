@@ -143,6 +143,11 @@ The command **always uses `rclone copy`, never `sync`, and never passes
 - `--dry-run` previews the upload; credentials travel in `RCLONE_CONFIG_*`
   environment variables, never in the process argv.
 
+On the scraper host, cron runs `kissaten cache-sync --verify` once a day,
+chained (`;`, not `&&`) after the last scrape batch of the day (19:00 UTC) so a
+partial scraper failure still syncs the pages that were fetched — see the
+*Post-scrape page-cache sync* section in [`docs/SCHEDULING.md`](../../docs/SCHEDULING.md).
+
 **Immutable-conflict failure mode**: `--immutable` treats existing remote
 objects as immutable. If a local file maps to a key that already exists with
 *different bytes*, rclone reports the conflict and errors instead of

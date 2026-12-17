@@ -6,6 +6,13 @@
       "skillPath": "skills/herdr/SKILL.md",
       "source": "herdrdev/herdr",
       "sourceType": "github"
+    },
+    "marimo-pair": {
+      "commit": "f7b86bdceddbeb868cdde3343cf964762438117e",
+      "computedHash": "207305c4b5c2b736200f60e57d0dede43c1785a577264c467d590559543d9a45",
+      "skillPath": "skills/marimo-pair/SKILL.md",
+      "source": "marimo-team/marimo-pair",
+      "sourceType": "github"
     }
   },
   "version": 2

@@ -46,3 +46,15 @@ docs/marketing-plan.md
 .obsidian
 price_options_anomalies.csv
 logs/
+
+# ---------------------------------------------------------------------------
+# Experimental: infusion & co-fermentation flavour modelling (research only)
+# Deliberately NOT checked in. Delete this block to promote the work.
+# Data outputs under data/analysis/infusion/ are already covered by the
+# `data/` rule above.
+# ---------------------------------------------------------------------------
+/scratch/
+/scripts/label_infusion_notebook.py
+/scripts/__marimo__/
+/src/kissaten/analysis/
+/openwiki/data/infusion-flavour-modelling-plan.md

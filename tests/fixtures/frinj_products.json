@@ -1,0 +1,173 @@
+{
+  "products": [
+    {
+      "id": 9376276218104,
+      "handle": "california-dark-roast",
+      "title": "CALIFORNIA DARK ROAST",
+      "product_type": "",
+      "tags": [],
+      "body_html": "<p><strong>GROWN IN CALIFORNIA</strong></p>\n<p>This is your go-to morning brew if you\u2019re looking for a comforting cup of coffee with a classic, crowd-pleasing flavor.</p>\n<p>Featuring beans sourced from farms stretching from Santa Barbara to San Diego, this dark roast is our tribute to the specialty coffee culture pioneered by Northern Californian roasters in the \u201970s and \u201980s. Thick, rich, and chocolatey, it\u2019s the perfect choice for when you simply want something that tastes like coffee\u2014yet it carries the refined character of our unique Southern Californian terroir.</p>\n<p>Among all our offer",
+      "variants": [
+        {
+          "id": 47850564387064,
+          "title": "12 oz",
+          "price": "60.00",
+          "available": true,
+          "grams": 358,
+          "option1": "12 oz"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0796/9325/0808/files/california-dark-roast-9750550.jpg?v=1768957807"
+        }
+      ]
+    },
+    {
+      "id": 9397649604856,
+      "handle": "varietal-of-the-month",
+      "title": "VARIETAL OF THE MONTH SUBSCRIPTION",
+      "product_type": "",
+      "tags": [],
+      "body_html": "<p>Size: 3.5 oz</p>\n<p>There are only a handful of farms in the world growing coffee like this, and they're all right here in Southern California.\u00a0</p>\n<p>Your FRINJ subscription brings that story home every month: one or two 3.5 ounce bags of freshly roasted, hand-selected coffee showcasing the varieties, farms, and processing styles that make California coffee unlike anything else.\u00a0</p>\n<p>Each month we will select a coffee that is either exclusive or pre-general release for our subscribers to enjoy. One and two bag subscriptions will include the same coffee.</p>\n<p><strong>Note: Please plac",
+      "variants": [
+        {
+          "id": 50615264674040,
+          "title": "Default Title",
+          "price": "40.00",
+          "available": true,
+          "grams": 120,
+          "option1": "Default Title"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0796/9325/0808/files/varietal-of-the-month-subscription-6800615.jpg?v=1772887818"
+        }
+      ]
+    },
+    {
+      "id": 15385535512824,
+      "handle": "knopf-knoll-ranch-traditional-washed-catuai-rojo",
+      "title": "KNOPF KNOLL RANCH - TRADITIONAL WASHED - CATUA\u00cd ROJO",
+      "product_type": "",
+      "tags": [],
+      "body_html": "<div class=\"product-description\">\n<p>If you love Hawaiian and Jamaican coffees, you'll love this Catua\u00ed Rojo from Knopf Knoll Ranch in Carpinteria, California. Expect notes of green apple, white florals (uncharacteristic for Catua\u00ed!), and clover honey.</p>\n<p>Knopf Knoll sits in the Santa Barbara County foothills at 220 meters (about 720 feet). That's low by international standards, but California farms trade altitude for latitude. At 34\u00b0N, with cool coastal influence, the farm's conditions resemble those of high-elevation farms in the tropics. This allows the coffee cherries to ripen slowly, ",
+      "variants": [
+        {
+          "id": 67561975906552,
+          "title": "3.5 oz",
+          "price": "35.00",
+          "available": true,
+          "grams": 115,
+          "option1": "3.5 oz"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0796/9325/0808/files/knopf-knoll-ranch-traditional-washed-catuai-rojo-4704425.jpg?v=1791034158"
+        }
+      ]
+    },
+    {
+      "id": 9438296146168,
+      "handle": "single-serve-instant-frinj-coffee-packets",
+      "title": "CALIFORNIA BLEND SINGLE-SERVE STEEPED BAGS",
+      "product_type": "",
+      "tags": [],
+      "body_html": "<div class=\"right-column\">\n<div class=\"product-description\">\n<meta charset=\"UTF-8\">\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Introducing FRINJ California Blend Steeped Bags. Steeped Bags bring the craft of our Southern California farms into a single, no-fuss format. Drop one into a cup of hot water and great coffee follows.</p>\n<p class=\"font-claude-response-body break-words whitespace-normal leading-[1.7]\">Each bag contains a curated blend of the world's finest origins uplifted by 10% California-grown beans. The result is something both familiar and dis",
+      "variants": [
+        {
+          "id": 50225127915768,
+          "title": "10 Bag",
+          "price": "25.00",
+          "available": true,
+          "grams": 0,
+          "option1": "10 Bag"
+        },
+        {
+          "id": 50225127948536,
+          "title": "5 Bag",
+          "price": "15.00",
+          "available": true,
+          "grams": 0,
+          "option1": "5 Bag"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0796/9325/0808/files/california-blend-single-serve-steeped-bags-5849788.jpg?v=1788548350"
+        }
+      ]
+    },
+    {
+      "id": 15527417544952,
+      "handle": "soaring-hill-grove-traditional-washed-geisha",
+      "title": "SOARING HILL GROVE - TRADITIONAL WASHED - GEISHA",
+      "product_type": "",
+      "tags": [],
+      "body_html": "<p>We\u2019ve long said that if you can grow avocados in California, you can grow coffee. Soaring Hill Grove proves the point. The farm sits at 211 meters in the rolling hills around Fallbrook, the heart of domestic avocado production and the self-proclaimed Avocado Capital of the World.</p>\n<p>This Geisha opens with a honeyed florality that reminded our QC team of chrysanthemum, the blossom steeped for a famously calming tea. Underneath, milk chocolate and sweet-tart apple give it a familiar, approachable structure, making this coffee a perfect bridge between the classic and the exotic.</p>\n<p>Thi",
+      "variants": [
+        {
+          "id": 68207095120120,
+          "title": "3.5 oz",
+          "price": "50.00",
+          "available": true,
+          "grams": 115,
+          "option1": "3.5 oz"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0796/9325/0808/files/soaring-hill-grove-traditional-washed-geisha-3534108.jpg?v=1795177178"
+        }
+      ]
+    },
+    {
+      "id": 15547142373624,
+      "handle": "condor-ridge-ranch-traditional-washed-bourbon",
+      "title": "CONDOR RIDGE RANCH - TRADITIONAL WASHED - BOURBON",
+      "product_type": "",
+      "tags": [],
+      "body_html": "<p>What happens when two classics come together? Naturally, they make a classic of their own. This coffee pairs Condor Ridge Ranch, the birthplace of California coffee, with Bourbon, one of the two \"mother coffees\" that most traditional Latin American coffee traces its genetics back to.</p>\n<p>The result is California Bourbon through and through: deep, chocolatey sweetness, rounded out by crisp red apple and buttery hazelnut. If it tastes familiar, that's no accident. For much of the 20th century, most of the world's coffee came from Bourbon and its many descendants, including <a href=\"https:/",
+      "variants": [
+        {
+          "id": 68316029092088,
+          "title": "3.5 OZ",
+          "price": "40.00",
+          "available": true,
+          "grams": 120,
+          "option1": "3.5 OZ"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0796/9325/0808/files/condor-ridge-ranch-traditional-washed-bourbon-2717730.jpg?v=1795674309"
+        }
+      ]
+    },
+    {
+      "id": 15547114258680,
+      "handle": "las-pulgas-gap-ranch-yeast-washed-caturra",
+      "title": "LAS PULGAS GAP RANCH - YEAST WASHED - CATURRA",
+      "product_type": "",
+      "tags": [],
+      "body_html": "<p>This Caturra is a companion lot to the wildly popular Las Pulgas Gap Ranch Laurina from our California Reserve Gift Box. Like that coffee and our recently sold-out Rocky Top Ranch Catua\u00ed Rojo, it was grown in the hot, inland pocket of De Luz, and it shows. The cup is bold, ripe and fruity, full of cherry and apple, with a lively, effervescent acidity and an almost wine-like finish.</p>\n<p>That heat is the secret. It ripens the cherries more fully than at most California farms, and it can even start a slight fermentation inside the whole cherry before it's picked. That's where the zesty, spa",
+      "variants": [
+        {
+          "id": 68315897528568,
+          "title": "3.5 oz",
+          "price": "45.00",
+          "available": true,
+          "grams": 115,
+          "option1": "3.5 oz"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://cdn.shopify.com/s/files/1/0796/9325/0808/files/las-pulgas-gap-ranch-yeast-washed-caturra-5996305.jpg?v=1795674309"
+        }
+      ]
+    }
+  ]
+}

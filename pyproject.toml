@@ -93,3 +93,6 @@ dev = [
     "pytest-cov>=6.3.0",
     "pytest-mock>=3.14.1",
 ]
+experiment = [
+    "statsmodels>=0.15.0",
+]
