@@ -11,8 +11,7 @@
   import * as Dialog from "$lib/components/ui/dialog";
   import * as Popover from "$lib/components/ui/popover/index.js";
   import CoffeeBeanImage from "$lib/components/CoffeeBeanImage.svelte";
-  import ResponsiveImage from "$lib/components/ResponsiveImage.svelte";
-  import { defaultWidths } from "$lib/utils/cfImage";
+  import { getBeanImagePreview } from "$lib/utils/beanImagePreviews";
   import BackButton from "$lib/components/BackButton.svelte";
   import BeanActionButton from "$lib/components/bean/BeanActionButton.svelte";
   import { formatPrice, getFlavourCategoryColors } from "$lib/utils";
@@ -181,7 +180,6 @@
 
   let localNotes = $state<string | undefined>(undefined);
   let imageDialogOpen = $state(false);
-  let dialogImageError = $state(false);
 
   // Tasting history for this bean
   let beanTastings = $state<TastingSession[]>([]);
@@ -240,15 +238,9 @@
       bean?.bean_url_path?.startsWith("/custom/"),
   );
 
-  const displayImage = $derived(
-    bean ? (bean as any).image_data || bean.image_url : null,
-  );
-
-  // Fallback roaster logo path for the dialog placeholder
-  const dialogLogoSrc = $derived(
-    bean?.bean_url_path
-      ? `/static/data/roasters/${bean.bean_url_path.split("/")[1]}/logo_sticker.png`
-      : "",
+  // Width / height, to fit the expanded view to the screen.
+  const beanImageRatio = $derived(
+    (bean && getBeanImagePreview(api.getBeanUrlPath(bean))?.ratio) || 4 / 3,
   );
 
   // Helper to get country display info
@@ -417,67 +409,41 @@
       <!-- Image Section -->
       <div class="lg:col-span-1">
         <div class="top-8 sticky flex justify-center items-center">
-          <CoffeeBeanImage
-            {bean}
-            fluid={true}
-            sizes="(max-width: 768px) 100vw, 450px"
-            class="mx-auto w-full max-w-md h-full"
-            clickable={true}
-            onclick={() => {
-              imageDialogOpen = true;
-              dialogImageError = false;
-            }}
-          />
+          {#key api.getBeanUrlPath(bean)}
+            <CoffeeBeanImage
+              {bean}
+              hero={true}
+              fluid={true}
+              class="mx-auto w-full max-w-md h-full"
+              clickable={true}
+              onclick={() => (imageDialogOpen = true)}
+            />
+          {/key}
         </div>
       </div>
 
       <!-- Image Expansion Dialog -->
       <Dialog.Root bind:open={imageDialogOpen}>
-        <Dialog.Content class="w-[95vw] max-w-7xl">
-          <Dialog.Header>
+        <Dialog.Content
+          class="gap-0 p-0 border-x-0 sm:border-x rounded-none sm:rounded-lg w-fit max-w-none sm:max-w-none max-h-dvh overflow-x-hidden overflow-y-auto"
+        >
+          <!-- w-0 min-w-full: a long name wraps instead of widening the dialog. -->
+          <Dialog.Header class="px-12 sm:pl-4 py-3 w-0 min-w-full">
             <Dialog.Title>{bean.name}</Dialog.Title>
             <Dialog.Description>
               {bean.roaster} - {originDisplay}
             </Dialog.Description>
           </Dialog.Header>
-          <div class="flex justify-center items-center w-full">
-            {#if displayImage && !dialogImageError}
-              <ResponsiveImage
-                src={displayImage}
-                alt="{bean.name} from {bean.roaster}"
-                widths={[640, 1024, 1600, 1920]}
-                sizes="(max-width: 1280px) 95vw, 1280px"
-                fit="cover"
-                class="rounded-lg w-auto max-h-[80vh] object-cover"
-                onerror={() => (dialogImageError = true)}
-              />
-            {/if}
-
-            {#if !displayImage || dialogImageError}
-              <div
-                class="flex justify-center items-center bg-gray-100 dark:bg-slate-800 rounded-lg w-full h-96 placeholder-bg"
-              >
-                {#if isCustomBean}
-                  <div
-                    class="flex flex-col justify-center items-center text-muted-foreground/40"
-                  >
-                    <Coffee class="mb-4 w-24 h-24" />
-                    <span class="font-medium text-sm uppercase tracking-widest"
-                      >Custom Bean</span
-                    >
-                  </div>
-                {:else}
-                  <ResponsiveImage
-                    src={dialogLogoSrc}
-                    alt="{bean?.roaster} logo"
-                    widths={defaultWidths.logo}
-                    sizes="384px"
-                    fit="contain"
-                    class="drop-shadow-md max-w-[50%] max-h-[50%] object-contain"
-                  />
-                {/if}
-              </div>
-            {/if}
+          <!-- As wide as the screen allows with the whole image in view. -->
+          <div
+            class="w-[min(100vw,80dvh*var(--ratio))] sm:w-[min(95vw,80rem,80dvh*var(--ratio))]"
+            style:--ratio={beanImageRatio}
+          >
+            <CoffeeBeanImage
+              {bean}
+              hero={true}
+              fluid={true}
+            />
           </div>
         </Dialog.Content>
       </Dialog.Root>
