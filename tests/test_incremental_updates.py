@@ -249,6 +249,52 @@ async def test_incremental_with_checksum_verification(temp_test_data, isolated_d
 
 
 
+async def _load_as_if_on_another_machine(data_dir: Path):
+    """Do a full load, then rewrite stored paths as if another host had loaded them."""
+    await db.init_database(incremental=False, check_for_changes=False)
+    await db.load_coffee_data(data_dir, incremental=False, check_for_changes=False)
+    db.conn.execute(
+        "UPDATE coffee_beans SET filename = replace(filename, ?, '/home/other/kissaten/data/roasters')",
+        [str(data_dir)],
+    )
+
+
+@pytest.mark.asyncio
+async def test_changed_file_replaces_bean_loaded_on_another_machine(temp_test_data, isolated_db_connection):
+    """An edited JSON file replaces its old row even if a different host loaded it."""
+    await _load_as_if_on_another_machine(temp_test_data)
+    count_before = db.conn.execute("SELECT COUNT(*) FROM coffee_beans").fetchone()[0]
+
+    bean_file = temp_test_data / "test_roaster_1" / "20250101" / "bean_1.json"
+    bean = json.loads(bean_file.read_text())
+    bean["description"] = "Corrected description"
+    bean_file.write_text(json.dumps(bean))
+
+    await db.init_database(incremental=True, check_for_changes=True)
+    await db.load_coffee_data(temp_test_data, incremental=True, check_for_changes=True)
+
+    rows = db.conn.execute("SELECT filename, description FROM coffee_beans WHERE url = ?", [bean["url"]]).fetchall()
+    assert rows == [(str(bean_file), "Corrected description")]
+    assert db.conn.execute("SELECT COUNT(*) FROM coffee_beans").fetchone()[0] == count_before
+
+
+@pytest.mark.asyncio
+async def test_deleted_file_removes_bean_loaded_on_another_machine(temp_test_data, isolated_db_connection):
+    """A deleted JSON file removes its row even if a different host loaded it."""
+    await _load_as_if_on_another_machine(temp_test_data)
+    count_before = db.conn.execute("SELECT COUNT(*) FROM coffee_beans").fetchone()[0]
+
+    bean_file = temp_test_data / "test_roaster_1" / "20250101" / "bean_1.json"
+    url = json.loads(bean_file.read_text())["url"]
+    bean_file.unlink()
+
+    await db.init_database(incremental=True, check_for_changes=False)
+    await db.load_coffee_data(temp_test_data, incremental=True, check_for_changes=False)
+
+    assert db.conn.execute("SELECT COUNT(*) FROM coffee_beans WHERE url = ?", [url]).fetchone()[0] == 0
+    assert db.conn.execute("SELECT COUNT(*) FROM coffee_beans").fetchone()[0] == count_before - 1
+
+
 @pytest.mark.asyncio
 async def test_diffjson_incremental_processing(temp_test_data, isolated_db_connection):
     """Test that diffjson files are processed incrementally."""

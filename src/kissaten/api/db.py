@@ -1724,6 +1724,12 @@ def _insert_roasters_from_registry(scraper_infos, conn, incremental=False):
         print(f"Loaded {roaster_count} roasters from registry")
 
 
+# Selects the coffee_beans rows loaded from one JSON file, given its path relative
+# to the data directory. ``filename`` is the absolute path on whichever machine
+# loaded the file, so comparing it in full misses rows loaded elsewhere.
+_BEAN_FILE_MATCH = "ends_with(filename, '/' || ?)"
+
+
 async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_changes: bool = False):
     """Load coffee bean data from JSON files into DuckDB using DuckDB's native glob functionality.
 
@@ -2023,19 +2029,18 @@ async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_
 
                 deleted_files = []
                 for (relative_path,) in processed_json_files:
-                    full_path = data_dir / relative_path
-                    if not full_path.exists():
-                        deleted_files.append((str(full_path), relative_path))
+                    if not (data_dir / relative_path).exists():
+                        deleted_files.append(relative_path)
 
                 if deleted_files:
                     console.print(
                         f"[yellow]🗑  Detected {len(deleted_files)} deleted JSON files - removing their beans[/yellow]"
                     )
 
-                    for full_path, relative_path in deleted_files:
+                    for relative_path in deleted_files:
                         # Get bean IDs first
                         bean_ids = conn.execute(
-                            "SELECT id FROM coffee_beans WHERE filename = ?", [full_path]
+                            f"SELECT id FROM coffee_beans WHERE {_BEAN_FILE_MATCH}", [relative_path]
                         ).fetchall()
 
                         if bean_ids:
@@ -2046,11 +2051,12 @@ async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_
 
                             # Now delete beans
                             deleted_beans = conn.execute(
-                                "DELETE FROM coffee_beans WHERE filename = ? RETURNING id, url", [full_path]
+                                f"DELETE FROM coffee_beans WHERE {_BEAN_FILE_MATCH} RETURNING id, url",
+                                [relative_path],
                             ).fetchall()
 
                             console.print(
-                                f"  Removed {len(deleted_beans)} beans from deleted file {Path(full_path).name}"
+                                f"  Removed {len(deleted_beans)} beans from deleted file {Path(relative_path).name}"
                             )
 
                         # Remove from processed_files tracking
@@ -2075,13 +2081,12 @@ async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_
                             "SELECT checksum FROM processed_files WHERE file_path = ?", [relative_path]
                         ).fetchone()
                         if existing:  # File was previously processed but checksum changed
-                            changed_json_files.append(json_file)
+                            changed_json_files.append(relative_path)
 
                 # Delete old beans from changed files before re-inserting
-                changed_files_result = [(str(f),) for f in changed_json_files]
-                if changed_files_result:
+                if changed_json_files:
                     console.print(
-                        f"[yellow]⚠️  Detected {len(changed_files_result)} changed JSON files "
+                        f"[yellow]⚠️  Detected {len(changed_json_files)} changed JSON files "
                         "- removing old data before re-inserting[/yellow]"
                     )
 
@@ -2089,14 +2094,16 @@ async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_
                     changed_urls = set()
                     changed_roasters = set()
 
-                    for (filename,) in changed_files_result:
+                    for relative_path in changed_json_files:
                         # Get bean IDs and URLs first
                         beans_to_delete = conn.execute(
-                            "SELECT id, url FROM coffee_beans WHERE filename = ?", [filename]
+                            f"SELECT id, url FROM coffee_beans WHERE {_BEAN_FILE_MATCH}", [relative_path]
                         ).fetchall()
 
                         if beans_to_delete:
-                            console.print(f"  Removing {len(beans_to_delete)} old beans from {Path(filename).name}")
+                            console.print(
+                                f"  Removing {len(beans_to_delete)} old beans from {Path(relative_path).name}"
+                            )
 
                             # Delete price_options and origins first (foreign key constraint)
                             for bean_id, url in beans_to_delete:
@@ -2108,11 +2115,11 @@ async def load_coffee_data(data_dir: Path, incremental: bool = False, check_for_
                                     changed_urls.add(url)
 
                             # Now delete beans
-                            conn.execute("DELETE FROM coffee_beans WHERE filename = ?", [filename])
+                            conn.execute(f"DELETE FROM coffee_beans WHERE {_BEAN_FILE_MATCH}", [relative_path])
 
-                            # Extract roaster directory from filename
+                            # Extract roaster directory from the path
                             try:
-                                file_path = Path(filename)
+                                file_path = Path(relative_path)
                                 roaster_dir = file_path.parts[-3]
                                 changed_roasters.add(roaster_dir)
                             except Exception:
