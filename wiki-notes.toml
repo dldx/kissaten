@@ -1,0 +1,34 @@
+# Settings for wiki-notes (https://github.com/dldx/wiki-notes, see its README): the OpenWiki as EPUBs
+# and PDFs for the Supernote, one book per page, and handwritten notes on them from the Wiki Notes
+# plugin. Served with the other wikis of the hub file (~/.config/wiki-notes/wikis.toml), under
+# /w/kissaten.
+#
+# The stamp, identifiers, author and titles must stay as they are once books are on the device: the
+# plugin matches its copies by them, and KOReader names files after the author and title.
+
+title = "OpenWiki"
+author = "Kissaten"
+language = "en-GB"
+stamp = "kissaten-version"
+id_prefix = "urn:kissaten:openwiki"
+notes_dir = "annotations"          # ignored by git; $WIKI_NOTES_DIR overrides it
+device_folder = "/storage/emulated/0/Document/Kissaten"
+root_order = ["index.md", "quickstart.md", "INSTRUCTIONS.md"]
+
+# Folder of a page -> [order, heading].
+[sections]
+"" = [0, "Start here"]
+architecture = [1, "Architecture"]
+data = [2, "Data"]
+api = [3, "API"]
+frontend = [4, "Frontend"]
+ai = [5, "AI enrichment"]
+scrapers = [6, "Scrapers"]
+operations = [7, "Operations"]
+production = [8, "Production"]
+roasters = [9, "Roasters"]
+
+[[sources]]
+root = "."
+checkout = "kissaten"
+repo_url = "https://github.com/dldx/kissaten"
