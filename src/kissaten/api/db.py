@@ -165,11 +165,23 @@ if _use_rw_db:
     except Exception as e:
         logger.warning(f"Failed to set memory_limit: {e}")
 
-# For read-only API mode, load the FTS extension and then completely lock down the connection.
+# For read-only API mode, cap DuckDB's buffer pool so it does not claim 80% of
+# host RAM and push the process into swap, load the FTS extension, and then
+# completely lock down external access.
 # LOAD is process-local and works in read-only mode; INSTALL writes to
 # ~/.duckdb/extensions (outside the DB) so it also works, but we swallow
 # failures gracefully since the extension is usually pre-installed.
 if not _use_rw_db:
+    _api_mem_limit = os.environ.get("KISSATEN_API_DUCKDB_MEMORY_LIMIT", "512MB")
+    try:
+        conn.execute(f"SET memory_limit = '{_api_mem_limit}';")
+    except duckdb.Error as e:
+        logger.warning(f"Failed to set API memory_limit: {e}")
+    _api_threads = os.environ.get("KISSATEN_API_DUCKDB_THREADS", "2")
+    try:
+        conn.execute(f"SET threads = {int(_api_threads)};")
+    except (duckdb.Error, ValueError) as e:
+        logger.warning(f"Failed to set API threads: {e}")
     try:
         conn.execute("LOAD fts;")
     except duckdb.Error:

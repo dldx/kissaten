@@ -319,3 +319,69 @@ def test_build_bean_state_custom_bean_uses_request_origin(monkeypatch):
     assert state["origin"] == "Ethiopia, Guji"
     assert state["producer"] == "Adado Coop"
 
+
+def test_get_catalog_metadata_for_paths_targeted_and_cached(tmp_path, monkeypatch):
+    """Targeted path lookup fetches only requested beans and caches misses/hits."""
+    path = tmp_path / "meta_paths.duckdb"
+    conn = duckdb.connect(str(path))
+    conn.execute(
+        "CREATE TABLE coffee_beans_with_origin(bean_url_path VARCHAR, process VARCHAR, "
+        "process_common_name VARCHAR, variety VARCHAR, country_full_name VARCHAR, "
+        "region VARCHAR, roast_level VARCHAR, tasting_notes VARCHAR, producer VARCHAR)"
+    )
+    conn.execute(
+        "INSERT INTO coffee_beans_with_origin VALUES "
+        "('/r/a', 'Natural', NULL, '74158', 'Ethiopia', 'Guji', 'Light', '[]', 'Adado'),"
+        "('/r/b', 'Washed', NULL, 'SL28', 'Kenya', 'Nyeri', 'Light', '[]', 'Karimikui')"
+    )
+    monkeypatch.setattr(bc.db, "conn", conn)
+    reset_catalog_cache()
+    try:
+        meta = bc.get_catalog_metadata_for_paths(["/r/a", "/r/missing"])
+        assert list(meta.keys()) == ["/r/a"]
+        assert meta["/r/a"]["origin"] == "Ethiopia, Guji"
+        # Second call for the same path should hit the per-path cache even if DB fails.
+        monkeypatch.setattr(bc, "_load_catalog_metadata_for_paths", lambda *a, **k: (_ for _ in ()).throw(AssertionError("should hit cache")))
+        cached = bc.get_catalog_metadata_for_paths(["/r/a", "/r/missing"])
+        assert cached == meta
+    finally:
+        reset_catalog_cache()
+
+
+async def test_judge_sessions_reuses_single_agent(monkeypatch):
+    """judge_sessions reuses one Jev Agent instead of constructing one per candidate."""
+    created = 0
+
+    class _FakeAgent:
+        async def run(self, state):
+            return type("Res", (), {"output": judgment(relevance=0.7)})()
+
+    def _get():
+        nonlocal created
+        created += 1
+        return _FakeAgent()
+
+    monkeypatch.setattr(bc, "_get_jev_agent", _get)
+    candidates = [session(beanName=f"B{i}") for i in range(5)]
+    pairs = await bc.judge_sessions(candidates, {"bean_name": "Target"}, {})
+    assert len(pairs) == 5
+    assert created == 1
+
+
+async def test_curate_falls_back_on_jev_timeout(monkeypatch):
+    """When Jev exceeds JEV_TIMEOUT_SECONDS, curation degrades cleanly to recency order."""
+    import asyncio
+
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-key")
+    monkeypatch.setattr(bc, "JEV_TIMEOUT_SECONDS", 0.05)
+
+    async def _slow_judge(*args, **kwargs):
+        await asyncio.sleep(5.0)
+        return []
+
+    monkeypatch.setattr(bc, "judge_sessions", _slow_judge)
+    sessions = [session(date=f"2026-11-0{d}T10:00:00Z", beanName=f"B{d}") for d in range(1, 6)]
+    result = await curate_brew_context(sessions, _Request.bean_name, _Request.roaster_name, _Request())
+    assert result.jev_used is False
+    assert len(result.for_other_beans) == 5
+

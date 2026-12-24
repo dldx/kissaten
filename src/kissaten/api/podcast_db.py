@@ -15,12 +15,12 @@ from typing import Any, List, Optional
 
 import duckdb
 import httpx
-from aiocache import cached
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent
 from rich.console import Console
 
 from kissaten.ai.entity_normalization import normalize_entity_type
+from kissaten.api.cache_utils import bounded_cached
 from kissaten.cache.media_insights_cache import MediaInsightsCache
 from kissaten.schemas.podcast import PodcastSearchHit
 
@@ -39,6 +39,19 @@ def _get_podcast_database_path() -> Path:
 
 _db_config = {"enable_external_access": True}
 podcast_conn = duckdb.connect(str(_get_podcast_database_path()), config=_db_config)
+
+# Cap podcast DuckDB memory in API mode so it doesn't reserve 80% of host RAM
+# alongside the main kissaten.duckdb connection.
+if os.environ.get("KISSATEN_USE_RW_DB") != "1":
+    _podcast_mem_limit = os.environ.get("KISSATEN_PODCAST_DUCKDB_MEMORY_LIMIT", "128MB")
+    try:
+        podcast_conn.execute(f"SET memory_limit = '{_podcast_mem_limit}';")
+    except duckdb.Error as e:
+        logger.warning(f"Failed to set podcast DuckDB memory_limit: {e}")
+    try:
+        podcast_conn.execute("SET threads = 1;")
+    except duckdb.Error as e:
+        logger.warning(f"Failed to set podcast DuckDB threads: {e}")
 
 
 def normalize_process_name(process: str) -> str:
@@ -382,7 +395,7 @@ def __getattr__(name: str):
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-@cached(ttl=3600)
+@bounded_cached(maxsize=64, ttl=3600)
 async def get_jina_rerank(query: str, documents: tuple[str, ...], top_n: int) -> Optional[dict]:
     """Call Jina AI reranker with caching."""
     api_key = os.environ.get("JINA_API_KEY")

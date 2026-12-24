@@ -15,8 +15,6 @@ from typing import Annotated, Literal, NamedTuple
 
 import sentry_sdk
 import uvicorn
-from aiocache import cached
-from aiocache.backends.memory import SimpleMemoryCache
 from fastapi import Body, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -25,6 +23,7 @@ from pydantic import BaseModel, Field, ValidationError
 from kissaten.api.ai_search import create_ai_search_router
 from kissaten.api.beanconqueror_share import build_share_link
 from kissaten.api.brew_assistant import router as brew_assistant_router
+from kissaten.api.cache_utils import bounded_cached
 from kissaten.api.cache_viewer import router as cache_viewer_router
 from kissaten.api.db import (
     conn,
@@ -2040,7 +2039,7 @@ async def health_check():
 
 
 @app.get("/v1/stats", response_model=APIResponse[dict])
-@cached(cache=SimpleMemoryCache, ttl=3600)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_global_stats():
     """Get global statistics for the landing page."""
     try:
@@ -2152,7 +2151,7 @@ async def root():
 
 
 @app.get("/v1/search", response_model=APIResponse[list[APISearchResult]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=900)
 async def search_coffee_beans(
     search_params: Annotated[SearchParams, Query()],
 ):
@@ -2891,7 +2890,7 @@ async def search_beans_by_paths(
 
 
 @app.get("/v1/roasters", response_model=APIResponse[list[dict]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_roasters():
     """Get all roasters with their coffee bean counts and location codes for client-side filtering."""
 
@@ -2975,7 +2974,7 @@ async def get_roasters():
 
 
 @app.get("/v1/roasters/{roaster_slug}", response_model=APIResponse[RoasterDetailResponse])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=1800)
 async def get_roaster_detail(
     roaster_slug: str,
     convert_to_currency: str | None = Query(None, description="Currency to convert prices to (e.g. USD, EUR)"),
@@ -3398,7 +3397,7 @@ async def get_roaster_detail(
 
 
 @app.get("/v1/roaster-locations", response_model=APIResponse[list[dict]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_roaster_locations():
     """Get all available roaster location codes with hierarchical roaster counts."""
     try:
@@ -3479,7 +3478,7 @@ async def get_roaster_locations():
 
 
 @app.get("/v1/roasted-in/{slug}", response_model=APIResponse[LocationDetailResponse])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=1800)
 async def get_location_detail(slug: str):
     """Get detailed information about a roaster location (country or region)."""
     slug_normalized = slug.lower().strip()
@@ -3774,7 +3773,7 @@ async def get_location_detail(slug: str):
 
 
 @app.get("/v1/origins", response_model=APIResponse[list[dict]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_origins():
     """Get all coffee origin countries with bean counts and full country names."""
     query = """
@@ -3807,7 +3806,7 @@ async def get_origins():
 
 
 @app.get("/v1/origins/sitemap-entries", response_model=APIResponse[list[dict]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=2, ttl=3600)
 async def get_origins_sitemap_entries():
     """Bulk origin hierarchy for the sitemap.
 
@@ -3874,7 +3873,7 @@ async def get_origins_sitemap_entries():
 
 
 @app.get("/v1/origins/{country_code}", response_model=APIResponse[CountryDetailResponse])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=1800)
 async def get_country_detail(country_code: str):
     """Get detailed statistics and hierarchy for a specific country."""
     # Setup profiling helper
@@ -4068,7 +4067,7 @@ async def get_country_detail(country_code: str):
 
 
 @app.get("/v1/origins/{country_code}/regions", response_model=APIResponse[list[RegionSummary]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=1800)
 async def get_country_regions(country_code: str):
     """List all regions for a specific country, deduplicated by canonical state."""
     country_code = country_code.upper()
@@ -4148,7 +4147,7 @@ async def get_country_regions(country_code: str):
 
 
 @app.get("/v1/origins/{country_code}/{region_slug}", response_model=APIResponse[RegionDetailResponse])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=1800)
 async def get_region_detail(country_code: str, region_slug: str):
     """Get detailed statistics and farms for a specific region (state level) within a country."""
     # Setup profiling helper
@@ -4414,7 +4413,7 @@ async def get_region_detail(country_code: str, region_slug: str):
 
 
 @app.get("/v1/origins/{country_code}/{region_slug}/{farm_slug}", response_model=APIResponse[FarmDetailResponse])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=900)
 async def get_farm_detail(
     country_code: str,
     region_slug: str,
@@ -4730,7 +4729,7 @@ async def get_farm_detail(
 
 
 @app.get("/v1/country-codes", response_model=APIResponse[list[dict]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_country_codes():
     """Get all country codes with full details."""
     query = """
@@ -5592,7 +5591,7 @@ async def get_bean_recommendations_by_slug(
 
 
 @app.get("/v1/processes", response_model=APIResponse[dict])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_processes():
     """Get all coffee processing methods grouped by categories."""
     # Setup profiling helper
@@ -6076,7 +6075,7 @@ async def get_process_beans(
 
 
 @app.get("/v1/varietals", response_model=APIResponse[dict])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_varietals():
     """Get all coffee varietals grouped by categories."""
     # Setup profiling helper
@@ -6611,7 +6610,7 @@ async def get_varietal_beans(
 
 
 @app.get("/v1/tasting-note-categories", response_model=APIResponse[dict])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=128, ttl=900)
 async def get_tasting_note_categories(
     query: str | None = Query(None, description="Search query text for names, descriptions, and general content"),
     fts_query: str | None = Query(None, description="Full-text search query using DuckDB FTS (BM25 ranking)"),
@@ -7012,7 +7011,7 @@ async def get_tasting_note_details(note_text: str):
 
 # --- Flavour Images Endpoint ---
 @app.get("/v1/flavour-images", response_model=APIResponse[list[dict]])
-@cached(cache=SimpleMemoryCache)
+@bounded_cached(maxsize=4, ttl=3600)
 async def get_flavour_images():
     """
     Returns available flavour images from /static/data/flavours/paintings.
