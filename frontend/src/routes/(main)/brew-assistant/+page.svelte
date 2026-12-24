@@ -706,8 +706,26 @@
 			});
 
 			if (!response.ok) {
-				const errBody = await response.json();
-				throw new Error(errBody.detail || "Server failed to analyze coffee data.");
+				let errDetail = "";
+				try {
+					const rawText = await response.text();
+					if (rawText) {
+						try {
+							const errBody = JSON.parse(rawText);
+							errDetail = errBody.detail || errBody.message || "";
+						} catch {
+							// Non-JSON error body (e.g. nginx 504 Gateway Timeout HTML)
+						}
+					}
+				} catch {
+					// Ignore body read errors
+				}
+				if (!errDetail) {
+					errDetail = response.status === 504
+						? "The server timed out while generating your recipe. Please try again."
+						: `Server error (${response.status}) while analyzing coffee data.`;
+				}
+				throw new Error(errDetail);
 			}
 
 			recipe = await response.json();

@@ -48,6 +48,8 @@ import os
 import re
 import statistics
 import time
+from collections import OrderedDict
+from collections.abc import Iterable
 from enum import IntEnum
 from typing import Literal
 
@@ -82,6 +84,10 @@ CURATED_HISTORY_MIN_NOTES = 3
 
 #: Jev fan-out concurrency (one small request per candidate session).
 JEV_CONCURRENCY = 8
+
+#: Wall-clock budget for the Jev relevance fan-out; on timeout, curation falls
+#: back to recency order rather than letting the HTTP request time out.
+JEV_TIMEOUT_SECONDS = float(os.getenv("KISSATEN_BREW_JEV_TIMEOUT_SECONDS", "25.0"))
 
 # ---------------------------------------------------------------------------
 # Raw session model (what the frontend sends)
@@ -188,8 +194,23 @@ def detect_iced(text: str) -> bool:
 # ---------------------------------------------------------------------------
 
 _CATALOG_TTL_SECONDS = 3600.0
+_CATALOG_PATH_CACHE_MAX = 512
 _catalog_cache: dict[str, dict] | None = None
 _catalog_cache_at: float = 0.0
+_path_catalog_cache: OrderedDict[str, tuple[float, dict | None]] = OrderedDict()
+
+
+def _row_to_catalog_meta(row: tuple) -> tuple[str, dict]:
+    path, process, process_common, variety, country, region, roast, notes, producer = row
+    return path, {
+        "process": process,
+        "process_common_name": process_common,
+        "variety": variety,
+        "origin": ", ".join(x for x in (country, region) if x) or None,
+        "roast_level": roast,
+        "tasting_notes": notes,
+        "producer": producer,
+    }
 
 
 def _load_catalog_metadata(conn) -> dict[str, dict]:
@@ -206,18 +227,75 @@ def _load_catalog_metadata(conn) -> dict[str, dict]:
     except Exception as e:  # pragma: no cover - depends on DB state
         logger.warning("Brew-context catalog metadata unavailable: %s", e)
         return {}
-    meta: dict[str, dict] = {}
-    for path, process, process_common, variety, country, region, roast, notes, producer in rows:
-        meta[path] = {
-            "process": process,
-            "process_common_name": process_common,
-            "variety": variety,
-            "origin": ", ".join(x for x in (country, region) if x) or None,
-            "roast_level": roast,
-            "tasting_notes": notes,
-            "producer": producer,
-        }
-    return meta
+    return dict(_row_to_catalog_meta(r) for r in rows)
+
+
+def _load_catalog_metadata_for_paths(conn, url_paths: list[str]) -> dict[str, dict]:
+    """Load catalog metadata for only the requested ``bean_url_path`` values.
+
+    Uses a dedicated read-only cursor when available so this can safely run in
+    a worker thread via ``asyncio.to_thread`` without contending with queries
+    on the main connection.
+    """
+    if not url_paths:
+        return {}
+    placeholders = ", ".join(["?"] * len(url_paths))
+    query = f"""
+        SELECT bean_url_path, process, process_common_name, variety,
+               country_full_name, region, roast_level, tasting_notes, producer
+        FROM coffee_beans_with_origin
+        WHERE bean_url_path IN ({placeholders})
+    """
+    cur = conn.cursor() if hasattr(conn, "cursor") else conn
+    close_cur = cur is not conn
+    try:
+        rows = cur.execute(query, url_paths).fetchall()
+    except Exception as e:  # pragma: no cover - depends on DB state
+        logger.warning("Brew-context catalog metadata unavailable: %s", e)
+        return {}
+    finally:
+        if close_cur:
+            try:
+                cur.close()
+            except Exception:
+                pass
+    return dict(_row_to_catalog_meta(r) for r in rows)
+
+
+def get_catalog_metadata_for_paths(url_paths: Iterable[str]) -> dict[str, dict]:
+    """Bounded per-path TTL cache for catalog enrichment (never loads all beans)."""
+    unique_paths = [p for p in dict.fromkeys(url_paths) if p]
+    if not unique_paths:
+        return {}
+
+    now = time.monotonic()
+    result: dict[str, dict] = {}
+    missing: list[str] = []
+
+    for path in unique_paths:
+        cached = _path_catalog_cache.get(path)
+        if cached is not None:
+            expires_at, meta = cached
+            if now < expires_at:
+                _path_catalog_cache.move_to_end(path)
+                if meta is not None:
+                    result[path] = meta
+                continue
+            del _path_catalog_cache[path]
+        missing.append(path)
+
+    if missing:
+        loaded = _load_catalog_metadata_for_paths(db.conn, missing)
+        expires_at = now + _CATALOG_TTL_SECONDS
+        for path in missing:
+            meta = loaded.get(path)
+            while len(_path_catalog_cache) >= _CATALOG_PATH_CACHE_MAX:
+                _path_catalog_cache.popitem(last=False)
+            _path_catalog_cache[path] = (expires_at, meta)
+            if meta is not None:
+                result[path] = meta
+
+    return result
 
 
 def get_catalog_metadata() -> dict[str, dict]:
@@ -235,6 +313,7 @@ def reset_catalog_cache() -> None:
     global _catalog_cache, _catalog_cache_at
     _catalog_cache = None
     _catalog_cache_at = 0.0
+    _path_catalog_cache.clear()
 
 
 # ---------------------------------------------------------------------------
@@ -448,6 +527,22 @@ def _judgment_state(session: TastingSessionContext, bean_state: dict, catalog: d
     return json.dumps(state, ensure_ascii=False)
 
 
+_jev_agent: Agent | None = None
+
+
+def _get_jev_agent() -> Agent:
+    """Lazily construct and reuse a single Jev Agent (and its HTTP client pool)."""
+    global _jev_agent
+    if _jev_agent is None:
+        _jev_agent = Agent(
+            "typesafe:jev-latest",
+            output_type=SessionJudgment,
+            instructions=JUDGMENT_INSTRUCTIONS,
+            model_settings=TypeSafeModelSettings(decision_boolean_threshold=0.5),
+        )
+    return _jev_agent
+
+
 async def judge_sessions(
     candidates: list[TastingSessionContext],
     bean_state: dict,
@@ -455,15 +550,10 @@ async def judge_sessions(
     concurrency: int = JEV_CONCURRENCY,
 ) -> list[tuple[TastingSessionContext, SessionJudgment]]:
     """Fan out one independent Jev judgment per candidate session."""
+    agent = _get_jev_agent()
     sem = asyncio.Semaphore(concurrency)
 
     async def one(session: TastingSessionContext) -> tuple[TastingSessionContext, SessionJudgment]:
-        agent = Agent(
-            "typesafe:jev-latest",
-            output_type=SessionJudgment,
-            instructions=JUDGMENT_INSTRUCTIONS,
-            model_settings=TypeSafeModelSettings(decision_boolean_threshold=0.5),
-        )
         async with sem:
             result = await agent.run(_judgment_state(session, bean_state, catalog))
         return session, result.output
@@ -544,25 +634,41 @@ class CuratedHistory(BaseModel):
     elapsed_s: float = 0.0
 
 
-def resolve_origin(request: BaseModel) -> tuple[str | None, str | None]:
+def resolve_origin(
+    request: BaseModel,
+    catalog: dict[str, dict] | None = None,
+) -> tuple[str | None, str | None]:
     """(origin, producer) — catalog enrichment wins for catalog beans,
     request fields fill in for custom beans (no catalog entry)."""
     url_path = getattr(request, "bean_url_path", None)
-    meta = get_catalog_metadata().get(url_path or "", {}) if url_path else {}
+    if url_path:
+        lookup = catalog if catalog is not None else get_catalog_metadata()
+        meta = lookup.get(url_path, {})
+    else:
+        meta = {}
     req_origin = getattr(request, "origin", None)
     req_region = getattr(request, "origin_region", None)
     origin = meta.get("origin") or (", ".join(x for x in [req_origin, req_region] if x) or None)
     return origin, meta.get("producer") or getattr(request, "producer", None)
 
 
-def build_bean_state(bean_name: str, roaster_name: str, request: BaseModel) -> dict:
+def build_bean_state(
+    bean_name: str,
+    roaster_name: str,
+    request: BaseModel,
+    catalog: dict[str, dict] | None = None,
+) -> dict:
     """``current_bean`` state for Jev, from the request + catalog enrichment."""
     url_path = getattr(request, "bean_url_path", None)
-    meta = get_catalog_metadata().get(url_path or "", {}) if url_path else {}
+    if url_path:
+        lookup = catalog if catalog is not None else get_catalog_metadata()
+        meta = lookup.get(url_path, {})
+    else:
+        meta = {}
     tasting_notes = getattr(request, "tasting_notes", None) or meta.get("tasting_notes") or []
     if isinstance(tasting_notes, str):
         tasting_notes = [t.strip() for t in tasting_notes.split(",") if t.strip()]
-    origin, producer = resolve_origin(request)
+    origin, producer = resolve_origin(request, catalog=catalog)
     return {
         "bean_name": bean_name,
         "roaster": roaster_name,
@@ -593,8 +699,13 @@ async def curate_brew_context(
     strictly better than the old dump-everything, and never slower.
     """
     t0 = time.monotonic()
-    catalog = get_catalog_metadata()
-    bean_state = build_bean_state(bean_name, roaster_name, request)
+    needed_paths = [
+        p
+        for p in [getattr(request, "bean_url_path", None), *(s.bean_url_path for s in sessions)]
+        if p
+    ]
+    catalog = await asyncio.to_thread(get_catalog_metadata_for_paths, needed_paths)
+    bean_state = build_bean_state(bean_name, roaster_name, request, catalog=catalog)
 
     with_note = [s for s in sessions if s.note]
     same_bean = [s for s in with_note if is_same_bean(s, bean_name)]
@@ -619,10 +730,19 @@ async def curate_brew_context(
     judged = 0
     if len(candidates) >= JEV_MIN_CANDIDATES and os.getenv("TYPESAFE_API_KEY"):
         try:
-            pairs = await judge_sessions(candidates, bean_state, catalog)
+            pairs = await asyncio.wait_for(
+                judge_sessions(candidates, bean_state, catalog),
+                timeout=JEV_TIMEOUT_SECONDS,
+            )
             kept = apply_policy(pairs, top_n, {id(s) for s in device_match}, rare_device)
             jev_used = True
             judged = len(pairs)
+        except asyncio.TimeoutError:
+            logger.warning(
+                "Jev brew-context fan-out timed out after %.1fs; falling back to recency order",
+                JEV_TIMEOUT_SECONDS,
+            )
+            kept = sorted(candidates, key=lambda s: s.date or "", reverse=True)[:top_n]
         except Exception:
             logger.exception("Jev brew-context fan-out failed; falling back to recency order")
             kept = sorted(candidates, key=lambda s: s.date or "", reverse=True)[:top_n]

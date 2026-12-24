@@ -1,5 +1,6 @@
 """FastAPI router and PydanticAI Agent for Coffee Brewing Assistant."""
 
+import asyncio
 import base64
 import hashlib
 import hmac
@@ -18,6 +19,7 @@ from kissaten.api.brew_context import (
     CURATED_HISTORY_MIN_NOTES,
     TastingSessionContext,
     curate_brew_context,
+    get_catalog_metadata_for_paths,
     resolve_origin,
 )
 
@@ -374,7 +376,12 @@ async def generate_brew_recipe(
 
     # Origin context: catalog enrichment wins for catalog beans; the request
     # fields (composed client-side from bean origins) serve custom beans.
-    origin_str, producer_str = resolve_origin(request_data)
+    origin_catalog = (
+        await asyncio.to_thread(get_catalog_metadata_for_paths, [request_data.bean_url_path])
+        if request_data.bean_url_path
+        else {}
+    )
+    origin_str, producer_str = resolve_origin(request_data, catalog=origin_catalog)
 
     prompt = f"""
     Please generate a custom brewing recipe for:
